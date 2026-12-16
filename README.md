@@ -1,6 +1,6 @@
 # SecureVault privacy policy and terms
 
-Public pages for the SecureVault app's Privacy Policy and Terms of Service, in 11 languages.
+Public pages for the SecureVault app's Privacy Policy and Terms of Service, in 13 languages.
 They are generated from the app's own texts; this repository holds no app code.
 
 - Privacy Policy: https://jordenwendy-commits.github.io/securevault-privacy/
