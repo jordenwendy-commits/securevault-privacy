@@ -208,30 +208,52 @@
       <div class="section-lead">
         <div class="eyebrow">Security</div>
         <h2>How your vault<br>stays private</h2>
-        <p>The Android app works offline. Your device handles encryption and unlocking. You decide where your backup goes.</p>
+        <p>SecureVault encrypts your data offline on Android, even when you choose to save a backup in the cloud.</p>
+        <ol class="key-flow" aria-label="How your recovery words protect your data">
+          <li><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></svg><div><strong>24 recovery words</strong><span>SecureVault generates these words on your phone using BIP39.</span></div></li>
+          <li><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div><strong>A 256-bit vault key</strong><span>Your new phone can recreate the key from the same words in the same order.</span></div></li>
+          <li><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><div><strong>AES-256-GCM</strong><span>Your phone uses this key to encrypt passwords, photos and .svbackup files.</span></div></li>
+        </ol>
         <a class="text-link" href="#privacy">Read the privacy policy <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
       <div class="answers">
-        <details open>
+        <details id="vault-key" open>
           <summary><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg> Where are my keys? <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg> How does my phone protect the vault key? <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-          <p>Your 24 recovery words generate the key to your vault. To protect that key on your phone, SecureVault runs your unlock pattern through 600,000 rounds of PBKDF2-HMAC-SHA256. On supported devices you can add a second layer with Android Keystore and strong biometric authentication.</p>
+          <p>SecureVault derives a second key from your unlock pattern using 600,000 rounds of PBKDF2-HMAC-SHA256. This key encrypts the vault key stored on your phone. Choose a pattern that’s hard to guess. On supported devices, you can add another layer of protection with Android Keystore and strong biometric authentication.</p>
         </details>
-        <details >
+        <details id="encryption">
           <summary><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg> What does encryption protect? <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
           <p>SecureVault uses AES-256-GCM for sensitive fields, photos and backup files. It generates a fresh random nonce for each encryption and checks the authentication tag before returning the content. The app has no account server and requests no internet permission in the Android release.</p>
         </details>
-        <details >
+        <details id="ecc">
+          <summary><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.1 5.4 3 8.4 3.6v6c0 4.6-3.7 8.4-8.4 10.4-4.7-2-8.4-5.8-8.4-10.4v-6C6.6 5 9.5 4.1 12 2Z"/><path d="m8.6 11.9 2.3 2.4 4.9-5"/></svg> Could breaking ECC expose my passwords? <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <p>Breaking elliptic curve cryptography (ECC) alone would not unlock your vault or an encrypted backup. SecureVault uses symmetric encryption. When you switch phones, the new phone derives the key from your recovery words. The two phones never need to exchange that key using ECC or RSA.</p>
+          <p>App update signatures and connections to cloud storage services may rely on public-key cryptography. Their security depends on the algorithms and software each service uses.</p>
+        </details>
+        <details id="quantum">
+          <summary><svg class="icon i-atom" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(-45 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg> What about quantum computers? <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <p>A sufficiently powerful quantum computer could use Shor’s algorithm to break ECC and RSA. That method does not apply to AES-256. Quantum search could still speed up attempts to guess an AES key.</p>
+          <p>This distinction applies to the encryption of your saved data. We make no claim that the entire app or your phone is quantum-resistant.</p>
+        </details>
+        <details id="recovery">
           <summary><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg> What if I lose my phone? <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
           <p>Keep a tested encrypted backup away from your phone and the matching recovery words in a separate, offline location. The words recover the key. The file holds the data. FaradayLab can’t recover either for you. If you select a cloud folder, its provider handles uploads under its own policy.</p>
         </details>
-        <details >
+        <details id="sensitive-data">
           <summary><svg class="icon i-phone" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg> What should I keep out of my vault? <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>

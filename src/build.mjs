@@ -128,14 +128,28 @@ function index({t, lang, zh}) {
     ['user',t('No account','免註冊'),t('No sign-up or tracking','無帳號、無追蹤')],
     ['proof',t('Lean 4 proofs','Lean 4 證明'),t('Formally verified models','模型形式化驗證')]
   ];
+  const keyFlow = [
+    ['file', t('24 recovery words','24 個復原詞'),
+      t('SecureVault generates these words on your phone using BIP39.','SecureVault 在手機上依照 BIP39 標準產生這組單字。')],
+    ['key', t('A 256-bit vault key','256 位元保管庫金鑰'),
+      t('Your new phone can recreate the key from the same words in the same order.','換手機時，依原順序輸入這組單字，就能還原同一把金鑰。')],
+    ['lock', 'AES-256-GCM',
+      t('Your phone uses this key to encrypt passwords, photos and .svbackup files.','手機用這把金鑰保護密碼、照片和 .svbackup 備份檔。')]
+  ];
   const topics = [
-    ['key', t('Where are my keys?','金鑰存在哪裡？'),
-      t('Your 24 recovery words generate the key to your vault. To protect that key on your phone, SecureVault runs your unlock pattern through 600,000 rounds of PBKDF2-HMAC-SHA256. On supported devices you can add a second layer with Android Keystore and strong biometric authentication.','SecureVault 由 24 個復原詞衍生保管庫金鑰，再以解鎖圖形透過 PBKDF2-HMAC-SHA256 運算 600,000 次，產生另一把金鑰來保護它。支援的裝置可選擇啟用 Android Keystore 和強式生物辨識，增加一層保護。')],
-    ['lock', t('What does encryption protect?','加密能保護哪些資料？'),
+    ['vault-key','key', t('How does my phone protect the vault key?','手機如何保護保管庫金鑰？'),
+      t('SecureVault derives a second key from your unlock pattern using 600,000 rounds of PBKDF2-HMAC-SHA256. This key encrypts the vault key stored on your phone. Choose a pattern that’s hard to guess. On supported devices, you can add another layer of protection with Android Keystore and strong biometric authentication.','SecureVault 將解鎖圖形透過 PBKDF2-HMAC-SHA256 運算 60 萬次，衍生另一把金鑰，用來加密手機上保存的保管庫金鑰。請選擇難以猜測的圖形。支援的裝置還可搭配 Android Keystore 和強式生物辨識，多加一層保護。')],
+    ['encryption','lock', t('What does encryption protect?','加密能保護哪些資料？'),
       t('SecureVault uses AES-256-GCM for sensitive fields, photos and backup files. It generates a fresh random nonce for each encryption and checks the authentication tag before returning the content. The app has no account server and requests no internet permission in the Android release.','SecureVault 使用 AES-256-GCM 加密敏感欄位、照片與備份檔。每次加密都產生新的隨機初始值，解密時會先檢查驗證標籤。App 沒有帳號伺服器，Android 正式版也不要求網路權限。')],
-    ['backup',t('What if I lose my phone?','手機遺失時怎麼辦？'),
+    ['ecc','shield', t('Could breaking ECC expose my passwords?','如果 ECC 被破解，我的密碼會外洩嗎？'),
+      t('Breaking elliptic curve cryptography (ECC) alone would not unlock your vault or an encrypted backup. SecureVault uses symmetric encryption. When you switch phones, the new phone derives the key from your recovery words. The two phones never need to exchange that key using ECC or RSA.','即使有人取得你的加密備份檔，光靠破解橢圓曲線密碼學（ECC）也無法解開它。SecureVault 使用對稱加密保護保管庫與備份。換機時，新手機能從復原詞重新產生同一把金鑰，兩支手機無需透過 ECC 或 RSA 交換金鑰。'),
+      t('App update signatures and connections to cloud storage services may rely on public-key cryptography. Their security depends on the algorithms and software each service uses.','App 更新的數位簽章、雲端硬碟的連線加密，都可能用到公鑰密碼技術。這些環節是否受影響，要看各自使用的演算法和軟體。')],
+    ['quantum','atom', t('What about quantum computers?','量子電腦會影響保管庫的安全嗎？'),
+      t('A sufficiently powerful quantum computer could use Shor’s algorithm to break ECC and RSA. That method does not apply to AES-256. Quantum search could still speed up attempts to guess an AES key.','足夠強大的量子電腦可以用 Shor 演算法破解 ECC 和 RSA。這種方法不適用於 AES-256，但量子搜尋仍可能加快嘗試不同 AES 金鑰的速度。'),
+      t('This distinction applies to the encryption of your saved data. We make no claim that the entire app or your phone is quantum-resistant.','這項分析只涵蓋已儲存資料的加密方式。單憑這點，無法保證整個 App 或手機都能抵抗量子攻擊。')],
+    ['recovery','backup',t('What if I lose my phone?','手機遺失時怎麼辦？'),
       t('Keep a tested encrypted backup away from your phone and the matching recovery words in a separate, offline location. The words recover the key. The file holds the data. FaradayLab can’t recover either for you. If you select a cloud folder, its provider handles uploads under its own policy.','請在手機以外的地方保存一份已測試的加密備份，並另外離線保管對應的復原詞。復原詞用來還原金鑰，檔案則保存資料。FaradayLab 無法代為取回兩者。若選擇雲端資料夾，上傳由該服務商依自己的政策處理。')],
-    ['phone',t('What should I keep out of my vault?','哪些資料不適合存放？'),
+    ['sensitive-data','phone',t('What should I keep out of my vault?','哪些資料不適合存放？'),
       t('Use SecureVault for low-risk information. Keep banking credentials, identity documents and crypto wallet secrets out of the vault. A compromised or unlocked phone can expose data on screen or on the clipboard. Removing an entry may leave copies in older backups.','請只存放低風險資料。銀行憑證、身分證件及加密貨幣錢包的機密資料請另行保管。裝置若遭入侵或處於解鎖狀態，畫面和剪貼簿可能暴露內容。刪除項目後，舊備份仍可能保有副本。')]
   ];
   return `
@@ -174,13 +188,16 @@ function index({t, lang, zh}) {
       <div class="section-lead">
         <div class="eyebrow">${t('Security','安全設計')}</div>
         <h2>${t('How your vault<br>stays private','保管庫如何<br>保護你的隱私')}</h2>
-        <p>${t('The Android app works offline. Your device handles encryption and unlocking. You decide where your backup goes.','Android App 離線運作，裝置負責加密與解鎖。備份存在哪裡，由你決定。')}</p>
+        <p>${t('SecureVault encrypts your data offline on Android, even when you choose to save a backup in the cloud.','即使你選擇把備份存到雲端，SecureVault 也會先在 Android 手機上離線加密。')}</p>
+        <ol class="key-flow" aria-label="${t('How your recovery words protect your data','從復原詞到資料加密')}">
+          ${keyFlow.map(([img,title,text])=>`<li>${icon(img)}<div><strong>${title}</strong><span>${text}</span></div></li>`).join('\n          ')}
+        </ol>
         <a class="text-link" href="#privacy">${t('Read the privacy policy','閱讀隱私權政策')} ${icon('arrow')}</a>
       </div>
-      <div class="answers">${topics.map(([img,title,text],i)=>`
-        <details ${i===0?'open':''}>
+      <div class="answers">${topics.map(([id,img,title,...paragraphs],i)=>`
+        <details id="${id}"${i===0?' open':''}>
           <summary>${icon(img)} ${title} ${icon('plus')}</summary>
-          <p>${text}</p>
+          ${paragraphs.map(text=>`<p>${text}</p>`).join('\n          ')}
         </details>`).join('')}
       </div>
     </div>
