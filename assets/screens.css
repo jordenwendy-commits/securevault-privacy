@@ -82,9 +82,7 @@
 .sv-ui>.sv-photo-tools { font-weight:600; gap:1.35em }
 .sv-photo-tools span,.sv-photo-tile span { flex:1 }
 .sv-photo-tile { display:flex; align-items:center; background:white; margin:0 1em; padding:.8em; border-radius:.85em; gap:.8em }
-.sv-schedule { width:3.6em; height:3.6em; border:.3em solid #e3eaf6; border-top:.8em solid #315fa0; border-radius:.3em;
-  background:linear-gradient(#75c7b8 0 0) 0 38% / 46% 21% no-repeat,linear-gradient(#e2a054 0 0) 98% 73% / 46% 21% no-repeat,
-    repeating-linear-gradient(0deg,#b6c8dd 0 1px,transparent 1px 25%),linear-gradient(90deg,#eff5fc 49%,#b6c8dd 49% 51%,#eff5fc 51%) }
+.sv-photo-tile img { width:3.6em; height:3.6em; border-radius:.3em }
 .sv-details-view,.sv-dice-view,.sv-save-view,.sv-autofill-view,.sv-service-view,.sv-backup-view,.sv-generator-view { background:#f6f7f9 }
 .sv-section { font-size:.8em; color:var(--grey); font-weight:600; margin:1.55em 1.28em .78em }
 .sv-group { margin:0 1em; background:white; border-radius:.91em; padding:1em 1.12em }

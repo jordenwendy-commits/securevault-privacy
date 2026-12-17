@@ -35,6 +35,8 @@ for (const suffix of ['', '.zh-Hant']) {
   const views = new Map(sections.map(([,id,step])=>[id,step]));
   assert(views.get('password-7')?.includes('sv-editCourse-view'), 'Check the multiple-password tutorial link');
   assert(views.get('password-12')?.includes('sv-photoAdd-view'), 'Check the photo tutorial link');
+  assert(views.get('password-12').includes('<a href="#autofill">'), 'Keep the optional photo lesson skippable');
+  assert(views.get('password-13')?.includes('src="assets/recipe.svg"'), 'Use the local recipe sample');
   assert.deepEqual(ids.filter(id=>!id.includes('-')), ['create','password','autofill','backup']);
   if (sharedSteps) assert.deepEqual(ids, sharedSteps, 'Step URLs differ between languages');
   sharedSteps = ids;

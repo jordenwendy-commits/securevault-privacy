@@ -131,8 +131,8 @@ export function screen(t, name, highlight=false) {
     case 'photoSave': return bar(edit,target(`<b>${save}</b>`,name==='photoSave'))+
       group(t('BASIC INFO','基本資訊'),field(t('Platform Name','平台名稱'),course,'globe')+field(account,sample,'mail'))+
       photoTools()+
-      (name==='photoSave'?`<div class="sv-photo-tile"><div class="sv-schedule"></div>
-        <span>${t('Schedule.jpg','課表.jpg')}</span>${icon('remove')}</div>`:'')+
+      (name==='photoSave'?`<div class="sv-photo-tile"><img src="assets/recipe.svg" alt="">
+        <span>${t('Bread recipe.jpg','麵包配方卡.jpg')}</span>${icon('remove')}</div>`:'')+
       group(secure,field(t('Password Name','密碼名稱'),login,'key')+field(t('Password Content','密碼內容'),mask,'lock',icon('dice')));
     case 'editCourse':
     case 'multiple': return `<div class="sv-toolbar">${logo}<b>SecureVault</b>${icon('search')}${icon('gear')}</div>`+
