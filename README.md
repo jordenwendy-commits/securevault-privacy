@@ -3,6 +3,7 @@
 Static English and Traditional Chinese product pages for the SecureVault Android app. GitHub Pages can serve this directory as-is. Fonts, artwork and scripts are local. The site has no analytics, form submissions or external dependencies at runtime.
 
 - [English](index.html) · [繁體中文](index.zh-Hant.html)
+- [Inside the SecureVault logo](index.html#logo) · [標誌的故事](index.zh-Hant.html#logo)
 - [Compare password managers](compare.html) · [產品比較](compare.zh-Hant.html)
 - [Android user guide](guide.html) · [Android 使用教學](guide.zh-Hant.html)
 - [Formal verification](verification.html) · [形式化驗證](verification.zh-Hant.html)
@@ -19,6 +20,10 @@ node src/check.mjs
 ```
 
 For local testing, serve this directory with `python3 -m http.server 3000 --bind 127.0.0.1`. Check both language choices, the mobile menu, feature previews, the four tutorials, and the direct policy links.
+
+## Logo and key protection
+
+The app icon links to the three layers at `#logo`. The inline SVG in `src/logo.mjs` works without JavaScript. Check the assembled and expanded views in both languages. Keep the optional biometric protection distinct from pattern-only access and keep the details at `#vault-key` consistent with each Android release.
 
 ## Product comparisons
 
