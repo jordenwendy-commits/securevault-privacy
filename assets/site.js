@@ -54,7 +54,7 @@ for (const button of buttons) {
 }
 
 if (document.body.classList.contains('index')) {
-  const links = [...nav.querySelectorAll('[data-page]')].filter(link => document.getElementById(link.dataset.page));
+  const links = [...document.querySelectorAll('.topbar [data-page]')].filter(link => document.getElementById(link.dataset.page));
   const sections = links.map(link => document.getElementById(link.dataset.page));
   let current;
   function highlight() {
@@ -73,6 +73,16 @@ if (document.body.classList.contains('index')) {
   highlight();
   document.addEventListener('scroll', highlight, { passive: true });
   window.addEventListener('resize', highlight);
+
+  const toggle = document.querySelector('.logo-toggle');
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const assembled = document.getElementById('logo-art').classList.toggle('assembled');
+      toggle.querySelector('.assemble').hidden = assembled;
+      toggle.querySelector('.separate').hidden = !assembled;
+    });
+  }
 }
 
 // One short wave-packet animation when the closing quote scrolls into view.

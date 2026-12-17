@@ -70,8 +70,10 @@ em { color:var(--sky); font-style:normal; background:linear-gradient(100deg,#60e
 .hero::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#04091440 30%,transparent 55%),url(waves.webp) center / 100% 100% no-repeat; z-index:-2; mask-image:linear-gradient(transparent,#000 10%,#000 85%,transparent) }
 .hero-grid { display:grid; grid-template-columns:52% 48%; align-items:center; min-height:clamp(635px,50vw,758px); padding-block:54px }
 .hero-copy { position:relative; z-index:1 }
-.product { display:flex; align-items:center; gap:10px; margin-bottom:21px; font-size:clamp(20px,1.55vw,24px); font-weight:700; letter-spacing:-.025em; color:var(--sky) }
-.product .icon { width:1.4em; height:1.4em; stroke-width:1.95 }
+.product { display:flex; width:fit-content; align-items:center; gap:10px; margin-bottom:21px; font-size:clamp(20px,1.55vw,24px); font-weight:700; letter-spacing:-.025em; color:var(--sky) }
+.product img { width:2.1em; height:2.1em; border-radius:24%; box-shadow:0 0 0 1px #91bfff38,0 0 25px #4196f533 }
+.product .icon { width:.8em; height:.8em; margin-left:-4px }
+.product:hover { color:white }
 .hero h1 { font-weight:670; font-size:clamp(68px,6.13vw,96px); line-height:1.048; letter-spacing:-.047em }
 .hero h1:lang(en) span,.hero h1:lang(en) em { display:block }
 .hero h1:lang(zh-Hant) { font-size:clamp(56px,5.22vw,78px); letter-spacing:.015em; line-height:1.26 }
@@ -270,7 +272,7 @@ footer small,.reading small { color:var(--dim) }
   .hero p,.hero p:lang(zh-Hant) { margin:22px auto 26px; max-width:26em; font-size:1rem; line-height:1.65; text-wrap:balance }
   .hero p:lang(zh-Hant) { line-height:1.85 }
   .product,.ctas { justify-content:center }
-  .product { margin-bottom:16px; font-size:19px }
+  .product { margin:0 auto 16px; font-size:19px }
   .hero-art { --size:clamp(188px,50vw,242px) }
   .device { left:47% }
   .hero::before { background-size:100% 100%; bottom:0; left:-107%; right:-15%; top:auto; height:59%; mask-image:linear-gradient(transparent,#000 23%,#000 87%,transparent) }
@@ -361,13 +363,14 @@ footer small,.reading small { color:var(--dim) }
   .farewell.dissolving img { animation:fade-to-wave 4.2s ease-in-out both }
   @keyframes fade-to-wave { 0%,14% { opacity:1 } 70%,100% { opacity:0 } }
 }
-.mobile-privacy { display:none }
-@media (max-width:855px) {
-  .mobile-privacy { display:flex; align-items:center; min-height:44px; color:var(--muted); font-size:14px; font-weight:610 }
+.privacy-link { display:flex; align-items:center; min-height:44px; color:var(--muted); font-size:14px; font-weight:610 }
+.privacy-link:hover,.privacy-link[aria-current] { color:var(--sky) }
+@media (min-width:856px) {
+  .privacy-link::after { content:""; height:1em; width:1px; margin-left:15px; background:#34435c }
 }
 @media (max-width:435px) {
   .topbar { gap:5px }
-  .mobile-privacy { font-size:13px }
+  .privacy-link { font-size:13px }
   .actions { gap:12px }
 }
 @media (max-width:365px) {

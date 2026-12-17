@@ -5,6 +5,7 @@ import { phone, features, featurePanel } from './preview.mjs';
 import { guide } from './guide.mjs';
 import { compare } from './compare.mjs';
 import { verification, about } from './stories.mjs';
+import { logoStory } from './logo.mjs';
 
 const root = new URL('../', import.meta.url);
 const contact = 'securevault.faradaylab@gmail.com';
@@ -24,8 +25,7 @@ function pageShell(page, zh, render) {
     ['guide', t('User guide','使用教學'), path('guide',zh)],
     ['security', t('Security','安全性'), section('security')],
     ['verification', t('Formal verification','形式化驗證'), path('verification',zh)],
-    ['about', t('About','關於我'), path('about',zh)],
-    ['privacy', t('Privacy','隱私權政策'), section('privacy')]
+    ['about', t('About','關於我'), path('about',zh)]
   ];
   const titles = {
     compare:t('Compare Android password managers – SecureVault','Android 密碼管理工具比較｜SecureVault'),
@@ -43,6 +43,7 @@ function pageShell(page, zh, render) {
   };
   const pageHref = l => path(page,l);
   const resources = ['<link rel="stylesheet" href="assets/site.css">'];
+  if (page === 'index') resources.push('<link rel="stylesheet" href="assets/logo.css">');
   if (page === 'index' || page === 'guide') {
     resources.push('<link rel="stylesheet" href="assets/screens.css">');
   }
@@ -78,7 +79,7 @@ function pageShell(page, zh, render) {
         ${nav.map(([id,label,href])=>`<a data-page="${id}" href="${href}" ${current===id?'aria-current="page"':''}>${label}</a>`).join('\n        ')}
       </nav>
       <div class="actions">
-        <a class="mobile-privacy" href="${section('privacy')}">${t('Privacy','隱私權')}</a>
+        <a class="privacy-link" data-page="privacy" href="${section('privacy')}">${t('Privacy','隱私權')}</a>
         <details class="language">
           <summary aria-label="${t('Language, English','語言，繁體中文')}">${icon('globe')}${t('EN','繁中')}${icon('chevron')}</summary>
           <div>
@@ -151,7 +152,12 @@ function index({t, lang, zh}) {
       t('You choose where to save encrypted backups. If you pick a cloud folder, your cloud storage app handles the upload. To restore on a new phone, you need the backup file and its 24 recovery words. Keep them separate.',
         '加密備份存在哪裡，由你決定。如果選擇雲端資料夾，上傳由你的雲端儲存 App 處理。換機時需要備份檔和對應的 24 個復原詞，請將兩者分開保管。')],
     ['vault-key','key', t('How does my phone protect the vault key?','手機如何保護保管庫金鑰？'),
-      t('SecureVault derives a second key from your unlock pattern using 600,000 rounds of PBKDF2-HMAC-SHA256. This key encrypts the vault key stored on your phone. Choose a pattern that’s hard to guess. On supported devices, you can add another layer of protection with Android Keystore and strong biometric authentication.','SecureVault 將解鎖圖形透過 PBKDF2-HMAC-SHA256 運算 60 萬次，衍生另一把金鑰，用來加密手機上保存的保管庫金鑰。請選擇難以猜測的圖形。支援的裝置還可搭配 Android Keystore 和強式生物辨識，多加一層保護。')],
+      t('Your vault key is the data encryption key (DEK). When you set a new pattern, SecureVault combines it with a random salt and runs 600,000 rounds of PBKDF2-HMAC-SHA256. This produces a key encryption key (KEK) that protects the stored DEK. Choose a pattern that’s hard to guess.',
+        '保管庫金鑰負責加密資料，稱為資料加密金鑰（DEK）。設定新圖形時，SecureVault 會加入隨機鹽值，透過 PBKDF2-HMAC-SHA256 運算 60 萬次，衍生出另一把專門加密 DEK 的金鑰（KEK）。請選擇難以猜測的圖形。'),
+      t('If you enable biometrics, a hardware-backed Android Keystore key encrypts the result again. Android requires strong biometric authentication each time it uses that key. SecureVault tries StrongBox when creating a new key on supported phones. Other hardware-backed Keystore implementations can also provide this protection.',
+        '開啟生物辨識後，Android Keystore 會用硬體保護的金鑰再加密一層。每次使用這把金鑰都需要通過強式生物辨識。建立新金鑰時，支援的手機會優先嘗試 StrongBox，也可以使用其他由硬體保護的 Keystore 金鑰。'),
+      t('While the vault is open, the app keeps the DEK in memory. Locking overwrites its main copy with zeros. Other temporary copies may still exist, so this cannot guarantee protection against memory dumps.',
+        '保管庫開啟時，App 會把 DEK 暫存在記憶體裡。上鎖時，App 會將主要副本覆寫為零。其他暫存副本仍可能存在，因此無法保證記憶體傾印不會洩露金鑰。')],
     ['encryption','lock', t('What does encryption protect?','加密能保護哪些資料？'),
       t('SecureVault uses AES-256-GCM for sensitive fields, photos and backup files. It generates a fresh random nonce for each encryption and checks the authentication tag before returning the content. The app has no account server and requests no internet permission in the Android release.','SecureVault 使用 AES-256-GCM 加密敏感欄位、照片與備份檔。每次加密都產生新的隨機初始值，解密時會先檢查驗證標籤。App 沒有帳號伺服器，Android 正式版也不要求網路權限。')],
     ['ecc','shield', t('Could breaking ECC expose my passwords?','如果 ECC 被破解，我的密碼會外洩嗎？'),
@@ -169,7 +175,7 @@ function index({t, lang, zh}) {
   <section class="hero" id="home">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <div class="product">${icon('shield')}SecureVault</div>
+        <a class="product" href="#logo" aria-label="${t('SecureVault logo story','SecureVault 標誌的故事')}"><img src="assets/securevault.png" alt="" width="44" height="44">SecureVault ${icon('chevron')}</a>
         ${zh ? `<h1>你的密碼，<br><em>由你保管。</em></h1>
         <div class="brand-line" lang="en">${slogan}</div>` : `<h1>${slogan}</h1>`}
         <p>${t('SecureVault encrypts passwords, PINs and photos offline on your Android phone. We never receive a copy of your vault. Pay once, no subscription.','SecureVault 在 Android 手機上離線加密多組密碼、PIN 碼與照片。我們不會收到你的保管庫副本。一次買斷，免訂閱。')}</p>
@@ -201,6 +207,7 @@ function index({t, lang, zh}) {
     </div>
   </section>
   <section id="security">
+    ${logoStory(t)}
     <div class="block wrap split">
       <div class="section-lead">
         <div class="eyebrow">${t('Security','安全設計')}</div>
