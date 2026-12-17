@@ -118,8 +118,8 @@ function lessons(t) {
     ]},
     {id:'backup', title:t('Backup &amp; restore','備份與換機'), steps:[
       ['backup',t('Back up on your old phone','先在舊手機備份'),
-        t('In the vault, tap the gear to open <b>Settings &amp; Backup</b>. Under Data Management, tap <b>Backup folder</b>. If locked, check your Pro or trial access.',
-          '在舊手機的保管庫點右上角齒輪，進入「<b>設定與備份</b>」。在「資料管理」點「<b>備份資料夾</b>」。如果有鎖頭，請先確認 Pro 或試用資格。'),
+        t('In the vault, tap the gear to open <b>Settings &amp; Backup</b>. Under Data Management, tap <b>Backup folder</b>.',
+          '在舊手機的保管庫點右上角齒輪，進入「<b>設定與備份</b>」。在「資料管理」點「<b>備份資料夾</b>」。'),
         t('You need both the encrypted file and its 24 words. Already have both? <a href="#backup-5">Start on your new phone</a>.',
           '換機需要加密備份檔和對應的 24 個復原詞。兩者都準備好了，可以直接<a href="#backup-5">從新手機開始</a>。')],
       ['elsewhere',t('Choose where to save','選擇備份到其他位置'),

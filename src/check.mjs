@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const html = dir => readdirSync(dir).filter(name => name.endsWith('.html'));
 const pages = html(root).map(file => join(root,file));
-assert.equal(pages.length, 8);
+assert.equal(pages.length, 10);
 
 for (const section of ['privacy', 'terms']) {
   const dir = join(root,section);
@@ -46,6 +46,18 @@ for (const suffix of ['', '.zh-Hant']) {
   });
 }
 console.log('Checked ' + sharedSteps.length + ' tutorial steps in both languages.');
+
+for (const suffix of ['', '.zh-Hant']) {
+  const page = readFileSync(join(root,'compare'+suffix+'.html'),'utf8');
+  const peers = [...page.matchAll(/<article class="comparison" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(peers.map(match=>match[1]), ['google','bitwarden','1password','keepassdx']);
+  for (const [,id,body] of peers) {
+    assert(page.includes(`href="#${id}" aria-controls="${id}"`), 'Missing selector for ' + id);
+    assert.equal((body.match(/scope="row"/g)||[]).length,6, 'Missing comparison criteria for ' + id);
+    assert.equal((body.match(/<td>/g)||[]).length,12, 'Incomplete columns for ' + id);
+    assert(body.includes('href="https://'), 'Missing source for ' + id);
+  }
+}
 
 for (const [name,lang] of [['index.html','en'], ['index.zh-Hant.html','zh-Hant']]) {
   const home = readFileSync(join(root,name), 'utf8');

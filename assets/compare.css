@@ -1,0 +1,102 @@
+/* Reuse the home page wave field, with clear space for the buying question. */
+.compare-intro { position:relative; isolation:isolate; padding:clamp(44px,5.5vw,80px) 0 36px }
+.compare-intro::before { content:""; pointer-events:none; position:absolute; inset:0 0 -20% 20%; background:url(waves.webp) 85% 50%/cover; mask-image:radial-gradient(ellipse 53% 52% at 84% 48%,#0009,transparent); z-index:-1 }
+.compare-intro h1 { font-size:clamp(2.25rem,4.3vw,4.3rem) }
+.compare-intro p { margin-top:20px; max-width:43em; font-size:1.1rem; line-height:1.8 }
+.compare-intro p:lang(zh-Hant) { max-width:35em }
+.product-choices { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 36px }
+.product-choices a { display:flex; justify-content:center; align-items:center; text-align:center; padding:11px 23px; border-radius:50px; min-height:46px; font-weight:650; font-size:.94rem; color:var(--muted); background:#081120; border:1px solid #293952 }
+.product-choices a:hover { color:white; background:#142741; border-color:#54729a }
+.product-choices a[aria-current] { color:#041428; background:linear-gradient(115deg,#6ee3fb,#55baff); border-color:transparent; box-shadow:0 6px 30px #199ffb22 }
+/* Keep the product choices visible when visiting a shared comparison. */
+.comparison { scroll-margin-top:10rem }
+.comparison:not([hidden]) + .comparison { margin-top:58px }
+.buyer-question { display:grid; grid-template-columns:34% 1fr; gap:5%; align-items:center; padding:30px 0; border-top:1px solid var(--line) }
+.buyer-question h2,.before-switch h2 { font-size:clamp(1.35rem,1.9vw,1.8rem); line-height:1.32; letter-spacing:-.028em }
+.buyer-question p,.before-switch p { font-size:1rem; line-height:1.8 }
+.comparison table { border-spacing:0; table-layout:fixed; text-align:left; width:100%; border:1px solid #243652; border-radius:18px; background:var(--pane) }
+.comparison th,.comparison td { padding:18px clamp(14px,1.9vw,29px); line-height:1.65; vertical-align:middle; overflow-wrap:anywhere }
+.comparison th { font-weight:650 }
+.comparison thead th { background:#101e33; font-size:1.08rem; position:sticky; top:var(--bar); z-index:1; box-shadow:0 1px #283e5d }
+.comparison thead th:first-child { width:22%; border-top-left-radius:17px; color:var(--dim); font-size:.94rem }
+.comparison thead th:last-child { border-top-right-radius:17px }
+.comparison thead th:nth-child(2) { background:#123153; color:#86e5ff }
+.comparison th .icon { font-size:.95em; color:var(--sky); margin-right:10px; vertical-align:-.26em }
+.comparison tbody tr+tr > * { border-top:1px solid #21314a }
+.comparison tbody th { font-size:.95rem }
+.comparison td { font-size:.96rem; color:#c4d1e4 }
+.comparison td:nth-child(2) { background:#0a2039; color:#e9f3ff }
+.compare-sources { display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px; margin-top:24px; font-size:.88rem }
+.compare-sources a { display:inline-flex; gap:4px; align-items:center; color:var(--sky); padding-block:5px }
+.compare-sources a:hover { text-decoration:underline; text-underline-offset:4px }
+.compare-sources a .icon { font-size:.88em; transform:rotate(-45deg) }
+.review-date { margin-top:12px; font-size:.85rem; line-height:1.85; color:var(--dim) }
+.before-switch { display:grid; grid-template-columns:34% 1fr; gap:5%; border-top:1px solid var(--line); padding-top:52px; margin:54px 0 var(--space) }
+.before-switch h3 { font-size:1.2rem; line-height:1.5; letter-spacing:-.016em; margin-bottom:10px }
+.before-switch p+h3 { margin-top:26px }
+@media (max-width:980px) {
+  .product-choices a { font-size:.91rem; padding-inline:18px }
+  .comparison thead th:first-child { width:24% }
+  .comparison th .icon { margin-right:6px }
+}
+@media (max-width:820px) {
+  .buyer-question,.before-switch { grid-template-columns:1fr; gap:14px }
+  .compare-intro { padding-block:38px 25px }
+  .compare-intro p { font-size:1rem }
+  .product-choices { display:grid; grid-template-columns:1fr 1fr; margin-bottom:22px; gap:8px }
+  .product-choices a { font-size:.91rem; padding:9px; line-height:1.4; border-radius:14px }
+  .before-switch { padding-top:34px; margin-top:40px; gap:28px }
+  .before-switch .text-link { margin-top:14px }
+  .comparison thead th { font-size:1rem }
+}
+@media screen and (max-width:700px) {
+  .compare-intro h1 { font-size:clamp(1.65rem,6.75vw,2.5rem) }
+  .compare-intro::before { inset:0; opacity:.36 }
+  .compare-intro p { margin-top:15px; font-size:.95rem }
+  .buyer-question { padding:23px 0 }
+  .buyer-question p,.before-switch p { font-size:.95rem; line-height:1.76 }
+  .comparison table,.comparison tbody,.comparison thead { display:block }
+  .comparison tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .comparison thead { position:sticky; top:var(--bar); z-index:1 }
+  .comparison thead th { display:flex; align-items:center; font-size:clamp(.81rem,3.58vw,1rem); overflow-wrap:normal; line-height:1.38; position:static }
+  .comparison thead th:first-child { display:none }
+  .comparison thead th:nth-child(2) { border-top-left-radius:17px }
+  .comparison thead .icon { display:none }
+  .comparison th,.comparison td { padding:13px clamp(10px,3vw,17px) }
+  .comparison tbody th { grid-column:1 / -1; font-size:.87rem; padding-block:9px; background:#111e30 }
+  .comparison td { font-size:.89rem; line-height:1.66 }
+  .comparison tbody tr:last-child td:nth-child(2) { border-bottom-left-radius:17px }
+  .compare-sources { gap:6px 16px; margin-top:21px }
+  .compare-sources strong { flex-basis:100% }
+}
+@media screen and (max-width:400px) {
+  .product-choices a { font-size:.82rem; padding-inline:5px }
+  .comparison table { margin-inline:-2vw; width:calc(100% + 4vw) }
+  .comparison td { font-size:.86rem }
+}
+.before-switch p a { color:var(--sky); text-decoration:underline; text-underline-offset:3px }
+.print-heading,.print-note { display:none }
+@media print {
+  @page { margin:14mm }
+  :root { color-scheme:light; background:white; --sky:#09649d }
+  .skip,.compare-intro,.product-choices,.before-switch,footer { display:none }
+  .comparisons { width:100% }
+  .comparison[hidden],.comparison { display:block !important; break-inside:avoid }
+  .comparison:not([hidden]) + .comparison,.comparison + .comparison { margin:0; break-before:page }
+  .print-heading { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:2px solid var(--sky); color:var(--sky); font-size:11pt; font-weight:700 }
+  .buyer-question { display:block; padding:20px 0; border:0 }
+  .buyer-question h2 { font-size:18pt; color:#102a46 }
+  .buyer-question p { margin-top:10px; font-size:11pt; line-height:1.6 }
+  .comparison table { border-radius:12px; border-color:#aabccc; background:white; print-color-adjust:exact }
+  .comparison th,.comparison td,.comparison td:nth-child(2) { color:#1a2c43; padding:12px; font-size:10pt; line-height:1.55 }
+  .comparison thead th,.comparison thead th:first-child,.comparison thead th:nth-child(2) { color:#143450; position:static; font-size:10.5pt; background:#e6eef5; box-shadow:none }
+  .comparison thead th:nth-child(2) { color:#084575; background:#d2edfd }
+  .comparison td:nth-child(2) { background:#f0f9ff }
+  .comparison tbody tr+tr > * { border-color:#c5d1dd }
+  .comparison th .icon { display:none }
+  .print-note { display:block; margin-top:22px; border-left:3px solid var(--sky); padding-left:14px; font-size:10pt; line-height:1.6; color:#1a2c43 }
+  .print-note strong { display:block; color:#084575; margin-bottom:3px }
+  .compare-sources { margin-top:16px; font-size:9.5pt; gap:3px 15px }
+  .compare-sources a { text-decoration:underline; text-underline-offset:3px }
+  .review-date { color:#4b5f72; font-size:9pt; line-height:1.55 }
+}

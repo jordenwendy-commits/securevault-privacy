@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { icon } from './icons.mjs';
 import { phone, features, featurePanel } from './preview.mjs';
 import { guide } from './guide.mjs';
+import { compare } from './compare.mjs';
 import { verification, about } from './stories.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -19,6 +20,7 @@ function pageShell(page, zh, render) {
   const nav = [
     ['home', t('Home','首頁'), section('home')],
     ['features', t('Features','功能'), section('features')],
+    ['compare', t('Compare','產品比較'), path('compare',zh)],
     ['guide', t('User guide','使用教學'), path('guide',zh)],
     ['security', t('Security','安全性'), section('security')],
     ['verification', t('Formal verification','形式化驗證'), path('verification',zh)],
@@ -26,12 +28,14 @@ function pageShell(page, zh, render) {
     ['privacy', t('Privacy','隱私權政策'), section('privacy')]
   ];
   const titles = {
+    compare:t('Compare Android password managers – SecureVault','Android 密碼管理工具比較｜SecureVault'),
     guide:t('Android user guide – SecureVault','Android 使用教學｜SecureVault'),
     index:t('SecureVault – Offline password manager for Android','SecureVault｜Android 離線密碼管理工具'),
     verification:t('Formal verification in Lean 4 – SecureVault','Lean 4 形式化驗證｜SecureVault'),
     about:t('Jordan Lee – The story behind SecureVault','Jordan Lee｜SecureVault 背後的故事')
   };
   const description = {
+    compare:t('Compare SecureVault with Google Password Manager, Bitwarden, 1Password and KeePassDX for Android. Check sync, offline access, phone changes, passkeys and pricing.','比較 SecureVault、Google 密碼管理工具、Bitwarden、1Password 與 KeePassDX 在 Android 上的離線操作、同步、換機、通行金鑰和收費方式。'),
     guide:t('Follow four interactive Android tutorials. Create a SecureVault vault, save passwords, set up Autofill, and restore a Google Drive backup on a new phone.','透過四堂 Android 互動教學，學習建立 SecureVault 保管庫、新增密碼、設定自動填入，以及用 Google 雲端硬碟備份與換機還原。'),
     index:t('Explore SecureVault by FaradayLab. Store logins, notes and photos on your Android device, choose where you back up, and read the privacy policy.','認識 FaradayLab 的 SecureVault。將登入資料、筆記與照片保存在 Android 手機，自行決定備份位置，並查閱隱私權政策。'),
     verification:t('See how Jordan Lee uses Lean 4 to check models of pattern delays, automatic locking, and recovery word changes.','了解 Jordan Lee 如何使用 Lean 4 驗證圖形解鎖等待時間、背景鎖定與更換復原詞的模型。'),
@@ -44,6 +48,9 @@ function pageShell(page, zh, render) {
   }
   if (page === 'guide') {
     resources.push('<link rel="stylesheet" href="assets/guide.css">', '<script defer src="assets/guide.js"></script>');
+  }
+  if (page === 'compare') {
+    resources.push('<link rel="stylesheet" href="assets/compare.css">', '<script defer src="assets/compare.js"></script>');
   }
   const current = page === 'index' ? 'home' : page;
   return `<!DOCTYPE html>
@@ -172,7 +179,10 @@ function index({t, lang, zh}) {
   </ul>
   <section id="features" class="block wrap">
     <div class="eyebrow">${t('Features','功能介紹')}</div>
-    <h2>${t('Inside SecureVault','探索 SecureVault')}</h2>
+    <div class="features-heading">
+      <h2>${t('Inside SecureVault','探索 SecureVault')}</h2>
+      <a class="text-link" href="${path('compare',zh)}">${t('Compare password managers','與其他密碼管理工具比較')} ${icon('arrow')}</a>
+    </div>
     <div class="showcase">
       <div class="switches" aria-label="${t('Explore a feature','選擇功能')}">
         ${features.map((f,i)=>`<button aria-pressed="${i===0}" aria-controls="feature-${i}">${icon(f.icon)} ${t(...f.name)} ${icon('arrow')}</button>`).join('\n        ')}
@@ -225,7 +235,7 @@ function index({t, lang, zh}) {
 }
 
 for (const zh of [false,true]) {
-  for (const [page,render] of Object.entries({index, guide, verification, about})) {
+  for (const [page,render] of Object.entries({index, guide, compare, verification, about})) {
     writeFileSync(new URL(path(page,zh),root), pageShell(page,zh,render));
   }
 }
