@@ -72,6 +72,9 @@ for (const suffix of ['', '.zh-Hant']) {
 
 for (const [name,lang] of [['index.html','en'], ['index.zh-Hant.html','zh-Hant']]) {
   const home = readFileSync(join(root,name), 'utf8');
+  const hero = home.match(/<section class="hero"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert(hero?.replace(/<[^>]*>/g,'').includes('We can’t lose what we never hold.'), 'Missing brand line in ' + name);
+  assert(home.includes('<details id="vault-storage"'), 'Missing vault storage explanation in ' + name);
   const policy = readFileSync(join(root,'privacy',lang + '.html'), 'utf8');
   const paragraphs = [...policy.matchAll(/<p>.*?<\/p>/g)].map(m => m[0]).filter(p => !p.includes('../terms/'));
   assert(paragraphs.length > 10);

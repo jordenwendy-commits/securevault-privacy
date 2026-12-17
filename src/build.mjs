@@ -37,7 +37,7 @@ function pageShell(page, zh, render) {
   const description = {
     compare:t('Compare SecureVault with Google Password Manager, Bitwarden, 1Password and KeePassDX for Android. Check sync, offline access, phone changes, passkeys and pricing.','比較 SecureVault、Google 密碼管理工具、Bitwarden、1Password 與 KeePassDX 在 Android 上的離線操作、同步、換機、通行金鑰和收費方式。'),
     guide:t('Follow four interactive Android tutorials. Create a SecureVault vault, save passwords, set up Autofill, and restore a Google Drive backup on a new phone.','透過四堂 Android 互動教學，學習建立 SecureVault 保管庫、新增密碼、設定自動填入，以及用 Google 雲端硬碟備份與換機還原。'),
-    index:t('Explore SecureVault by FaradayLab. Store logins, notes and photos on your Android device, choose where you back up, and read the privacy policy.','認識 FaradayLab 的 SecureVault。將登入資料、筆記與照片保存在 Android 手機，自行決定備份位置，並查閱隱私權政策。'),
+    index:t('SecureVault encrypts passwords, PINs and photos offline on Android. FaradayLab never receives a copy of your vault. You choose where to store encrypted backups.','SecureVault 在 Android 手機上離線加密密碼、PIN 碼與照片。FaradayLab 不會收到你的保管庫副本，加密備份存在哪裡由你決定。'),
     verification:t('See how Jordan Lee uses Lean 4 to check models of pattern delays, automatic locking, and recovery word changes.','了解 Jordan Lee 如何使用 Lean 4 驗證圖形解鎖等待時間、背景鎖定與更換復原詞的模型。'),
     about:t('Meet Jordan Lee, a wireless engineer in Taiwan, and discover how his interest in quantum information shapes his work on SecureVault.','認識來自臺灣的無線通訊工程師 Jordan Lee，了解他開發 SecureVault 的初衷與量子研究夢想。')
   };
@@ -129,6 +129,7 @@ function policy(lang,t) {
 }
 
 function index({t, lang, zh}) {
+  const slogan = '<span>We can’t lose</span> what we <em>never hold.</em>';
   const facts = [
     ['offline',t('Fully offline','完全離線'),t('No internet permission','無需網路權限')],
     ['lock','AES-256-GCM',t('Authenticated encryption','具完整性驗證的加密')],
@@ -144,6 +145,11 @@ function index({t, lang, zh}) {
       t('Your phone uses this key to encrypt passwords, photos and .svbackup files.','手機用這把金鑰保護密碼、照片和 .svbackup 備份檔。')]
   ];
   const topics = [
+    ['vault-storage','offline', t('Does FaradayLab keep a copy of my vault?','FaradayLab 會保留我的保管庫副本嗎？'),
+      t('No. SecureVault stores your vault on your Android phone. The app has no internet permission. FaradayLab doesn’t run a vault sync service. You can open, add and edit entries offline.',
+        '不會。保管庫存在你的 Android 手機上。SecureVault 沒有網路權限，FaradayLab 也沒有提供保管庫同步服務。離線時，你仍可查看、新增和修改資料。'),
+      t('You choose where to save encrypted backups. If you pick a cloud folder, your cloud storage app handles the upload. To restore on a new phone, you need the backup file and its 24 recovery words. Keep them separate.',
+        '加密備份存在哪裡，由你決定。如果選擇雲端資料夾，上傳由你的雲端儲存 App 處理。換機時需要備份檔和對應的 24 個復原詞，請將兩者分開保管。')],
     ['vault-key','key', t('How does my phone protect the vault key?','手機如何保護保管庫金鑰？'),
       t('SecureVault derives a second key from your unlock pattern using 600,000 rounds of PBKDF2-HMAC-SHA256. This key encrypts the vault key stored on your phone. Choose a pattern that’s hard to guess. On supported devices, you can add another layer of protection with Android Keystore and strong biometric authentication.','SecureVault 將解鎖圖形透過 PBKDF2-HMAC-SHA256 運算 60 萬次，衍生另一把金鑰，用來加密手機上保存的保管庫金鑰。請選擇難以猜測的圖形。支援的裝置還可搭配 Android Keystore 和強式生物辨識，多加一層保護。')],
     ['encryption','lock', t('What does encryption protect?','加密能保護哪些資料？'),
@@ -164,8 +170,9 @@ function index({t, lang, zh}) {
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="product">${icon('shield')}SecureVault</div>
-        <h1>${t('Your data.<br>Your keys.<br><em>Your control.</em>','你的資料。<br>你的金鑰。<br><em>由你掌握。</em>')}</h1>
-        <p>${t('Keep passwords, PINs and photos together under one account. SecureVault encrypts them offline on Android. Pay once, no subscription.','一個帳號，多組密碼。把登入密碼、PIN 碼與照片放在同一筆資料裡，在 Android 手機上離線加密。一次買斷，免訂閱。')}</p>
+        ${zh ? `<h1>你的密碼，<br><em>由你保管。</em></h1>
+        <div class="brand-line" lang="en">${slogan}</div>` : `<h1>${slogan}</h1>`}
+        <p>${t('SecureVault encrypts passwords, PINs and photos offline on your Android phone. We never receive a copy of your vault. Pay once, no subscription.','SecureVault 在 Android 手機上離線加密多組密碼、PIN 碼與照片。我們不會收到你的保管庫副本。一次買斷，免訂閱。')}</p>
         <div class="ctas">
           <a class="button primary" href="#features">${t('Explore features','探索功能')} ${icon('down')}</a>
           <a class="button secondary" href="${path('guide',zh)}">${icon('play')} ${t('User guide','使用教學')}</a>

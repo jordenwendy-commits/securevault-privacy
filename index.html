@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SecureVault – Offline password manager for Android | FaradayLab</title>
-  <meta name="description" content="Explore SecureVault by FaradayLab. Store logins, notes and photos on your Android device, choose where you back up, and read the privacy policy.">
+  <meta name="description" content="SecureVault encrypts passwords, PINs and photos offline on Android. FaradayLab never receives a copy of your vault. You choose where to store encrypted backups.">
   <meta name="theme-color" content="#050a15">
   <link rel="icon" href="assets/orbit.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
@@ -54,8 +54,8 @@
       <div class="hero-copy">
         <div class="product"><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.1 5.4 3 8.4 3.6v6c0 4.6-3.7 8.4-8.4 10.4-4.7-2-8.4-5.8-8.4-10.4v-6C6.6 5 9.5 4.1 12 2Z"/><path d="m8.6 11.9 2.3 2.4 4.9-5"/></svg>SecureVault</div>
-        <h1>Your data.<br>Your keys.<br><em>Your control.</em></h1>
-        <p>Keep passwords, PINs and photos together under one account. SecureVault encrypts them offline on Android. Pay once, no subscription.</p>
+        <h1><span>We can’t lose</span> what we <em>never hold.</em></h1>
+        <p>SecureVault encrypts passwords, PINs and photos offline on your Android phone. We never receive a copy of your vault. Pay once, no subscription.</p>
         <div class="ctas">
           <a class="button primary" href="#features">Explore features <svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
@@ -280,7 +280,14 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
       <div class="answers">
-        <details id="vault-key" open>
+        <details id="vault-storage" open>
+          <summary><svg class="icon i-offline" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20M8.3 5a16 16 0 0 1 13.9 3M2 8c.9-.8 1.8-1.4 2.9-1.9M13.5 9a12 12 0 0 1 5.7 2.4m-14.4.1a12 12 0 0 1 3.6-2M8 15a6.6 6.6 0 0 1 5-1.3"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg> Does FaradayLab keep a copy of my vault? <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <p>No. SecureVault stores your vault on your Android phone. The app has no internet permission. FaradayLab doesn’t run a vault sync service. You can open, add and edit entries offline.</p>
+          <p>You choose where to save encrypted backups. If you pick a cloud folder, your cloud storage app handles the upload. To restore on a new phone, you need the backup file and its 24 recovery words. Keep them separate.</p>
+        </details>
+        <details id="vault-key">
           <summary><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg> How does my phone protect the vault key? <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
