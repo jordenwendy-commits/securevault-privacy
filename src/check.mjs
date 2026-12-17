@@ -53,8 +53,12 @@ for (const suffix of ['', '.zh-Hant']) {
   assert.deepEqual(peers.map(match=>match[1]), ['google','bitwarden','1password','keepassdx']);
   for (const [,id,body] of peers) {
     assert(page.includes(`href="#${id}" aria-controls="${id}"`), 'Missing selector for ' + id);
-    assert.equal((body.match(/scope="row"/g)||[]).length,6, 'Missing comparison criteria for ' + id);
-    assert.equal((body.match(/<td>/g)||[]).length,12, 'Incomplete columns for ' + id);
+    assert(body.includes(`href="guide${suffix}.html#`), 'Missing tutorial for ' + id);
+    const strengths = body.match(/<tbody>\s*<tr class="advantages">([\s\S]*?)<\/tr>/)?.[1];
+    assert(strengths, 'Lead with strengths for ' + id);
+    assert.equal((strengths.match(/<td>[^<]+<\/td>/g)||[]).length,2, 'Explain both products’ strengths for ' + id);
+    assert.equal((body.match(/scope="row"/g)||[]).length,7, 'Missing comparison criteria for ' + id);
+    assert.equal((body.match(/<td>/g)||[]).length,14, 'Incomplete columns for ' + id);
     assert(body.includes('href="https://'), 'Missing source for ' + id);
   }
 }
