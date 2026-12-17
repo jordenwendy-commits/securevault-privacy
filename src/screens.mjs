@@ -148,7 +148,7 @@ export function screen(t, name, highlight=false) {
     case 'backup': return settings+`<div class="sv-pro">☆　Premium Member</div>`+
       group(t('DATA MANAGEMENT','資料管理'),
         target(row('folder',folder,t('Encrypted backups to your folder or another place','把加密備份存到你選的資料夾或其他位置'),icon('chevron')))+
-        row('down',t('Import Backup','匯入備份'),t('Load .svbackup or .json file','從本機載入 .svbackup 或 .json 檔案'),icon('chevron'))+
+        row('down',t('Import Backup','匯入備份'),t('Load an encrypted .svbackup file','載入 .svbackup 加密備份檔'),icon('chevron'))+
         row('backup',t('Change recovery phrase','更換復原詞'),'',icon('chevron')))+
       group(t('APPEARANCE','外觀設定'),row('phone',t('Theme','主題'),t('System default','跟隨系統')));
     case 'elsewhere': return bar(folder)+`<div class="sv-backup">

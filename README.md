@@ -3,6 +3,7 @@
 Static English and Traditional Chinese product pages for the SecureVault Android app. GitHub Pages can serve this directory as-is. Fonts, artwork and scripts are local. The site has no analytics, form submissions or external dependencies at runtime.
 
 - [English](index.html) · [繁體中文](index.zh-Hant.html)
+- [Compare password managers](compare.html) · [產品比較](compare.zh-Hant.html)
 - [Android user guide](guide.html) · [Android 使用教學](guide.zh-Hant.html)
 - [Formal verification](verification.html) · [形式化驗證](verification.zh-Hant.html)
 - [About Jordan Lee](about.html) · [關於開發者](about.zh-Hant.html)
@@ -10,7 +11,7 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 
 ## Editing and checking the website
 
-Use Node.js 18 or newer. Edit the bilingual templates under `src/` and the CSS and JavaScript files under `assets/`. Regenerate all eight pages and commit the output with the templates.
+Use Node.js 18 or newer. Edit the bilingual templates under `src/` and the CSS and JavaScript files under `assets/`. Regenerate all ten pages and commit the output with the templates.
 
 ```sh
 node src/build.mjs
@@ -18,6 +19,10 @@ node src/check.mjs
 ```
 
 For local testing, serve this directory with `python3 -m http.server 3000 --bind 127.0.0.1`. Check both language choices, the mobile menu, feature previews, the four tutorials, and the direct policy links.
+
+## Product comparisons
+
+The comparison pages support `#google`, `#bitwarden`, `#1password` and `#keepassdx` in both languages. Each fragment opens the matching comparison. All four tables remain readable without JavaScript. Print either page to share all four comparisons, one per A4 sheet. When updating `src/compare.mjs`, check the Android release and the linked product documentation, then update the shared review date and version.
 
 ## Android tutorials
 

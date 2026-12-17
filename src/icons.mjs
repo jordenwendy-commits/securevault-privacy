@@ -1,5 +1,6 @@
 // Inline line icons inherit text color and work even when opened locally.
 const shapes = {
+  tag: '<path d="M3 3h9l9 9a1.6 1.6 0 0 1 0 2l-7 7a1.6 1.6 0 0 1-2 0l-9-9z"/><circle cx="8" cy="8" r="1.45"/>',
   atom: '<ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(-45 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
   dice: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h.1m4 4h.1m4 4h.1m-8 0h.1m8-8h.1" stroke-width="2.6"/>',
   info: '<circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/>',
