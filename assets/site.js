@@ -35,6 +35,9 @@ document.addEventListener('focusin', event => {
 
 function keepAnchor() {
   for (const link of language.querySelectorAll('a')) link.hash = location.hash;
+  // Reveal the linked answer on direct visits and after a language switch.
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('.answers details')) target.open = true;
 }
 keepAnchor();
 window.addEventListener('hashchange', keepAnchor);

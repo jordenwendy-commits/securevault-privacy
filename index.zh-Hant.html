@@ -208,30 +208,52 @@
       <div class="section-lead">
         <div class="eyebrow">安全設計</div>
         <h2>保管庫如何<br>保護你的隱私</h2>
-        <p>Android App 離線運作，裝置負責加密與解鎖。備份存在哪裡，由你決定。</p>
+        <p>即使你選擇把備份存到雲端，SecureVault 也會先在 Android 手機上離線加密。</p>
+        <ol class="key-flow" aria-label="從復原詞到資料加密">
+          <li><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></svg><div><strong>24 個復原詞</strong><span>SecureVault 在手機上依照 BIP39 標準產生這組單字。</span></div></li>
+          <li><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div><strong>256 位元保管庫金鑰</strong><span>換手機時，依原順序輸入這組單字，就能還原同一把金鑰。</span></div></li>
+          <li><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><div><strong>AES-256-GCM</strong><span>手機用這把金鑰保護密碼、照片和 .svbackup 備份檔。</span></div></li>
+        </ol>
         <a class="text-link" href="#privacy">閱讀隱私權政策 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
       <div class="answers">
-        <details open>
+        <details id="vault-key" open>
           <summary><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg> 金鑰存在哪裡？ <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg> 手機如何保護保管庫金鑰？ <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-          <p>SecureVault 由 24 個復原詞衍生保管庫金鑰，再以解鎖圖形透過 PBKDF2-HMAC-SHA256 運算 600,000 次，產生另一把金鑰來保護它。支援的裝置可選擇啟用 Android Keystore 和強式生物辨識，增加一層保護。</p>
+          <p>SecureVault 將解鎖圖形透過 PBKDF2-HMAC-SHA256 運算 60 萬次，衍生另一把金鑰，用來加密手機上保存的保管庫金鑰。請選擇難以猜測的圖形。支援的裝置還可搭配 Android Keystore 和強式生物辨識，多加一層保護。</p>
         </details>
-        <details >
+        <details id="encryption">
           <summary><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg> 加密能保護哪些資料？ <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
           <p>SecureVault 使用 AES-256-GCM 加密敏感欄位、照片與備份檔。每次加密都產生新的隨機初始值，解密時會先檢查驗證標籤。App 沒有帳號伺服器，Android 正式版也不要求網路權限。</p>
         </details>
-        <details >
+        <details id="ecc">
+          <summary><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.1 5.4 3 8.4 3.6v6c0 4.6-3.7 8.4-8.4 10.4-4.7-2-8.4-5.8-8.4-10.4v-6C6.6 5 9.5 4.1 12 2Z"/><path d="m8.6 11.9 2.3 2.4 4.9-5"/></svg> 如果 ECC 被破解，我的密碼會外洩嗎？ <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <p>即使有人取得你的加密備份檔，光靠破解橢圓曲線密碼學（ECC）也無法解開它。SecureVault 使用對稱加密保護保管庫與備份。換機時，新手機能從復原詞重新產生同一把金鑰，兩支手機無需透過 ECC 或 RSA 交換金鑰。</p>
+          <p>App 更新的數位簽章、雲端硬碟的連線加密，都可能用到公鑰密碼技術。這些環節是否受影響，要看各自使用的演算法和軟體。</p>
+        </details>
+        <details id="quantum">
+          <summary><svg class="icon i-atom" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(-45 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.4" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg> 量子電腦會影響保管庫的安全嗎？ <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <p>足夠強大的量子電腦可以用 Shor 演算法破解 ECC 和 RSA。這種方法不適用於 AES-256，但量子搜尋仍可能加快嘗試不同 AES 金鑰的速度。</p>
+          <p>這項分析只涵蓋已儲存資料的加密方式。單憑這點，無法保證整個 App 或手機都能抵抗量子攻擊。</p>
+        </details>
+        <details id="recovery">
           <summary><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg> 手機遺失時怎麼辦？ <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
           <p>請在手機以外的地方保存一份已測試的加密備份，並另外離線保管對應的復原詞。復原詞用來還原金鑰，檔案則保存資料。FaradayLab 無法代為取回兩者。若選擇雲端資料夾，上傳由該服務商依自己的政策處理。</p>
         </details>
-        <details >
+        <details id="sensitive-data">
           <summary><svg class="icon i-phone" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg> 哪些資料不適合存放？ <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
