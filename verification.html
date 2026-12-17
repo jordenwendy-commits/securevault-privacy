@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formal verification in Lean 4 – SecureVault | FaradayLab</title>
+  <meta name="description" content="See how Jordan Lee uses Lean 4 to check models of pattern delays, automatic locking, and recovery word changes.">
+  <meta name="theme-color" content="#050a15">
+  <link rel="icon" href="assets/orbit.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
+  <link rel="alternate" hreflang="en" href="https://jordenwendy-commits.github.io/securevault-privacy/verification.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://jordenwendy-commits.github.io/securevault-privacy/verification.zh-Hant.html">
+  <link rel="stylesheet" href="assets/site.css">
+  <noscript><link rel="stylesheet" href="assets/without-js.css"></noscript>
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="verification">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html#home"><img src="assets/orbit.svg" alt="" width="39" height="39">FaradayLab</a>
+      <nav id="navigation" aria-label="Main">
+        <a data-page="home" href="index.html#home" >Home</a>
+        <a data-page="features" href="index.html#features" >Features</a>
+        <a data-page="security" href="index.html#security" >Security</a>
+        <a data-page="verification" href="verification.html" aria-current="page">Formal verification</a>
+        <a data-page="about" href="about.html" >About</a>
+        <a data-page="privacy" href="index.html#privacy" >Privacy</a>
+      </nav>
+      <div class="actions">
+        <a class="mobile-privacy" href="index.html#privacy">Privacy</a>
+        <details class="language">
+          <summary aria-label="Language, English"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>EN<svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div>
+            <a href="verification.html" lang="en" hreflang="en" aria-current="true">English<svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></a>
+            <a href="verification.zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant" >繁體中文</a>
+          </div>
+        </details>
+        <button class="menu" aria-expanded="false" aria-label="Navigation menu" aria-controls="navigation"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <div class="proof-head wrap split">
+      <div>
+        <div class="eyebrow">Formal verification</div>
+        <h1>What can<br>we prove?</h1>
+        <p>I use Lean 4, a proof assistant, to describe a few rules of SecureVault precisely and check what follows from them. Here are three questions those models answer.</p>
+      </div>
+      <div class="wave-figure" aria-hidden="true"><span>∀</span><span>λ</span><span>∃</span><b>Lean 4</b></div>
+    </div>
+    <div class="wrap proofs">
+      <section>
+        <div class="proof-icon"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg></div>
+        <div><h2>What happens after a wrong pattern?</h2><p>In the model, the first four mistakes have no delay. The fifth adds a 30-second wait. The delay doubles for each further mistake until it reaches one hour. Restarting the app preserves the counter. A correct pattern clears it.</p></div>
+        <div class="result"><code>Lockout.wait_monotone</code><p>Another failed attempt can never shorten the wait.</p></div>
+      </section>
+      <section>
+        <div class="proof-icon"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg></div>
+        <div><h2>Can a vault stay open in the background?</h2><p>Every setting in the model has a background time limit. Even when the foreground idle timer is off, the background limit is 15 minutes. Once elapsed time reaches the limit, the model stays locked as time advances.</p></div>
+        <div class="result"><code>BackgroundLock.off_still_locks</code><p>With idle locking off, 900 seconds away is enough to lock the vault.</p></div>
+      </section>
+      <section>
+        <div class="proof-icon"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg></div>
+        <div><h2>What if a recovery word change is interrupted?</h2><p>The model breaks the change into steps. It copies and seals the data under the new key, records progress, then replaces the old copies. It considers a stop between any two modeled steps.</p></div>
+        <div class="result"><code>Rekey.every_stop_is_recoverable</code><p>Either one key can open every data store, or unlocking with the new words can finish the change.</p></div>
+      </section>
+    </div>
+    <div class="reading limits">
+      <h2>What the proofs assume</h2>
+      <p>The models assume that encryption behaves as specified, saved state survives a restart and completed writes persist. They describe decisions at defined steps. Real hardware can fail during a write, and Android can delay a timer when it suspends an app.</p>
+      <p>These proofs cover the models. The cryptographic algorithms, the storage format, the device itself and the correspondence between the models and the app code still need separate testing and review. Clipboard and autofill behavior also depend on Android.</p>
+      <p>I plan to publish the Lean source and instructions for checking the proofs. The names above identify the theorems in the current models.</p>
+      <a class="text-link" href="index.html#security">Back to security <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div></main>
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="index.html#home"><img src="assets/orbit.svg" alt="" width="39" height="39">FaradayLab</a>
+      <div class="foot-links">
+        <a href="privacy/en.html">Privacy policy</a>
+        <a href="terms/en.html">Terms of service</a>
+        <a href="mailto:securevault.faradaylab@gmail.com">Contact <svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></a>
+      </div>
+      <small>© FaradayLab</small>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+const nav = document.querySelector('#navigation');
+const menu = document.querySelector('.menu');
+const language = document.querySelector('.language');
+const narrow = matchMedia('(max-width: 855px)');
+
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  if (open) {
+    language.open = false;
+    nav.querySelector('a').focus({ preventScroll: true });
+  }
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+narrow.addEventListener('change', () => setMenu(false));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+  if (!language.contains(event.target)) language.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (language.open) {
+    language.open = false;
+    language.querySelector('summary').focus();
+  }
+  if (nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.addEventListener('focusin', event => {
+  if (!language.contains(event.target)) language.open = false;
+  if (!nav.contains(event.target) && !menu.contains(event.target)) setMenu(false);
+});
+
+function keepAnchor() {
+  for (const link of language.querySelectorAll('a')) link.hash = location.hash;
+}
+keepAnchor();
+window.addEventListener('hashchange', keepAnchor);
+
+const buttons = document.querySelectorAll('.switches button');
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    for (const tab of buttons) {
+      const selected = tab === button;
+      tab.setAttribute('aria-pressed', String(selected));
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+    }
+  });
+}
+
+if (document.body.classList.contains('index')) {
+  const links = [...nav.querySelectorAll('[data-page]')];
+  const sections = links.map(link => document.getElementById(link.dataset.page));
+  let current;
+  function highlight() {
+    const line = document.querySelector('header').offsetHeight + 40;
+    let active = 0;
+    sections.forEach((el, i) => {
+      if (el.getBoundingClientRect().top <= line) active = i;
+    });
+    if (current === active) return;
+    current = active;
+    links.forEach((link, i) => {
+      if (i === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  highlight();
+  document.addEventListener('scroll', highlight, { passive: true });
+  window.addEventListener('resize', highlight);
+}
+
+// One short wave-packet animation when the closing quote scrolls into view.
+const ending = document.querySelector('.farewell');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+if (ending && !still.matches && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+    const canvas = ending.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx || still.matches) return;
+    const points = Array.from({length:2400}, () => ({
+      x: Math.random() * 800, depth: Math.random() - .5, radius: Math.random() * 1.4 + .4
+    }));
+    const start = performance.now();
+    ending.classList.add('dissolving');
+    function draw(now) {
+      const t = Math.min((now - start) / 4200, 1);
+      ctx.clearRect(0, 0, 800, 320);
+      if (still.matches) {
+        ending.classList.remove('dissolving');
+        return;
+      }
+      const spread = Math.min(1, t * 1.6);
+      const reveal = Math.sin(spread * Math.PI / 2) ** 2;
+      ctx.globalCompositeOperation = 'lighter';
+      for (const p of points) {
+        const x = 400 + (p.x - 400) * (.29 + reveal * .71);
+        const envelope = Math.exp(-(((x - 400) / 225) ** 2));
+        const phase = x / 44 - t * 7 + p.depth * 3;
+        const y = 162 + envelope * (Math.sin(phase) * 90 + Math.cos(phase * 2) * 12)
+          + p.depth * (125 - reveal * 77);
+        ctx.globalAlpha = Math.min(1, p.radius * envelope * reveal * .8);
+        ctx.fillStyle = p.depth > 0 ? '#39cfff' : '#2a7dff';
+        ctx.fillRect(x,y,p.radius,p.radius);
+      }
+      if (t < 1) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }, {threshold:.55});
+  observer.observe(ending);
+}
