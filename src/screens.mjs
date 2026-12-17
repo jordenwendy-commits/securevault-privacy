@@ -11,8 +11,8 @@ const repeat = (n, draw) => Array.from({length:n}, (_,i)=>draw(i)).join('');
 const logo = `<svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
   <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg>`;
 
-function item(i, drag=true) {
-  const [name,color] = entries[i];
+function item(i, drag=true, entry=entries[i]) {
+  const [name,color] = entry;
   return `<div class="sv-item">${drag?'<i class="sv-grip"></i>':''}<b style="background:${color}">${name[0]}</b>
     <div><strong>${name}</strong><small>${sample}</small></div><time>2026-05-18</time></div>`;
 }
@@ -60,12 +60,19 @@ export function screen(t, name, highlight=false) {
     target(field(account,sample,'mail'),name==='details')+
     field(t('Aliases','別名'),t('Personal','個人'),'folder')+
     `<small>${t('Color','顏色')}</small><div class="sv-colors">${['7c3aed','2563eb','15803d','c2410c','db2777','b45309','7c3aed','dc2626','0f766e','0e7490','4338ca','78350f','475569'].map((c,i)=>`<b style="background:#${c}">${i?'':'G'}</b>`).join('')}</div>`)}
-    <div class="sv-between">${t('Encrypted photos','加密照片')}${icon('plus')}</div>
+    ${photoTools()}
     <div class="sv-section">${secure}</div>`;
   const settings = bar(t('Settings &amp; Backup','設定與備份'));
   const google = t('Google Drive','雲端硬碟');
   const files = `${bar('SecureVault Backups',icon('search'))}<div class="sv-path">${google}　›　SecureVault Backups</div>`;
   const chrome = url => `<div class="sv-chrome">${icon('globe')}<span>${url}</span>${icon('more')}</div>`;
+  const course = t('Star Class','星光學苑');
+  const edit = t('Edit Platform','編輯平台');
+  const login = t('Website login','網站登入');
+  const pin = t('Practice PIN','練習區 PIN');
+  const pdf = t('Handout PDF','講義 PDF');
+  const photoTools = () => `<div class="sv-between sv-photo-tools"><span>${t('Encrypted photos','加密照片')}</span>
+    ${icon('camera')}${target(icon('photo'),name==='photoAdd')}</div>`;
 
   switch (name) {
     case 'home': return board(5);
@@ -106,7 +113,7 @@ export function screen(t, name, highlight=false) {
       <div class="sv-between sv-blue">${t('Later','稍後')}${target(call(t('Turn on','開啟')))}</div></div></div>`;
     case 'details': return form();
     case 'dice':
-    case 'save': return editBar + `<div class="sv-between">${t('Encrypted photos','加密照片')}${icon('plus')}</div>`+
+    case 'save': return editBar + photoTools()+
       group(secure,field(t('Password Name','密碼名稱'),secret,'key')+
         field(t('Password Content','密碼內容'),name==='save'?mask:'•••','lock',target(icon('dice'),name==='dice'))+
         `<small>${t('Remind me to change it','定期更新提醒')}</small>
@@ -120,6 +127,37 @@ export function screen(t, name, highlight=false) {
     case 'copy': return board(1)+sheet(`<div class="sv-between"><strong>Gmail</strong><span class="sv-blue">${t('Edit Platform','編輯平台')}</span></div>
       ${field(account,sample,'mail',icon('copy'))}<div class="sv-section">${secure}</div>
       ${field(secret,mask,'lock',target(icon('copy')))}`);
+    case 'photoAdd':
+    case 'photoSave': return bar(edit,target(`<b>${save}</b>`,name==='photoSave'))+
+      group(t('BASIC INFO','基本資訊'),field(t('Platform Name','平台名稱'),course,'globe')+field(account,sample,'mail'))+
+      photoTools()+
+      (name==='photoSave'?`<div class="sv-photo-tile"><div class="sv-schedule"></div>
+        <span>${t('Schedule.jpg','課表.jpg')}</span>${icon('remove')}</div>`:'')+
+      group(secure,field(t('Password Name','密碼名稱'),login,'key')+field(t('Password Content','密碼內容'),mask,'lock',icon('dice')));
+    case 'editCourse':
+    case 'multiple': return `<div class="sv-toolbar">${logo}<b>SecureVault</b>${icon('search')}${icon('gear')}</div>`+
+      item(0,true,[course,'#2563eb'])+sheet(`<div class="sv-between"><strong>${course}</strong>
+        ${target(`<span class="sv-blue">${edit}</span>`,name==='editCourse')}</div>
+        ${field(account,sample,'mail',icon('copy'))}<div class="sv-section">${secure}</div>
+        ${field(login,mask,'lock',icon('copy'))}
+        ${field(pin,'••••••','key',icon('copy'))}
+        ${name==='multiple'?field(pdf,mask,'lock',target(icon('copy'))):''}`);
+    case 'moreFields':
+    case 'fieldMenu':
+    case 'saveField': {
+      const passwordName = t('Password Name','密碼名稱');
+      const passwordContent = t('Password Content','密碼內容');
+      const addField = call(icon('plus')+t('Add Field','新增欄位'),'pale');
+      return bar(edit,target(`<b>${save}</b>`,name==='saveField'))+
+        group(secure,field(passwordName,login,'key')+field(passwordContent,mask,'lock',icon('dice'))+
+          field(t('PIN Name','PIN 碼名稱'),pin,'key')+field(t('PIN Content','PIN 碼內容'),'••••••','lock',icon('dice'))+
+          (name==='saveField'?field(passwordName,pdf,'key')+field(passwordContent,mask,'lock',icon('dice')):'')+
+          target(addField,name==='moreFields'))+
+        (name==='fieldMenu'?`<div class="sv-field-menu">
+          ${target(`<div>${t('Add Password','新增密碼 (Password)')}</div>`)}
+          <div>${t('Add PIN','新增 PIN 碼')}</div><div>${t('Add Note','新增備註 (Note)')}</div>
+          <small>•••</small></div>`:'');
+    }
     case 'autofill': return settings+group(t('SECURITY','安全性'),
       row('lock',t('Pattern Lock','圖形鎖'),t('Pattern set','已設定'))+
       row('fingerprint',t('Biometric Unlock','生物辨識解鎖'),'',toggle)+

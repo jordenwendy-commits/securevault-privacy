@@ -72,6 +72,19 @@
 .sv-unlock-view .sv-sheet { text-align:center }
 .sv-unlock-view .sv-sheet small { margin-top:.52em }
 .sv-copy-view .sv-sheet { min-height:76% }
+.sv-moreFields-view,.sv-fieldMenu-view,.sv-saveField-view { background:#f6f7f9 }
+.sv-saveField-view .sv-field,.sv-photoSave-view .sv-field { margin-bottom:.75em }
+.sv-ui.sv-photoSave-view>.sv-photo-tools { margin-block:1em }
+.sv-field-menu { position:absolute; left:16%; right:12%; top:40%; background:white; padding:1em; box-shadow:0 .25em 1.5em #13244838; border-radius:.65em }
+.sv-field-menu div:not(.sv-target) { padding:.8em .55em }
+.sv-field-menu small { padding:.1em .65em }
+.sv-photoAdd-view,.sv-photoSave-view { background:#f6f7f9 }
+.sv-ui>.sv-photo-tools { font-weight:600; gap:1.35em }
+.sv-photo-tools span,.sv-photo-tile span { flex:1 }
+.sv-photo-tile { display:flex; align-items:center; background:white; margin:0 1em; padding:.8em; border-radius:.85em; gap:.8em }
+.sv-schedule { width:3.6em; height:3.6em; border:.3em solid #e3eaf6; border-top:.8em solid #315fa0; border-radius:.3em;
+  background:linear-gradient(#75c7b8 0 0) 0 38% / 46% 21% no-repeat,linear-gradient(#e2a054 0 0) 98% 73% / 46% 21% no-repeat,
+    repeating-linear-gradient(0deg,#b6c8dd 0 1px,transparent 1px 25%),linear-gradient(90deg,#eff5fc 49%,#b6c8dd 49% 51%,#eff5fc 51%) }
 .sv-details-view,.sv-dice-view,.sv-save-view,.sv-autofill-view,.sv-service-view,.sv-backup-view,.sv-generator-view { background:#f6f7f9 }
 .sv-section { font-size:.8em; color:var(--grey); font-weight:600; margin:1.55em 1.28em .78em }
 .sv-group { margin:0 1em; background:white; border-radius:.91em; padding:1em 1.12em }
@@ -140,6 +153,16 @@
 /* Feature cards show a close-up of the same screens as the walkthrough. */
 .mock { width:100%; max-width:340px; margin:auto; height:auto; border-radius:19px; box-shadow:0 18px 34px #0004 }
 .mock .sv-ui { font-size:4.38cqw; height:99cqw; overflow:hidden }
+.mock .sv-multiple-view .sv-sheet { border-radius:0; padding:1.1em 1.3em }
+.mock .sv-multiple-view .sv-sheet::before,.mock .sv-multiple-view .sv-sheet .sv-section { display:none }
+.mock .sv-multiple-view .sv-between { margin:0 0 .85em }
+.mock .sv-multiple-view .sv-field { margin:.25em 0 .75em }
+.mock .sv-multiple-view .sv-field:last-child { margin-bottom:0 }
+.mock .sv-photoSave-view .sv-section,.mock .sv-photoSave-view .sv-group:last-child { display:none }
+.mock .sv-photoSave-view .sv-group { margin-top:.64em; padding-block:.65em }
+.mock .sv-photoSave-view .sv-field { margin:.18em 0 .58em }
+.mock .sv-photoSave-view .sv-field:last-child { margin-bottom:0 }
+.mock .sv-photoSave-view .sv-photo-tools { margin-block:.8em }
 .mock .sv-add,.mock .sv-empty,.mock .sv-home-view .sv-item:nth-child(n+5) { display:none }
 .mock .sv-generator-view .sv-sheet { border-radius:0; padding:0 1.2em 1.55em }
 .mock .sv-generator-view .sv-sheet::before { margin-bottom:1em }

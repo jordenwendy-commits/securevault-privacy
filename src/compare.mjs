@@ -11,15 +11,19 @@ function products(t) {
   return [
     {
       id:'google', name:t('Google Password Manager','Google 密碼管理工具'),
-      benefit:t('Keep photos with logins','帳密和照片一起找'),
-      reason:t('Find the login, notes and photos in one place without switching between your browser and photo gallery.',
-        '帳密、備註和照片放在同一筆紀錄，不必在瀏覽器和相簿之間來回找。'),
+      benefit:t('One account, several passwords','一個帳號，多組密碼'),
+      reason:t('Save several passwords under one account. Give each a name so you can pick the right one at a glance.',
+        '同一筆帳號能存多組密碼。每組都能依用途命名，找一次就知道該用哪一組。'),
       alternative:t('Use the password manager built into Chrome and Android without buying another app.',
         '直接使用 Chrome 和 Android 內建的工具，不必再買 App。'),
-      demo:['password',t('See how to add a login','看如何新增帳密')],
-      question:t('I already use Chrome. Why buy another app?', 'Chrome 已經能記密碼，為什麼還要買一個 App？'),
-      answer:t('Taking a photography class? Name the entry “Photography” and add the course login, room number and a photo of the schedule. One search brings up all three, and your encrypted backup includes the photo, too.',
-        '報名攝影課後，把上課平台的帳密、教室位置和課表照片存成一筆叫「攝影課」的紀錄。出門前搜一次就能全部找到，換手機時也能從加密備份還原課表照片。'),
+      demo:['password-7',t('Try adding a second password','練習在同一筆帳號新增密碼')],
+      question:t('One account. Which password opens the PDF?', '同一個帳號，登入和開 PDF 用的密碼不同？'),
+      answer:t('Save a 16-character login, a six-digit practice PIN and the teacher’s PDF password under one course. Choose the length and characters for passwords you create. Save the PDF password exactly as provided.',
+        '同一門課，網站登入用 16 個字元，講義 PDF 有老師給的密碼，練習區又限定 6 位數 PIN。三組都放在同一筆課程帳號裡。收到的密碼照原樣存，自己設定的則依各自規定選擇長度和字元類型。'),
+      fields:t('Google documents multiple saved logins and protected notes. Its help pages do not list multiple named password fields in one login.',
+        'Google 支援多筆登入資料和受保護的附註。官方說明未列出在同一筆登入資料中新增多個可命名的密碼欄位。'),
+      photos:t('Google’s help does not list photo attachments for saved logins.',
+        'Google 官方說明未列出在登入資料中附加照片的功能。'),
       vault:t('Chrome can store passwords locally when signed out, or in your Google Account when signed in.',
         '未登入 Chrome 時，密碼存在裝置上。登入後可選擇存到 Google 帳戶。'),
       sync:t('Passwords saved to your Google Account are available on your other signed-in devices.',
@@ -32,7 +36,8 @@ function products(t) {
       plan:t('Built into Chrome and Android.', 'Chrome 和 Android 內建。'),
       sources:[
         [t('Google Password Manager','Google 密碼管理工具'), `https://support.google.com/accounts/answer/6208650?hl=${googleLang}`],
-        [t('Storage in Chrome','Chrome 儲存方式'), `https://support.google.com/chrome/answer/95606?hl=${googleLang}&amp;co=GENIE.Platform%3DAndroid`],
+        [t('Android logins and notes','Android 登入與附註'), `https://support.google.com/chrome/answer/95606?hl=${googleLang}&amp;co=GENIE.Platform%3DAndroid`],
+        [t('Multiple logins in Chrome','Chrome 多筆登入資料'), `https://support.google.com/chrome/answer/95606?hl=${googleLang}&amp;co=GENIE.Platform%3DDesktop`],
         [t('Android integration','Android 整合'), 'https://passwords.google/']
       ]
     },
@@ -47,6 +52,10 @@ function products(t) {
       question:t('What if I lose signal before I save a password?', '剛改完密碼就斷線，來得及存嗎？'),
       answer:t('If the train goes into a tunnel just after you change a password online, you can still save it in SecureVault. No need to leave it in a notes app. An unlocked Bitwarden vault is read-only offline.',
         '搭車時，剛在網站改完密碼就進了隧道。你仍能直接把新密碼存進 SecureVault，省去先抄在備忘錄、稍後再補登的麻煩。Bitwarden 離線時只能讀取已解鎖的保管庫。'),
+      fields:t('Add named custom fields to a login. The Hidden type masks the value on screen.',
+        '可在登入資料中加入自訂欄位並命名。選擇「Hidden」類型即可遮蔽欄位內容。'),
+      photos:t('Premium and other paid plans support encrypted file attachments, including images.',
+        'Premium 等付費方案支援加密檔案附件，包含圖片。'),
       vault:t('Use a Bitwarden account with the hosted service or a server you run yourself.',
         '使用 Bitwarden 帳號，可以選用官方雲端或自架伺服器。'),
       sync:t('Online changes sync through the server. You can read an unlocked vault offline.',
@@ -62,6 +71,8 @@ function products(t) {
         [t('Vault sync','保管庫同步'),'https://bitwarden.com/help/vault-sync/'],
         [t('Autofill','自動填入'),'https://bitwarden.com/help/auto-fill-android/'],
         [t('Passkeys','通行金鑰'),'https://bitwarden.com/help/storing-passkeys/'],
+        [t('Attachments','檔案附件'),'https://bitwarden.com/help/attachments/'],
+        [t('Custom fields','自訂欄位'),'https://bitwarden.com/help/custom-fields/'],
         [t('Personal plans','個人方案'),'https://bitwarden.com/pricing/']
       ]
     },
@@ -76,6 +87,10 @@ function products(t) {
       question:t('If I mostly use one phone, do I need a subscription?', '平常只用一支手機，需要付月費嗎？'),
       answer:t('If you look up and fill passwords on one Android phone, SecureVault lets you do both without another recurring bill. If you often switch between a laptop and phone, 1Password can save you the work of updating both copies.',
         '如果你平常都在同一支 Android 手機查密碼、填帳號，選 SecureVault 就能省下一筆固定開銷。若經常在手機和電腦之間切換，1Password 的同步功能能省去兩邊更新的工夫。'),
+      fields:t('Add named Password fields to a login. The official guide shows how on the web and desktop.',
+        '支援新增並命名「Password」自訂欄位。官方文件示範網頁版與桌面版的設定方式。'),
+      photos:t('Store images and other files in a vault, either separately or attached to items.',
+        '可將圖片與其他檔案存入保管庫，獨立保存或附在項目中。'),
       vault:t('Sign in to a 1Password account to access your encrypted vaults in the apps and browser extension.',
         '使用 1Password 帳號，在 App 和瀏覽器擴充功能裡存取加密保管庫。'),
       sync:t('Changes sync across devices. Previously synced data stays available offline.',
@@ -90,6 +105,8 @@ function products(t) {
         [t('Sync and offline access','同步與離線使用'),'https://support.1password.com/sync/'],
         [t('Emergency Kit','緊急救援包'),'https://support.1password.com/emergency-kit/'],
         [t('Android sign-in','Android 登入功能'),'https://support.1password.com/android-autofill/'],
+        [t('Images and files','圖片與檔案'),'https://support.1password.com/files/'],
+        [t('Password fields','密碼欄位'),'https://support.1password.com/custom-fields/'],
         [t('Individual plan','個人方案'),'https://1password.com/pricing/personal']
       ]
     },
@@ -104,6 +121,10 @@ function products(t) {
       question:t('Both work offline. How do I keep a backup current?', '兩款都能離線用，怎麼避免忘記備份？'),
       answer:t('With automatic backups enabled, editing a login triggers a backup in SecureVault. KeePassDX users can copy the database manually or automate it with a separate tool. With either app, keep a backup off your phone in case you lose it.',
         '在 SecureVault 開啟自動備份後，改完帳密就會觸發備份。使用 KeePassDX 時，你可以手動複製資料庫，或搭配其他工具自動備份。為防手機遺失，兩款都建議在手機以外的地方另存一份。'),
+      fields:t('KeePassDX templates support named protected fields that mask values like a password.',
+        '可在 KeePassDX 範本中設定具名的受保護欄位，像密碼一樣遮蔽內容。'),
+      photos:t('Attach images and other files to an entry. Attachments are encrypted in the KeePass database.',
+        '可將圖片和其他檔案附加到項目，一起加密保存在 KeePass 資料庫。'),
       vault:t('Open a local KeePass database such as a .kdbx file. A KeePassDX account is unnecessary.',
         '直接開啟本機的 KeePass 資料庫，例如 .kdbx 檔，不用註冊 KeePassDX 帳號。'),
       sync:t('Edit a local file offline. A compatible file manager or cloud app can transfer it between devices.',
@@ -118,6 +139,8 @@ function products(t) {
       sources:[
         [t('Features and editions','功能與版本'),'https://github.com/Kunzisoft/KeePassDX'],
         [t('File management and sync','檔案管理與同步'),'https://github.com/Kunzisoft/KeePassDX/wiki/File-Manager-and-Sync'],
+        [t('Attachments','檔案附件'),'https://github.com/Kunzisoft/KeePassDX/wiki/Attachments'],
+        [t('Templates','欄位範本'),'https://github.com/Kunzisoft/KeePassDX/wiki/Templates'],
         [t('Database backups','資料庫備份'),'https://github.com/Kunzisoft/KeePassDX/wiki/Backup'],
         [t('Passkeys','通行金鑰'),'https://github.com/Kunzisoft/KeePassDX/wiki/Passkeys']
       ]
@@ -128,6 +151,12 @@ function products(t) {
 export function compare({ t, section }) {
   const peers = products(t);
   const rows = [
+    ['fields','lock',t('Multiple passwords','同一筆多組密碼'),
+      t('Name each field. Generate passwords of 4–64 characters using letters, digits or symbols, or PINs of 4–12 digits.',
+        '密碼和 PIN 可分欄命名。產生密碼時可選 4–64 個字元，搭配大小寫字母、數字或符號。PIN 可選 4–12 位數字。')],
+    ['photos','photo',t('Photos & files','照片與附件'),
+      t('Up to four photos per entry. Compressed copies and thumbnails are encrypted on device and included in encrypted backups.',
+        '每筆最多可拍攝或選取四張照片。手機會壓縮照片，將副本與縮圖一起加密存放，並納入加密備份。')],
     ['vault','folder',t('Storage & account','儲存與帳號'),
       t('Save and edit entries on your phone offline. No SecureVault account or internet permission required.',
         '密碼存在手機上，可離線新增、修改。App 不要求網路權限，也不用註冊 SecureVault 帳號。')],
@@ -138,8 +167,8 @@ export function compare({ t, section }) {
       t('Restore the key with your 24 recovery words, then import the matching .svbackup file. You need both.',
         '先用 24 個復原詞還原金鑰，再匯入對應的 .svbackup 加密檔。兩者缺一不可。')],
     ['fill','fingerprint',t('Password autofill','密碼自動填入'),
-      t('Android Autofill shows the app or website. You confirm unfamiliar matches before filling.',
-        '支援 Android 自動填入。畫面會顯示目標 App 或網站，未精確比對時會再次請你確認。')],
+      t('Choose by name when multiple passwords match. Confirm unfamiliar apps or sites before filling.',
+        '相容的 App 或網站要求密碼時，若有多組可填入，就依名稱選擇。未精確比對時會再請你確認。')],
     ['passkeys','key',t('Passkeys','通行金鑰（Passkey）'),
       t('SecureVault cannot save or use passkeys yet.', '尚未支援通行金鑰。')],
     ['plan','tag',t('Pricing model','收費方式'),
@@ -196,8 +225,8 @@ ${peers.map((p,i)=>`
           </tbody>
         </table>
         <p class="print-note"><strong>${t('Before you switch','換用前請留意')}</strong>
-          ${t('Use SecureVault for low-risk logins only. You’ll need to add logins manually if they’re in a CSV file or KeePass database. Keep your recovery words offline, separate from your encrypted backup.',
-            'SecureVault 僅建議用於低風險帳密。現有的 CSV 檔案或 KeePass 資料庫無法直接匯入，需手動新增。請將復原詞離線保管，並與加密備份檔分開存放。')}</p>
+          ${t('Low-risk data only. Keep IDs out of the vault and retain original photos. CSV and KeePass logins need manual entry. Store recovery words offline, separate from your backup.',
+            '僅建議存放低風險資料，請勿存放身分證件。照片為壓縮副本。現有的 CSV 檔案或 KeePass 資料庫無法直接匯入，需手動新增。請將復原詞離線保管，並與加密備份檔分開存放。')}</p>
         <div class="compare-sources">
           <strong>${t('Official sources','官方資料')}</strong>
           ${p.sources.map(([label,url])=>`<a href="${url}" referrerpolicy="no-referrer">${label}${icon('arrow')}</a>`).join('\n          ')}
@@ -207,13 +236,17 @@ ${peers.map((p,i)=>`
       </article>`).join('')}
       <section class="before-switch">
         <div>
-          <h2>${t('Before you switch','換用前，先確認三件事')}</h2>
+          <h2>${t('Before you switch','換用前的常見問題')}</h2>
           <a class="text-link" href="${guide}#backup">${t('Practice backup and restore','練習備份與還原')} ${icon('arrow')}</a>
         </div>
         <div>
           <h3>${t('What should I keep in SecureVault?','哪些資料適合放進 SecureVault？')}</h3>
-          <p>${t('Use it for low-risk logins. As explained in the <a href="terms/en.html">terms of use</a>, keep banking and payment credentials, crypto wallet recovery phrases and identity documents out of the vault.',
-            '建議僅用來管理低風險的帳號密碼。依照<a href="terms/zh-Hant.html">服務條款</a>，請勿存放銀行或支付帳戶憑證、加密貨幣錢包助記詞或身分證件。')}</p>
+          <p>${t('Use it for low-risk information only. As explained in the <a href="terms/en.html">terms of use</a>, keep banking and payment credentials, crypto wallet recovery phrases and identity documents out of the vault.',
+            '建議僅用來管理低風險資料。依照<a href="terms/zh-Hant.html">服務條款</a>，請勿存放銀行或支付帳戶憑證、加密貨幣錢包助記詞或身分證件。')}</p>
+          <h3>${t('Can I delete my cloud originals after adding photos?','加入照片後，可以刪掉雲端原圖嗎？')}</h3>
+          <p>${t('Keep any original you need. SecureVault saves a JPEG copy with a maximum long edge of 1,600 pixels. It leaves gallery and cloud originals untouched. Check the copy and test restoring an encrypted backup before cleaning up any duplicates. Keep a separate copy if you need full resolution.',
+            '請先保留需要的原圖。SecureVault 儲存的是長邊最多 1,600 像素的 JPEG 副本，不會刪除相簿或雲端原圖。整理重複照片前，先檢查副本是否清晰，並實際測試加密備份能否還原。需要原始畫質時，請另外保存原檔。')}</p>
+          <a class="text-link photo-lesson" href="${guide}#password-12">${t('See how to add a photo','練習加入加密照片')} ${icon('arrow')}</a>
           <h3>${t('Can I import my existing logins?','原本的密碼可以直接匯入嗎？')}</h3>
           <p>${t('SecureVault restores its own encrypted backups. It cannot import CSV or KeePass databases directly. If you switch, add entries manually and check them before removing any originals.',
             'SecureVault 只能還原自己的加密備份，無法直接匯入 CSV 或 KeePass 資料庫。若要換用，請手動新增並確認每筆資料，先保留原始紀錄。')}</p>

@@ -9,13 +9,21 @@ export function phone(t) {
 }
 
 export const features = [
+  { icon:'lock', name:['Multiple passwords','多組密碼'], view:'multiple', lesson:'password-7',
+    title:['One account, several passwords.','一個帳號，多組密碼。'],
+    text:['Keep the website password, practice PIN and handout PDF password in one course entry. Label each one, then find all three with one search.','同一個課程帳號，網站登入、練習區 PIN 和講義 PDF 各有一組密碼。依用途分開命名，搜尋一次就能找到三組。'],
+    link:['Add another password','教學 · 新增第二組密碼'] },
+  { icon:'photo', name:['Encrypted photos','加密照片'], view:'photoSave', lesson:'password-12',
+    title:['Keep the schedule with the login.','課表和帳密，一起找得到。'],
+    text:['Take or choose up to four photos per entry. SecureVault encrypts compressed copies and thumbnails on your phone and includes them in encrypted backups. Keep your originals.','每筆資料最多可拍攝或選取四張照片。App 會在手機上加密壓縮後的副本與縮圖，並一起納入加密備份。請另行保留需要的原圖。'],
+    link:['Add a photo','教學 · 加入照片'] },
   { icon:'folder', name:['Vault & folders','保管庫與分類'], view:'home', lesson:'create',
     title:['Every login in its place.','每個帳號都有自己的位置。'],
     text:['Group accounts into folders and find them by name, alias or username. Add notes and photos to an entry, then revisit earlier versions in its history.','用資料夾整理帳號，透過名稱、別名或使用者名稱搜尋。在同一筆資料加入備註與照片，也能從歷史紀錄找回先前的內容。'],
     link:['Create your vault','教學 · 建立保管庫'] },
   { icon:'key', name:['Password generator','密碼產生器'], view:'generator', lesson:'password',
-    title:['A fresh password for each account.','每個帳號都用不同的密碼。'],
-    text:['Choose a length and character types. Generate a password on your phone and save it directly to the entry.','選擇密碼長度和字元類型，在手機上產生密碼，直接存入該筆資料。'],
+    title:['Different rules for each password.','每組密碼，依規定產生。'],
+    text:['Choose a length and mix of uppercase, lowercase, digits and symbols for each new password. For a numeric PIN, choose 4 to 12 digits.','每次產生密碼都能調整長度，選擇大寫字母、小寫字母、數字或符號。需要純數字的 PIN 碼時，可選 4 到 12 位數。'],
     link:['Add a password','教學 · 新增密碼'] },
   { icon:'fingerprint', name:['Android Autofill','Android 自動填入'], view:'picker', lesson:'autofill',
     title:['Choose the login to fill.','自己選擇要填入的帳號。'],
