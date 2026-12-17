@@ -165,7 +165,7 @@ function index({t, lang, zh}) {
       <div class="hero-copy">
         <div class="product">${icon('shield')}SecureVault</div>
         <h1>${t('Your data.<br>Your keys.<br><em>Your control.</em>','你的資料。<br>你的金鑰。<br><em>由你掌握。</em>')}</h1>
-        <p>${t('An offline password manager for Android. Your passwords, notes, and photos stay encrypted on your device.','專為 Android 設計的離線密碼管理工具。你的密碼、筆記與照片都在裝置上加密保存。')}</p>
+        <p>${t('Pay once for an offline Android password manager. SecureVault encrypts your passwords, notes and photos on your phone.','一次買斷的 Android 離線密碼管理工具。密碼、筆記與照片都在手機上加密保存。')}</p>
         <div class="ctas">
           <a class="button primary" href="#features">${t('Explore features','探索功能')} ${icon('down')}</a>
           <a class="button secondary" href="${path('guide',zh)}">${icon('play')} ${t('User guide','使用教學')}</a>
@@ -181,7 +181,7 @@ function index({t, lang, zh}) {
     <div class="eyebrow">${t('Features','功能介紹')}</div>
     <div class="features-heading">
       <h2>${t('Inside SecureVault','探索 SecureVault')}</h2>
-      <a class="text-link" href="${path('compare',zh)}">${t('Compare password managers','與其他密碼管理工具比較')} ${icon('arrow')}</a>
+      <a class="text-link" href="${path('compare',zh)}">${t('Why choose SecureVault? Compare options','為什麼選 SecureVault？看產品比較')} ${icon('arrow')}</a>
     </div>
     <div class="showcase">
       <div class="switches" aria-label="${t('Explore a feature','選擇功能')}">

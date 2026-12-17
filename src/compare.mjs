@@ -11,9 +11,15 @@ function products(t) {
   return [
     {
       id:'google', name:t('Google Password Manager','Google 密碼管理工具'),
+      benefit:t('Keep photos with logins','帳密和照片一起找'),
+      reason:t('Find the login, notes and photos in one place without switching between your browser and photo gallery.',
+        '帳密、備註和照片放在同一筆紀錄，不必在瀏覽器和相簿之間來回找。'),
+      alternative:t('Use the password manager built into Chrome and Android without buying another app.',
+        '直接使用 Chrome 和 Android 內建的工具，不必再買 App。'),
+      demo:['password',t('See how to add a login','看如何新增帳密')],
       question:t('I already use Chrome. Why buy another app?', 'Chrome 已經能記密碼，為什麼還要買一個 App？'),
-      answer:t('Google can keep passwords on one device or make them available across devices. SecureVault gives you a separate Android vault with encrypted backups you can keep in a folder of your choice.',
-        'Google 可以只把密碼存在本機，也能透過帳戶跨裝置使用。想把保管庫和瀏覽器分開，並自行選擇加密備份檔的存放位置，可以考慮 SecureVault。'),
+      answer:t('Taking a photography class? Name the entry “Photography” and add the course login, room number and a photo of the schedule. One search brings up all three, and your encrypted backup includes the photo, too.',
+        '報名攝影課後，把上課平台的帳密、教室位置和課表照片存成一筆叫「攝影課」的紀錄。出門前搜一次就能全部找到，換手機時也能從加密備份還原課表照片。'),
       vault:t('Chrome can store passwords locally when signed out, or in your Google Account when signed in.',
         '未登入 Chrome 時，密碼存在裝置上。登入後可選擇存到 Google 帳戶。'),
       sync:t('Passwords saved to your Google Account are available on your other signed-in devices.',
@@ -32,9 +38,15 @@ function products(t) {
     },
     {
       id:'bitwarden', name:'Bitwarden',
-      question:t('What if I need to change a login while offline?', '沒網路時，還能把新密碼存進去嗎？'),
-      answer:t('SecureVault lets you add and edit entries offline. An unlocked Bitwarden vault is read-only offline. If you often move between a phone and a computer, Bitwarden includes sync even on its free plan.',
-        'SecureVault 離線時也能新增、修改資料。Bitwarden 離線時可讀取已解鎖的保管庫，編輯則需要連線。如果你常在手機和電腦之間切換，Bitwarden 免費版就提供跨裝置同步。'),
+      benefit:t('Save new logins offline','斷網也能存新密碼'),
+      reason:t('Create and update logins without waiting for a connection or running a server.',
+        '隨時都能新增或修改帳密，不必等網路恢復，也不用架設伺服器。'),
+      alternative:t('Sync changes between your phone and computer on the free plan when online.',
+        '免費版就能在連線時同步手機和電腦上的密碼。'),
+      demo:['password-3',t('Try the password generator tutorial','看如何產生和儲存密碼')],
+      question:t('What if I lose signal before I save a password?', '剛改完密碼就斷線，來得及存嗎？'),
+      answer:t('If the train goes into a tunnel just after you change a password online, you can still save it in SecureVault. No need to leave it in a notes app. An unlocked Bitwarden vault is read-only offline.',
+        '搭車時，剛在網站改完密碼就進了隧道。你仍能直接把新密碼存進 SecureVault，省去先抄在備忘錄、稍後再補登的麻煩。Bitwarden 離線時只能讀取已解鎖的保管庫。'),
       vault:t('Use a Bitwarden account with the hosted service or a server you run yourself.',
         '使用 Bitwarden 帳號，可以選用官方雲端或自架伺服器。'),
       sync:t('Online changes sync through the server. You can read an unlocked vault offline.',
@@ -55,9 +67,15 @@ function products(t) {
     },
     {
       id:'1password', name:'1Password',
-      question:t('What do I get with a subscription?', '訂閱和買斷，用起來差在哪裡？'),
-      answer:t('A 1Password membership keeps changes in sync across your devices and browsers. SecureVault is a one-time Android purchase. You choose where to keep your backups and restore one when you change phones.',
-        '1Password 的訂閱服務會在不同裝置和瀏覽器間同步資料。SecureVault 在 Android 上一次買斷，由你決定備份存在哪裡，換機時再自行還原。'),
+      benefit:t('Pay once, no renewals','一次買斷，免續訂'),
+      reason:t('One Android purchase covers the vault, password generator, Autofill and encrypted backups.',
+        '買一次就能使用保管庫、密碼產生器、自動填入和加密備份，不用每年續訂。'),
+      alternative:t('A membership keeps your logins up to date across multiple devices and browser extensions.',
+        '訂閱後可在多台裝置和瀏覽器擴充功能間自動同步帳密。'),
+      demo:['autofill',t('See Android Autofill in action','看 Android 如何自動填入')],
+      question:t('If I mostly use one phone, do I need a subscription?', '平常只用一支手機，需要付月費嗎？'),
+      answer:t('If you look up and fill passwords on one Android phone, SecureVault lets you do both without another recurring bill. If you often switch between a laptop and phone, 1Password can save you the work of updating both copies.',
+        '如果你平常都在同一支 Android 手機查密碼、填帳號，選 SecureVault 就能省下一筆固定開銷。若經常在手機和電腦之間切換，1Password 的同步功能能省去兩邊更新的工夫。'),
       vault:t('Sign in to a 1Password account to access your encrypted vaults in the apps and browser extension.',
         '使用 1Password 帳號，在 App 和瀏覽器擴充功能裡存取加密保管庫。'),
       sync:t('Changes sync across devices. Previously synced data stays available offline.',
@@ -77,9 +95,15 @@ function products(t) {
     },
     {
       id:'keepassdx', name:'KeePassDX',
-      question:t('Both work offline. Which file do I keep?', '兩款都能離線使用，檔案管理有什麼不同？'),
-      answer:t('KeePassDX edits a KeePass database directly, which is useful if you already use a compatible app elsewhere. SecureVault manages the vault on your phone and creates separate backup files for recovery.',
-        'KeePassDX 直接編輯 KeePass 資料庫，適合已在其他裝置使用相容軟體的人。SecureVault 由 App 管理手機上的保管庫，另外產生供還原用的加密備份檔。'),
+      benefit:t('Keep five recent backups','自動留存最近五份備份'),
+      reason:t('Set up automatic backups in the app. Keep the five most recent encrypted copies in a folder you choose.',
+        '在 App 內就能設定自動備份，指定資料夾會保留最近五份自動產生的加密副本。'),
+      alternative:t('Keep using your existing KeePass database with other compatible apps.',
+        '可直接沿用現有的 KeePass 資料庫，也能用其他相容工具開啟。'),
+      demo:['backup-2',t('See how folder backups work','看如何設定備份資料夾')],
+      question:t('Both work offline. How do I keep a backup current?', '兩款都能離線用，怎麼避免忘記備份？'),
+      answer:t('With automatic backups enabled, editing a login triggers a backup in SecureVault. KeePassDX users can copy the database manually or automate it with a separate tool. With either app, keep a backup off your phone in case you lose it.',
+        '在 SecureVault 開啟自動備份後，改完帳密就會觸發備份。使用 KeePassDX 時，你可以手動複製資料庫，或搭配其他工具自動備份。為防手機遺失，兩款都建議在手機以外的地方另存一份。'),
       vault:t('Open a local KeePass database such as a .kdbx file. A KeePassDX account is unnecessary.',
         '直接開啟本機的 KeePass 資料庫，例如 .kdbx 檔，不用註冊 KeePassDX 帳號。'),
       sync:t('Edit a local file offline. A compatible file manager or cloud app can transfer it between devices.',
@@ -94,6 +118,7 @@ function products(t) {
       sources:[
         [t('Features and editions','功能與版本'),'https://github.com/Kunzisoft/KeePassDX'],
         [t('File management and sync','檔案管理與同步'),'https://github.com/Kunzisoft/KeePassDX/wiki/File-Manager-and-Sync'],
+        [t('Database backups','資料庫備份'),'https://github.com/Kunzisoft/KeePassDX/wiki/Backup'],
         [t('Passkeys','通行金鑰'),'https://github.com/Kunzisoft/KeePassDX/wiki/Passkeys']
       ]
     }
@@ -126,14 +151,17 @@ export function compare({ t, section }) {
     <div class="compare-intro">
       <div class="wrap">
         <div class="eyebrow">${comparisonTitle}</div>
-        <h1>${t('How does <em>SecureVault</em> compare?', '<em>SecureVault</em> 有何不同？')}</h1>
-        <p>${t('SecureVault works offline on Android with no internet permission or subscription. You keep the backups and recovery words. Choose a product to see how it compares.',
-          'SecureVault 一次買斷，不要求網路權限。你可以離線管理密碼，備份檔和復原詞也由你保管。選一款工具，看看兩者有什麼差別。')}</p>
+        <h1>${t('Why choose <em>SecureVault</em>?', '為什麼選 <em>SecureVault</em>？')}</h1>
+        <p>${t('Manage passwords mostly on one Android phone? Pay once and choose where your encrypted backups go. SecureVault needs no sign-up or internet permission.',
+          '主要用一支 Android 手機管理密碼？SecureVault 一次買斷，免註冊，也不要求網路權限。加密備份要存在哪裡，由你決定。')}</p>
       </div>
     </div>
     <div class="wrap comparisons">
-      <nav class="product-choices" aria-label="${t('Compare SecureVault with','選擇要和 SecureVault 比較的產品')}">
-        ${peers.map(p=>`<a href="#${p.id}" aria-controls="${p.id}">${p.name}</a>`).join('\n        ')}
+      <nav class="product-choices" aria-label="${t('SecureVault benefits by comparison','選擇比較對象，查看 SecureVault 的優勢')}">
+        ${peers.map(p=>`<a href="#${p.id}" aria-controls="${p.id}">
+          <span>vs. ${p.name}</span>
+          <strong>${p.benefit}</strong>
+        </a>`).join('\n        ')}
       </nav>
 ${peers.map((p,i)=>`
       <article class="comparison" id="${p.id}" aria-labelledby="question-${p.id}">
@@ -143,7 +171,10 @@ ${peers.map((p,i)=>`
         </div>
         <div class="buyer-question">
           <h2 id="question-${p.id}">${p.question}</h2>
-          <p>${p.answer}</p>
+          <div>
+            <p>${p.answer}</p>
+            <a class="text-link" href="${guide}#${p.demo[0]}">${p.demo[1]} ${icon('arrow')}</a>
+          </div>
         </div>
         <table aria-label="${t('SecureVault compared with ','SecureVault 比較對象為 ')}${p.name}">
           <thead><tr>
@@ -152,6 +183,11 @@ ${peers.map((p,i)=>`
             <th scope="col">${p.name}</th>
           </tr></thead>
           <tbody>
+            <tr class="advantages">
+              <th scope="row">${icon('check')}${t('Key strengths','主要優勢')}</th>
+              <td>${p.reason}</td>
+              <td>${p.alternative}</td>
+            </tr>
             ${rows.map(([key,img,label,value])=>`<tr>
               <th scope="row">${icon(img)}${label}</th>
               <td>${value}</td>
