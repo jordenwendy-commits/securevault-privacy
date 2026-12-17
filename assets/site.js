@@ -51,7 +51,7 @@ for (const button of buttons) {
 }
 
 if (document.body.classList.contains('index')) {
-  const links = [...nav.querySelectorAll('[data-page]')];
+  const links = [...nav.querySelectorAll('[data-page]')].filter(link => document.getElementById(link.dataset.page));
   const sections = links.map(link => document.getElementById(link.dataset.page));
   let current;
   function highlight() {

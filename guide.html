@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android user guide – SecureVault | FaradayLab</title>
+  <meta name="description" content="Follow four interactive Android tutorials. Create a SecureVault vault, save passwords, set up Autofill, and restore a Google Drive backup on a new phone.">
+  <meta name="theme-color" content="#050a15">
+  <link rel="icon" href="assets/orbit.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
+  <link rel="alternate" hreflang="en" href="https://jordenwendy-commits.github.io/securevault-privacy/guide.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://jordenwendy-commits.github.io/securevault-privacy/guide.zh-Hant.html">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/screens.css">
+  <link rel="stylesheet" href="assets/guide.css">
+  <script defer src="assets/guide.js"></script>
+  <noscript><link rel="stylesheet" href="assets/without-js.css"></noscript>
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="guide">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="index.html#home"><img src="assets/orbit.svg" alt="" width="39" height="39">FaradayLab</a>
+      <nav id="navigation" aria-label="Main">
+        <a data-page="home" href="index.html#home" >Home</a>
+        <a data-page="features" href="index.html#features" >Features</a>
+        <a data-page="guide" href="guide.html" aria-current="page">User guide</a>
+        <a data-page="security" href="index.html#security" >Security</a>
+        <a data-page="verification" href="verification.html" >Formal verification</a>
+        <a data-page="about" href="about.html" >About</a>
+        <a data-page="privacy" href="index.html#privacy" >Privacy</a>
+      </nav>
+      <div class="actions">
+        <a class="mobile-privacy" href="index.html#privacy">Privacy</a>
+        <details class="language">
+          <summary aria-label="Language, English"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>EN<svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div>
+            <a href="guide.html" lang="en" hreflang="en" aria-current="true">English<svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></a>
+            <a href="guide.zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant" >繁體中文</a>
+          </div>
+        </details>
+        <button class="menu" aria-expanded="false" aria-label="Navigation menu" aria-controls="navigation"><svg class="icon i-menu" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main"><div class="guide-head wrap">
+    <h1>User guide</h1>
+    <small>Tap the blue outline to practice</small>
+    <nav class="chapters" aria-label="Tutorials">
+    <a href="#create"><span>01</span>Create a vault</a><a href="#password"><span>02</span>Add a password</a><a href="#autofill"><span>03</span>Autofill</a><a href="#backup"><span>04</span>Backup &amp; restore</a>
+    </nav>
+  </div>
+  <div class="guide-stage">
+    <section id="create" class="walk wrap" data-lesson="create" aria-labelledby="title-create">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Create a vault</div>
+          <h2 id="title-create" tabindex="-1">Start with a new vault</h2>
+          <p>Open SecureVault on Android. Read the storage notice, then tap <b>Create New Vault</b>. Only store low-risk information.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Switching phones? Go to <a href="#backup">Backup &amp; restore</a> to keep your existing logins.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#create-2" aria-label="Next step · Generate your 24 words">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-welcome-view"><div class="sv-onboard"><div class="sv-card"><div class="sv-locale"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>EN</div>
+      <svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><strong>Welcome to SecureVault</strong>
+      <small>Your offline password manager</small>
+      <div class="sv-risk"><b><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg>Important · Storage risks</b>
+        Use only for low-risk data. Keep banking credentials, identity documents and crypto wallet secrets out of your vault. Keep a separate, tested backup.</div>
+      <div class="sv-target"><div class="sv-call ">Create New Vault</div></div><div class="sv-call pale">Restore with my 24 words</div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 01 <span>/ 07</span>
+            <div class="segments"><a href="#create" aria-current="step" title="Start with a new vault" aria-label="1. Start with a new vault"></a><a href="#create-2"  title="Generate your 24 words" aria-label="2. Generate your 24 words"></a><a href="#create-3"  title="Write the words in order" aria-label="3. Write the words in order"></a><a href="#create-4"  title="Keep the copy safe" aria-label="4. Keep the copy safe"></a><a href="#create-5"  title="Check your written copy" aria-label="5. Check your written copy"></a><a href="#create-6"  title="Draw your unlock pattern" aria-label="6. Draw your unlock pattern"></a><a href="#create-7"  title="Add fingerprint protection" aria-label="7. Add fingerprint protection"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="index.html"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Back home</a>
+            <a class="button primary" href="#create-2">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="create-2" class="walk wrap" data-lesson="create" aria-labelledby="title-create-2">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Create a vault</div>
+          <h2 id="title-create-2" tabindex="-1">Generate your 24 words</h2>
+          <p>Review any terms and privacy prompts. If you agree, continue. Get a pen and paper ready in a private place, then tap <b>Generate 24-Word Recovery Phrase</b>.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Never take a screenshot or send the words to anyone. Only your app should display them.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#create-3" aria-label="Next step · Write the words in order">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-generate-view"><div class="sv-onboard"><div class="sv-card"><div class="sv-head"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div><strong>Create New Vault</strong><small>Write all 24 words down in order on paper or metal. Keep them safe.</small></div></div><div class="sv-warn"><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg>Extremely important · Do not screenshot</div><div class="sv-ghost"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg></div>
+      <div class="sv-target"><div class="sv-call ">Generate 24-Word Recovery Phrase</div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 02 <span>/ 07</span>
+            <div class="segments"><a href="#create"  title="Start with a new vault" aria-label="1. Start with a new vault"></a><a href="#create-2" aria-current="step" title="Generate your 24 words" aria-label="2. Generate your 24 words"></a><a href="#create-3"  title="Write the words in order" aria-label="3. Write the words in order"></a><a href="#create-4"  title="Keep the copy safe" aria-label="4. Keep the copy safe"></a><a href="#create-5"  title="Check your written copy" aria-label="5. Check your written copy"></a><a href="#create-6"  title="Draw your unlock pattern" aria-label="6. Draw your unlock pattern"></a><a href="#create-7"  title="Add fingerprint protection" aria-label="7. Add fingerprint protection"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#create"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#create-3">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="create-3" class="walk wrap" data-lesson="create" aria-labelledby="title-create-3">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Create a vault</div>
+          <h2 id="title-create-3" tabindex="-1">Write the words in order</h2>
+          <p>Write down all 24 words with their numbers. Check the spelling and order, scroll to the bottom, tick the confirmation and tap <b>Start Verification</b>.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>The illustration shows only the end of the list. If you regenerate the words, replace your entire list.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#create-4" aria-label="Next step · Keep the copy safe">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-words-view"><div class="sv-onboard"><div class="sv-card"><div class="sv-words"><span>15　••••••</span><span>16　••••••</span><span>17　••••••</span><span>18　••••••</span><span>19　••••••</span><span>20　••••••</span><span>21　••••••</span><span>22　••••••</span><span>23　••••••</span><span>24　••••••</span></div>
+    <div class="sv-consent"><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>I confirm I have written down all 24 words</div>
+    <div class="sv-between">↻ Regenerate<div class="sv-target"><div class="sv-call ">Start Verification</div></div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 03 <span>/ 07</span>
+            <div class="segments"><a href="#create"  title="Start with a new vault" aria-label="1. Start with a new vault"></a><a href="#create-2"  title="Generate your 24 words" aria-label="2. Generate your 24 words"></a><a href="#create-3" aria-current="step" title="Write the words in order" aria-label="3. Write the words in order"></a><a href="#create-4"  title="Keep the copy safe" aria-label="4. Keep the copy safe"></a><a href="#create-5"  title="Check your written copy" aria-label="5. Check your written copy"></a><a href="#create-6"  title="Draw your unlock pattern" aria-label="6. Draw your unlock pattern"></a><a href="#create-7"  title="Add fingerprint protection" aria-label="7. Add fingerprint protection"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#create-2"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#create-4">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="create-4" class="walk wrap" data-lesson="create" aria-labelledby="title-create-4">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Create a vault</div>
+          <h2 id="title-create-4" tabindex="-1">Keep the copy safe</h2>
+          <p>Review the three precautions in the <b>Backup Survival Guide</b>. Tick each one, then tap <b>Start Verification</b>.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Keep this copy separate from your phone and encrypted backup. FaradayLab cannot replace lost words.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#create-5" aria-label="Next step · Check your written copy">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-rules-view"><div class="sv-onboard"><div class="sv-card"><div class="sv-words"><span>15　••••••</span><span>16　••••••</span><span>17　••••••</span><span>18　••••••</span><span>19　••••••</span><span>20　••••••</span><span>21　••••••</span><span>22　••••••</span><span>23　••••••</span><span>24　••••••</span></div>
+    <div class="sv-consent"><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>I confirm I have written down all 24 words</div>
+    <div class="sv-between">↻ Regenerate<div class="sv-call ">Start Verification</div></div></div></div><div class="sv-fade center"><div class="sv-card">
+      <strong>Backup Survival Guide</strong>
+      <div class="sv-consent"><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Keep a physical copy in a private place.</div><div class="sv-consent"><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Protect it from fire and water.</div><div class="sv-consent"><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>No photos, cloud notes or messages.</div>
+      <div class="sv-target"><div class="sv-call ">Start Verification</div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 04 <span>/ 07</span>
+            <div class="segments"><a href="#create"  title="Start with a new vault" aria-label="1. Start with a new vault"></a><a href="#create-2"  title="Generate your 24 words" aria-label="2. Generate your 24 words"></a><a href="#create-3"  title="Write the words in order" aria-label="3. Write the words in order"></a><a href="#create-4" aria-current="step" title="Keep the copy safe" aria-label="4. Keep the copy safe"></a><a href="#create-5"  title="Check your written copy" aria-label="5. Check your written copy"></a><a href="#create-6"  title="Draw your unlock pattern" aria-label="6. Draw your unlock pattern"></a><a href="#create-7"  title="Add fingerprint protection" aria-label="7. Add fingerprint protection"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#create-3"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#create-5">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="create-5" class="walk wrap" data-lesson="create" aria-labelledby="title-create-5">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Create a vault</div>
+          <h2 id="title-create-5" tabindex="-1">Check your written copy</h2>
+          <p>Look up the requested number on your written copy. Select that word and tap <b>Next</b>. After six questions tap <b>Finish</b>.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>The numbers vary. If Android asks you to verify your identity, follow the prompt on your phone.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#create-6" aria-label="Next step · Draw your unlock pattern">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-quiz-view"><div class="sv-onboard"><div class="sv-card"><div class="sv-count">6</div>
+      <strong>Select word #11</strong>
+      <small>Tap your answer</small>
+      <div class="sv-words"><span class="">••••••</span><span class="chosen">••••••</span><span class="">••••••</span><span class="">••••••</span></div>
+      <div class="sv-target"><div class="sv-call ">Finish</div></div><div class="sv-progress"></div><small>6 / 6</small></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 05 <span>/ 07</span>
+            <div class="segments"><a href="#create"  title="Start with a new vault" aria-label="1. Start with a new vault"></a><a href="#create-2"  title="Generate your 24 words" aria-label="2. Generate your 24 words"></a><a href="#create-3"  title="Write the words in order" aria-label="3. Write the words in order"></a><a href="#create-4"  title="Keep the copy safe" aria-label="4. Keep the copy safe"></a><a href="#create-5" aria-current="step" title="Check your written copy" aria-label="5. Check your written copy"></a><a href="#create-6"  title="Draw your unlock pattern" aria-label="6. Draw your unlock pattern"></a><a href="#create-7"  title="Add fingerprint protection" aria-label="7. Add fingerprint protection"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#create-4"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#create-6">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="create-6" class="walk wrap" data-lesson="create" aria-labelledby="title-create-6">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Create a vault</div>
+          <h2 id="title-create-6" tabindex="-1">Draw your unlock pattern</h2>
+          <p>Connect at least four dots, then draw the same pattern again. Wait for setup to finish. Draw it again when the vault asks you to unlock.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Use six or more dots and avoid obvious shapes. Choose a pattern you can remember.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#create-7" aria-label="Next step · Add fingerprint protection">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-pattern-view"><div class="sv-onboard"><div class="sv-card"><strong>Setup Pattern Lock</strong>
+        <small>Connect at least 4 dots</small>
+        <div class="sv-target"><div class="sv-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <span class="sv-blue">Cancel</span></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 06 <span>/ 07</span>
+            <div class="segments"><a href="#create"  title="Start with a new vault" aria-label="1. Start with a new vault"></a><a href="#create-2"  title="Generate your 24 words" aria-label="2. Generate your 24 words"></a><a href="#create-3"  title="Write the words in order" aria-label="3. Write the words in order"></a><a href="#create-4"  title="Keep the copy safe" aria-label="4. Keep the copy safe"></a><a href="#create-5"  title="Check your written copy" aria-label="5. Check your written copy"></a><a href="#create-6" aria-current="step" title="Draw your unlock pattern" aria-label="6. Draw your unlock pattern"></a><a href="#create-7"  title="Add fingerprint protection" aria-label="7. Add fingerprint protection"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#create-5"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#create-7">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="create-7" class="walk wrap" data-lesson="create" aria-labelledby="title-create-7">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Create a vault</div>
+          <h2 id="title-create-7" tabindex="-1">Add fingerprint protection</h2>
+          <p>On supported phones, tap <b>Turn on</b> and confirm with Android. Future unlocks will require your pattern followed by your fingerprint.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>If you choose Later, you can enable Biometric Unlock in Settings &amp; Backup. Your empty vault is ready.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#password" aria-label="Next lesson · Add your first login">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-fingerprint-view"><div class="sv-toolbar"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg>
+    <svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div>
+    <div class="sv-empty"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg>Vault is empty<br>Tap + below to add<div class="sv-call green"><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add</div></div>
+    <div class="sv-add"><div class="sv-call "><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add</div></div><div class="sv-fade center"><div class="sv-card"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a9 9 0 0 1 15 5m-3 9c1-2 1-5 1-8a6 6 0 1 0-12 0c0 2-.2 4-1 5m-2-4q-.2-2 .4-4m5 11c.4-1 1-4 1-8a2.6 2.6 0 0 1 5.2 0c0 2 .1 6-1.4 10M12 12q0 4-.7 6m9.4-4-.2 2"/></svg>
+      <strong>Add fingerprint protection?</strong>
+      <div class="sv-risk">With fingerprint protection on, you need your pattern and fingerprint to unlock. You can change this later in Settings.</div>
+      <div class="sv-between sv-blue">Later<div class="sv-target"><div class="sv-call ">Turn on</div></div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 07 <span>/ 07</span>
+            <div class="segments"><a href="#create"  title="Start with a new vault" aria-label="1. Start with a new vault"></a><a href="#create-2"  title="Generate your 24 words" aria-label="2. Generate your 24 words"></a><a href="#create-3"  title="Write the words in order" aria-label="3. Write the words in order"></a><a href="#create-4"  title="Keep the copy safe" aria-label="4. Keep the copy safe"></a><a href="#create-5"  title="Check your written copy" aria-label="5. Check your written copy"></a><a href="#create-6"  title="Draw your unlock pattern" aria-label="6. Draw your unlock pattern"></a><a href="#create-7" aria-current="step" title="Add fingerprint protection" aria-label="7. Add fingerprint protection"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#create-6"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#password">Next lesson <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="password" class="walk wrap" data-lesson="password" aria-labelledby="title-password">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Add a password</div>
+          <h2 id="title-password" tabindex="-1">Add your first login</h2>
+          <p>Unlock the vault with your pattern and, if enabled, your fingerprint. Tap the blue <b>+ Add</b> button in the bottom right.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>This walkthrough uses a fictional login. Enter your own details only in the app.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#password-2" aria-label="Next step · Name the platform">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-add-view"><div class="sv-toolbar"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg>
+    <svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div>
+    <div class="sv-empty"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg>Vault is empty<br>Tap + below to add<div class="sv-call green"><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add</div></div>
+    <div class="sv-add"><div class="sv-target"><div class="sv-call "><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add</div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 01 <span>/ 06</span>
+            <div class="segments"><a href="#password" aria-current="step" title="Add your first login" aria-label="1. Add your first login"></a><a href="#password-2"  title="Name the platform" aria-label="2. Name the platform"></a><a href="#password-3"  title="Find the dice icon" aria-label="3. Find the dice icon"></a><a href="#password-4"  title="Choose a strong password" aria-label="4. Choose a strong password"></a><a href="#password-5"  title="Save the entry" aria-label="5. Save the entry"></a><a href="#password-6"  title="Open a saved password" aria-label="6. Open a saved password"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#create-7"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#password-2">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="password-2" class="walk wrap" data-lesson="password" aria-labelledby="title-password-2">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Add a password</div>
+          <h2 id="title-password-2" tabindex="-1">Name the platform</h2>
+          <p>In <b>Add Platform</b>, enter the service name and the username or email you use to sign in. Here the example is Gmail.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>An alias and a color can help you tell personal and work accounts apart.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#password-3" aria-label="Next step · Find the dice icon">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-details-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Add Platform</span><b>Save</b></div><div class="sv-section">BASIC INFO</div><div class="sv-group"><small>Platform Name</small><div class="sv-field"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><span>Gmail</span></div><div class="sv-target"><small>Account / Email</small><div class="sv-field"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>demo.user@example.com</span></div></div><small>Aliases</small><div class="sv-field"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg><span>Personal</span></div><small>Color</small><div class="sv-colors"><b style="background:#7c3aed">G</b><b style="background:#2563eb"></b><b style="background:#15803d"></b><b style="background:#c2410c"></b><b style="background:#db2777"></b><b style="background:#b45309"></b><b style="background:#7c3aed"></b><b style="background:#dc2626"></b><b style="background:#0f766e"></b><b style="background:#0e7490"></b><b style="background:#4338ca"></b><b style="background:#78350f"></b><b style="background:#475569"></b></div></div>
+    <div class="sv-between">Encrypted photos<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></div>
+    <div class="sv-section">SECURE FIELDS</div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 02 <span>/ 06</span>
+            <div class="segments"><a href="#password"  title="Add your first login" aria-label="1. Add your first login"></a><a href="#password-2" aria-current="step" title="Name the platform" aria-label="2. Name the platform"></a><a href="#password-3"  title="Find the dice icon" aria-label="3. Find the dice icon"></a><a href="#password-4"  title="Choose a strong password" aria-label="4. Choose a strong password"></a><a href="#password-5"  title="Save the entry" aria-label="5. Save the entry"></a><a href="#password-6"  title="Open a saved password" aria-label="6. Open a saved password"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#password"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#password-3">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="password-3" class="walk wrap" data-lesson="password" aria-labelledby="title-password-3">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Add a password</div>
+          <h2 id="title-password-3" tabindex="-1">Find the dice icon</h2>
+          <p>Scroll to <b>Secure fields</b>. Give the password a name. Enter an existing password directly, or tap the dice beside <b>Password Content</b> to generate a new one.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Generating a password does not change it on the website. For an existing account, also change the password on the service itself.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#password-4" aria-label="Next step · Choose a strong password">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-dice-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Add Platform</span><b>Save</b></div><div class="sv-between">Encrypted photos<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></div><div class="sv-section">SECURE FIELDS</div><div class="sv-group"><small>Password Name</small><div class="sv-field"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><span>Password</span></div><small>Password Content</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>•••</span><div class="sv-target"><svg class="icon i-dice" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h.1m4 4h.1m4 4h.1m-8 0h.1m8-8h.1" stroke-width="2.6"/></svg></div></div><small>Remind me to change it</small>
+          <div class="sv-between"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg>No reminder<svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+          <div class="sv-call pale"><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add Field</div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 03 <span>/ 06</span>
+            <div class="segments"><a href="#password"  title="Add your first login" aria-label="1. Add your first login"></a><a href="#password-2"  title="Name the platform" aria-label="2. Name the platform"></a><a href="#password-3" aria-current="step" title="Find the dice icon" aria-label="3. Find the dice icon"></a><a href="#password-4"  title="Choose a strong password" aria-label="4. Choose a strong password"></a><a href="#password-5"  title="Save the entry" aria-label="5. Save the entry"></a><a href="#password-6"  title="Open a saved password" aria-label="6. Open a saved password"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#password-2"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#password-4">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="password-4" class="walk wrap" data-lesson="password" aria-labelledby="title-password-4">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Add a password</div>
+          <h2 id="title-password-4" tabindex="-1">Choose a strong password</h2>
+          <p>Move the slider and choose the character types the site accepts. Tap ↻ for another suggestion. Tap <b>Use Password</b> to put it into the entry.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Digits appear in blue and symbols in orange. Create a different password for every service. Never reuse this example.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#password-5" aria-label="Next step · Save the entry">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-generator-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Add Platform</span><b>Save</b></div><div class="sv-section">BASIC INFO</div><div class="sv-group"><small>Platform Name</small><div class="sv-field"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><span>Gmail</span></div><small>Account / Email</small><div class="sv-field"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>demo.user@example.com</span></div><small>Aliases</small><div class="sv-field"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg><span>Personal</span></div><small>Color</small><div class="sv-colors"><b style="background:#7c3aed">G</b><b style="background:#2563eb"></b><b style="background:#15803d"></b><b style="background:#c2410c"></b><b style="background:#db2777"></b><b style="background:#b45309"></b><b style="background:#7c3aed"></b><b style="background:#dc2626"></b><b style="background:#0f766e"></b><b style="background:#0e7490"></b><b style="background:#4338ca"></b><b style="background:#78350f"></b><b style="background:#475569"></b></div></div>
+    <div class="sv-between">Encrypted photos<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></div>
+    <div class="sv-section">SECURE FIELDS</div><div class="sv-fade"><div class="sv-sheet"><strong>Password Generator</strong>
+      <div class="sv-field"><code>Q<span>8</span>m<b>!</b>x<span>3</span>Kr<b>@</b><span>6</span>zV<span>4</span>wP<b>#</b></code><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v9.5A1.5 1.5 0 0 0 4 15h1"/></svg></div>
+      <div class="sv-between">Length 16 <small>4 – 64</small></div>
+      <div class="sv-slider"></div><div class="sv-chips"><span>A-Z</span><span>a-z</span><span>0-9</span><span>!@#</span></div>
+      <div class="sv-use"><div class="sv-call pale">↻</div><div class="sv-target"><div class="sv-call ">Use Password</div></div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 04 <span>/ 06</span>
+            <div class="segments"><a href="#password"  title="Add your first login" aria-label="1. Add your first login"></a><a href="#password-2"  title="Name the platform" aria-label="2. Name the platform"></a><a href="#password-3"  title="Find the dice icon" aria-label="3. Find the dice icon"></a><a href="#password-4" aria-current="step" title="Choose a strong password" aria-label="4. Choose a strong password"></a><a href="#password-5"  title="Save the entry" aria-label="5. Save the entry"></a><a href="#password-6"  title="Open a saved password" aria-label="6. Open a saved password"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#password-3"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#password-5">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="password-5" class="walk wrap" data-lesson="password" aria-labelledby="title-password-5">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Add a password</div>
+          <h2 id="title-password-5" tabindex="-1">Save the entry</h2>
+          <p>Set a change reminder if you want one. Tap <b>Save</b> in the top right. The new entry should appear in your vault.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>A reminder only prompts you. It never changes a password for you.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#password-6" aria-label="Next step · Open a saved password">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-save-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Add Platform</span><div class="sv-target"><b>Save</b></div></div><div class="sv-between">Encrypted photos<svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></div><div class="sv-section">SECURE FIELDS</div><div class="sv-group"><small>Password Name</small><div class="sv-field"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><span>Password</span></div><small>Password Content</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••••••••</span><svg class="icon i-dice" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h.1m4 4h.1m4 4h.1m-8 0h.1m8-8h.1" stroke-width="2.6"/></svg></div><small>Remind me to change it</small>
+          <div class="sv-between"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg>Every 6 months<svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+          <div class="sv-call pale"><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add Field</div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 05 <span>/ 06</span>
+            <div class="segments"><a href="#password"  title="Add your first login" aria-label="1. Add your first login"></a><a href="#password-2"  title="Name the platform" aria-label="2. Name the platform"></a><a href="#password-3"  title="Find the dice icon" aria-label="3. Find the dice icon"></a><a href="#password-4"  title="Choose a strong password" aria-label="4. Choose a strong password"></a><a href="#password-5" aria-current="step" title="Save the entry" aria-label="5. Save the entry"></a><a href="#password-6"  title="Open a saved password" aria-label="6. Open a saved password"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#password-4"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#password-6">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="password-6" class="walk wrap" data-lesson="password" aria-labelledby="title-password-6">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Add a password</div>
+          <h2 id="title-password-6" tabindex="-1">Open a saved password</h2>
+          <p>Tap Gmail in the vault to open its details. If you need to paste a password, check the destination first, then tap the <b>copy icon</b> next to the masked value.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>SecureVault tries to clear the copy after 20 seconds. Use Autofill when possible to avoid the clipboard.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#autofill" aria-label="Next lesson · Open settings">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-copy-view"><div class="sv-toolbar"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg>
+    <svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div>
+    <div class="sv-item"><i class="sv-grip"></i><b style="background:#7c3aed">G</b>
+    <div><strong>Gmail</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div>
+    <div class="sv-add"><div class="sv-call "><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add</div></div><div class="sv-fade"><div class="sv-sheet"><div class="sv-between"><strong>Gmail</strong><span class="sv-blue">Edit Platform</span></div>
+      <small>Account / Email</small><div class="sv-field"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>demo.user@example.com</span><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v9.5A1.5 1.5 0 0 0 4 15h1"/></svg></div><div class="sv-section">SECURE FIELDS</div>
+      <small>Password</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••••••••</span><div class="sv-target"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v9.5A1.5 1.5 0 0 0 4 15h1"/></svg></div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 06 <span>/ 06</span>
+            <div class="segments"><a href="#password"  title="Add your first login" aria-label="1. Add your first login"></a><a href="#password-2"  title="Name the platform" aria-label="2. Name the platform"></a><a href="#password-3"  title="Find the dice icon" aria-label="3. Find the dice icon"></a><a href="#password-4"  title="Choose a strong password" aria-label="4. Choose a strong password"></a><a href="#password-5"  title="Save the entry" aria-label="5. Save the entry"></a><a href="#password-6" aria-current="step" title="Open a saved password" aria-label="6. Open a saved password"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#password-5"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#autofill">Next lesson <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="autofill" class="walk wrap" data-lesson="autofill" aria-labelledby="title-autofill">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Autofill</div>
+          <h2 id="title-autofill" tabindex="-1">Open settings</h2>
+          <p>Unlock the vault and tap the <b>gear</b> at the top right. Have a login saved for the service you want to try.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Autofill needs Android 8 or later. This guide uses a fictional site called Example Shop.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#autofill-2" aria-label="Next step · Find Autofill">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-gear-view"><div class="sv-toolbar"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg>
+    <div class="sv-target"><svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg></div><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div>
+    <div class="sv-item"><i class="sv-grip"></i><b style="background:#7c3aed">G</b>
+    <div><strong>Gmail</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#db2777">E</b>
+    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">N</b>
+    <div><strong>Netflix</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div>
+    <div class="sv-add"><div class="sv-call "><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add</div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 01 <span>/ 08</span>
+            <div class="segments"><a href="#autofill" aria-current="step" title="Open settings" aria-label="1. Open settings"></a><a href="#autofill-2"  title="Find Autofill" aria-label="2. Find Autofill"></a><a href="#autofill-3"  title="Select SecureVault" aria-label="3. Select SecureVault"></a><a href="#autofill-4"  title="Check Chrome settings" aria-label="4. Check Chrome settings"></a><a href="#autofill-5"  title="Tap the sign-in field" aria-label="5. Tap the sign-in field"></a><a href="#autofill-6"  title="Unlock on your phone" aria-label="6. Unlock on your phone"></a><a href="#autofill-7"  title="Check the destination" aria-label="7. Check the destination"></a><a href="#autofill-8"  title="Review and sign in" aria-label="8. Review and sign in"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#password-6"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#autofill-2">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="autofill-2" class="walk wrap" data-lesson="autofill" aria-labelledby="title-autofill-2">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Autofill</div>
+          <h2 id="title-autofill-2" tabindex="-1">Find Autofill</h2>
+          <p>Scroll down to <b>Security</b> and tap <b>Autofill</b>. Android opens the list of services available on your phone.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>If SecureVault is already selected, skip to the browser or sign-in step.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#autofill-3" aria-label="Next step · Select SecureVault">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-autofill-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Settings &amp; Backup</span></div><div class="sv-section">SECURITY</div><div class="sv-group"><div class="sv-row"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><div>Pattern Lock<small>Pattern set</small></div></div><div class="sv-row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a9 9 0 0 1 15 5m-3 9c1-2 1-5 1-8a6 6 0 1 0-12 0c0 2-.2 4-1 5m-2-4q-.2-2 .4-4m5 11c.4-1 1-4 1-8a2.6 2.6 0 0 1 5.2 0c0 2 .1 6-1.4 10M12 12q0 4-.7 6m9.4-4-.2 2"/></svg><div>Biometric Unlock</div><i class="sv-toggle"></i></div><div class="sv-row"><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.1 5.4 3 8.4 3.6v6c0 4.6-3.7 8.4-8.4 10.4-4.7-2-8.4-5.8-8.4-10.4v-6C6.6 5 9.5 4.1 12 2Z"/><path d="m8.6 11.9 2.3 2.4 4.9-5"/></svg><div>Screen security</div><i class="sv-toggle"></i></div><div class="sv-row"><svg class="icon i-phone" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg><div>Blur in recent apps</div><i class="sv-toggle"></i></div><div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>Auto-lock timeout<small>1 minute</small></div><i class="sv-toggle"></i></div><div class="sv-target"><div class="sv-row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div>Autofill<small>Tap to choose SecureVault as the autofill service</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 02 <span>/ 08</span>
+            <div class="segments"><a href="#autofill"  title="Open settings" aria-label="1. Open settings"></a><a href="#autofill-2" aria-current="step" title="Find Autofill" aria-label="2. Find Autofill"></a><a href="#autofill-3"  title="Select SecureVault" aria-label="3. Select SecureVault"></a><a href="#autofill-4"  title="Check Chrome settings" aria-label="4. Check Chrome settings"></a><a href="#autofill-5"  title="Tap the sign-in field" aria-label="5. Tap the sign-in field"></a><a href="#autofill-6"  title="Unlock on your phone" aria-label="6. Unlock on your phone"></a><a href="#autofill-7"  title="Check the destination" aria-label="7. Check the destination"></a><a href="#autofill-8"  title="Review and sign in" aria-label="8. Review and sign in"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#autofill"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#autofill-3">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="autofill-3" class="walk wrap" data-lesson="autofill" aria-labelledby="title-autofill-3">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Autofill</div>
+          <h2 id="title-autofill-3" tabindex="-1">Select SecureVault</h2>
+          <p>Select <b>SecureVault</b> as the Android autofill service. Read the system permission prompt and confirm if you trust the app. Return to SecureVault to check the setting.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>The setting may be called “Preferred service” on your phone. Its name and location depend on your Android version.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#autofill-4" aria-label="Next step · Check Chrome settings">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-service-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Autofill service</span></div><div class="sv-section">Choose a service for apps and websites</div><div class="sv-group"><div class="sv-row"><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg><div>None</div><i class="sv-radio "></i></div><div class="sv-row"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><div>Google</div><i class="sv-radio "></i></div><div class="sv-target"><div class="sv-row"><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.1 5.4 3 8.4 3.6v6c0 4.6-3.7 8.4-8.4 10.4-4.7-2-8.4-5.8-8.4-10.4v-6C6.6 5 9.5 4.1 12 2Z"/><path d="m8.6 11.9 2.3 2.4 4.9-5"/></svg><div>SecureVault</div><i class="sv-radio on"></i></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 03 <span>/ 08</span>
+            <div class="segments"><a href="#autofill"  title="Open settings" aria-label="1. Open settings"></a><a href="#autofill-2"  title="Find Autofill" aria-label="2. Find Autofill"></a><a href="#autofill-3" aria-current="step" title="Select SecureVault" aria-label="3. Select SecureVault"></a><a href="#autofill-4"  title="Check Chrome settings" aria-label="4. Check Chrome settings"></a><a href="#autofill-5"  title="Tap the sign-in field" aria-label="5. Tap the sign-in field"></a><a href="#autofill-6"  title="Unlock on your phone" aria-label="6. Unlock on your phone"></a><a href="#autofill-7"  title="Check the destination" aria-label="7. Check the destination"></a><a href="#autofill-8"  title="Review and sign in" aria-label="8. Review and sign in"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#autofill-2"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#autofill-4">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="autofill-4" class="walk wrap" data-lesson="autofill" aria-labelledby="title-autofill-4">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Autofill</div>
+          <h2 id="title-autofill-4" tabindex="-1">Check Chrome settings</h2>
+          <p>In Chrome, open <b>Settings → Autofill services</b> and choose <b>Autofill using another service</b>. Restart Chrome if asked.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Skip this step when signing in to another Android app. Browser menus vary by version.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#autofill-5" aria-label="Next step · Tap the sign-in field">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-chrome-view"><div class="sv-chrome"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><span>chrome://settings</span><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div><strong class="sv-title">Autofill services</strong>
+      <div class="sv-row"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><div>Autofill with Google</div><i class="sv-radio "></i></div>
+      <div class="sv-target"><div class="sv-row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div>Autofill using another service<small>Use the service selected in Android settings</small></div><i class="sv-radio on"></i></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 04 <span>/ 08</span>
+            <div class="segments"><a href="#autofill"  title="Open settings" aria-label="1. Open settings"></a><a href="#autofill-2"  title="Find Autofill" aria-label="2. Find Autofill"></a><a href="#autofill-3"  title="Select SecureVault" aria-label="3. Select SecureVault"></a><a href="#autofill-4" aria-current="step" title="Check Chrome settings" aria-label="4. Check Chrome settings"></a><a href="#autofill-5"  title="Tap the sign-in field" aria-label="5. Tap the sign-in field"></a><a href="#autofill-6"  title="Unlock on your phone" aria-label="6. Unlock on your phone"></a><a href="#autofill-7"  title="Check the destination" aria-label="7. Check the destination"></a><a href="#autofill-8"  title="Review and sign in" aria-label="8. Review and sign in"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#autofill-3"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#autofill-5">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="autofill-5" class="walk wrap" data-lesson="autofill" aria-labelledby="title-autofill-5">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Autofill</div>
+          <h2 id="title-autofill-5" tabindex="-1">Tap the sign-in field</h2>
+          <p>Open the intended website or app and check the address. Tap the username or email field. Choose <b>Fill with SecureVault</b>.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Look above your keyboard if you don’t see a pop-up. Some sign-in forms do not support Android Autofill.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#autofill-6" aria-label="Next step · Unlock on your phone">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-signin-view"><div class="sv-chrome"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><span>shop.example.com</span><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div><div class="sv-shop"><strong>Example Shop</strong>
+      <div>Sign in to your account</div>
+      <small>Email</small><div class="sv-input"></div><div class="sv-target"><div class="sv-suggest">Fill with SecureVault</div></div>
+      <small>Password</small><div class="sv-input"></div>
+      <div class="sv-call orange">Sign in</div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 05 <span>/ 08</span>
+            <div class="segments"><a href="#autofill"  title="Open settings" aria-label="1. Open settings"></a><a href="#autofill-2"  title="Find Autofill" aria-label="2. Find Autofill"></a><a href="#autofill-3"  title="Select SecureVault" aria-label="3. Select SecureVault"></a><a href="#autofill-4"  title="Check Chrome settings" aria-label="4. Check Chrome settings"></a><a href="#autofill-5" aria-current="step" title="Tap the sign-in field" aria-label="5. Tap the sign-in field"></a><a href="#autofill-6"  title="Unlock on your phone" aria-label="6. Unlock on your phone"></a><a href="#autofill-7"  title="Check the destination" aria-label="7. Check the destination"></a><a href="#autofill-8"  title="Review and sign in" aria-label="8. Review and sign in"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#autofill-4"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#autofill-6">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="autofill-6" class="walk wrap" data-lesson="autofill" aria-labelledby="title-autofill-6">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Autofill</div>
+          <h2 id="title-autofill-6" tabindex="-1">Unlock on your phone</h2>
+          <p>When prompted by SecureVault, draw your <b>unlock pattern</b> and complete biometric verification if enabled.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>A website should never ask you for your unlock pattern or your 24 recovery words.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#autofill-7" aria-label="Next step · Check the destination">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-unlock-view"><div class="sv-fade"><div class="sv-sheet"><strong>Draw pattern to unlock</strong>
+        <small>Connect at least 4 dots</small>
+        <div class="sv-target"><div class="sv-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <span class="sv-blue">Forgot Pattern? Restore with Recovery Phrase</span></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 06 <span>/ 08</span>
+            <div class="segments"><a href="#autofill"  title="Open settings" aria-label="1. Open settings"></a><a href="#autofill-2"  title="Find Autofill" aria-label="2. Find Autofill"></a><a href="#autofill-3"  title="Select SecureVault" aria-label="3. Select SecureVault"></a><a href="#autofill-4"  title="Check Chrome settings" aria-label="4. Check Chrome settings"></a><a href="#autofill-5"  title="Tap the sign-in field" aria-label="5. Tap the sign-in field"></a><a href="#autofill-6" aria-current="step" title="Unlock on your phone" aria-label="6. Unlock on your phone"></a><a href="#autofill-7"  title="Check the destination" aria-label="7. Check the destination"></a><a href="#autofill-8"  title="Review and sign in" aria-label="8. Review and sign in"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#autofill-5"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#autofill-7">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="autofill-7" class="walk wrap" data-lesson="autofill" aria-labelledby="title-autofill-7">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Autofill</div>
+          <h2 id="title-autofill-7" tabindex="-1">Check the destination</h2>
+          <p>Check <b>Fill into</b> at the top. If the domain matches, select the saved login under <b>Suggested</b> or search for it. Here it is Example Shop at shop.example.com.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>If a confirmation appears, check the destination again. Cancel if the app signature has changed or the domain looks unfamiliar.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#autofill-8" aria-label="Next step · Review and sign in">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-picker-view"><div class="sv-bar"><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg><span>Autofill</span></div><div class="sv-row"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><div>Fill into shop.example.com<small>Make sure this is the app or site you meant to sign in to.</small></div></div><div class="sv-row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div>Create a new password<small>Make a strong password, save it and fill it in</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="sv-search"><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg>Search platform or account…</div>
+      <div class="sv-section">Suggested</div><div class="sv-target"><div class="sv-item"><b style="background:#db2777">E</b>
+    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div></div>
+      <div class="sv-section">All platforms</div><div class="sv-item"><b style="background:#7c3aed">G</b>
+    <div><strong>Gmail</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><b style="background:#2563eb">N</b>
+    <div><strong>Netflix</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 07 <span>/ 08</span>
+            <div class="segments"><a href="#autofill"  title="Open settings" aria-label="1. Open settings"></a><a href="#autofill-2"  title="Find Autofill" aria-label="2. Find Autofill"></a><a href="#autofill-3"  title="Select SecureVault" aria-label="3. Select SecureVault"></a><a href="#autofill-4"  title="Check Chrome settings" aria-label="4. Check Chrome settings"></a><a href="#autofill-5"  title="Tap the sign-in field" aria-label="5. Tap the sign-in field"></a><a href="#autofill-6"  title="Unlock on your phone" aria-label="6. Unlock on your phone"></a><a href="#autofill-7" aria-current="step" title="Check the destination" aria-label="7. Check the destination"></a><a href="#autofill-8"  title="Review and sign in" aria-label="8. Review and sign in"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#autofill-6"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#autofill-8">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="autofill-8" class="walk wrap" data-lesson="autofill" aria-labelledby="title-autofill-8">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Autofill</div>
+          <h2 id="title-autofill-8" tabindex="-1">Review and sign in</h2>
+          <p>After you return to the sign-in screen, check the account and masked password. Tap <b>Sign in</b> on the website or in the app.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>If there is more than one password in an entry, SecureVault may first ask which one to use.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#backup" aria-label="Next lesson · Back up on your old phone">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-filled-view"><div class="sv-chrome"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><span>shop.example.com</span><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div><div class="sv-shop"><strong>Example Shop</strong>
+      <div>Sign in to your account</div>
+      <small>Email</small><div class="sv-input">demo.user@example.com</div>
+      <small>Password</small><div class="sv-input">••••••••••••</div>
+      <div class="sv-target"><div class="sv-call orange">Sign in</div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 08 <span>/ 08</span>
+            <div class="segments"><a href="#autofill"  title="Open settings" aria-label="1. Open settings"></a><a href="#autofill-2"  title="Find Autofill" aria-label="2. Find Autofill"></a><a href="#autofill-3"  title="Select SecureVault" aria-label="3. Select SecureVault"></a><a href="#autofill-4"  title="Check Chrome settings" aria-label="4. Check Chrome settings"></a><a href="#autofill-5"  title="Tap the sign-in field" aria-label="5. Tap the sign-in field"></a><a href="#autofill-6"  title="Unlock on your phone" aria-label="6. Unlock on your phone"></a><a href="#autofill-7"  title="Check the destination" aria-label="7. Check the destination"></a><a href="#autofill-8" aria-current="step" title="Review and sign in" aria-label="8. Review and sign in"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#autofill-7"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#backup">Next lesson <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="backup" class="walk wrap" data-lesson="backup" aria-labelledby="title-backup">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Backup &amp; restore</div>
+          <h2 id="title-backup" tabindex="-1">Back up on your old phone</h2>
+          <p>In the vault, tap the gear to open <b>Settings &amp; Backup</b>. Under Data Management, tap <b>Backup folder</b>. If locked, check your Pro or trial access.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>You need both the encrypted file and its 24 words. Already have both? <a href="#backup-5">Start on your new phone</a>.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#backup-2" aria-label="Next step · Choose where to save">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-backup-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Settings &amp; Backup</span></div><div class="sv-pro">☆　Premium Member</div><div class="sv-section">DATA MANAGEMENT</div><div class="sv-group"><div class="sv-target"><div class="sv-row"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg><div>Backup folder<small>Encrypted backups to your folder or another place</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-row"><svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg><div>Import Backup<small>Load .svbackup or .json file</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>Change recovery phrase</div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-section">APPEARANCE</div><div class="sv-group"><div class="sv-row"><svg class="icon i-phone" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg><div>Theme<small>System default</small></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 01 <span>/ 10</span>
+            <div class="segments"><a href="#backup" aria-current="step" title="Back up on your old phone" aria-label="1. Back up on your old phone"></a><a href="#backup-2"  title="Choose where to save" aria-label="2. Choose where to save"></a><a href="#backup-3"  title="Save a copy in Drive" aria-label="3. Save a copy in Drive"></a><a href="#backup-4"  title="Verify the upload" aria-label="4. Verify the upload"></a><a href="#backup-5"  title="Move to the new phone" aria-label="5. Move to the new phone"></a><a href="#backup-6"  title="Restore the key" aria-label="6. Restore the key"></a><a href="#backup-7"  title="Set a new pattern" aria-label="7. Set a new pattern"></a><a href="#backup-8"  title="Bring back the data" aria-label="8. Bring back the data"></a><a href="#backup-9"  title="Choose the matching file" aria-label="9. Choose the matching file"></a><a href="#backup-10"  title="Check the restored vault" aria-label="10. Check the restored vault"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#autofill-8"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#backup-2">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="backup-2" class="walk wrap" data-lesson="backup" aria-labelledby="title-backup-2">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Backup &amp; restore</div>
+          <h2 id="title-backup-2" tabindex="-1">Choose where to save</h2>
+          <p>For a copy in Google Drive, tap <b>Back up elsewhere</b>. This opens Android’s save screen, even if Drive is missing from the folder list.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>For automatic backups, choose a folder and enable backups after changes. Keep the app open and unlocked until it finishes. Unlocking alone does not trigger a backup.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#backup-3" aria-label="Next step · Save a copy in Drive">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-elsewhere-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Backup folder</span></div><div class="sv-backup">
+      Backups are encrypted files saved to a folder you choose. SecureVault has no internet access, so it never uploads anything itself.
+      <div class="sv-row"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg><div>No folder chosen</div></div>
+      <div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>No backup yet</div></div>
+      <div class="sv-call pale"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg>Choose folder</div>
+      <div class="sv-call muted">Back up now</div>
+      <div class="sv-target"><div class="sv-call pale"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></svg>Back up elsewhere</div></div>
+      <small>Choose a location each time, such as Google Drive.</small>
+      <div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>Back up automatically after changes</div><i class="sv-toggle"></i></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 02 <span>/ 10</span>
+            <div class="segments"><a href="#backup"  title="Back up on your old phone" aria-label="1. Back up on your old phone"></a><a href="#backup-2" aria-current="step" title="Choose where to save" aria-label="2. Choose where to save"></a><a href="#backup-3"  title="Save a copy in Drive" aria-label="3. Save a copy in Drive"></a><a href="#backup-4"  title="Verify the upload" aria-label="4. Verify the upload"></a><a href="#backup-5"  title="Move to the new phone" aria-label="5. Move to the new phone"></a><a href="#backup-6"  title="Restore the key" aria-label="6. Restore the key"></a><a href="#backup-7"  title="Set a new pattern" aria-label="7. Set a new pattern"></a><a href="#backup-8"  title="Bring back the data" aria-label="8. Bring back the data"></a><a href="#backup-9"  title="Choose the matching file" aria-label="9. Choose the matching file"></a><a href="#backup-10"  title="Check the restored vault" aria-label="10. Check the restored vault"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#backup"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#backup-3">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="backup-3" class="walk wrap" data-lesson="backup" aria-labelledby="title-backup-3">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Backup &amp; restore</div>
+          <h2 id="title-backup-3" tabindex="-1">Save a copy in Drive</h2>
+          <p>In the system file picker, select <b>Drive</b>, check the Google account and choose a folder. Keep the <b>.svbackup</b> extension and tap <b>Save</b>.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>If Drive is unavailable, sign in to the Drive app or save locally and upload the encrypted file with Drive. Keep the words offline.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#backup-4" aria-label="Next step · Verify the upload">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-drive-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>SecureVault Backups</span><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg></div><div class="sv-path">Google Drive　›　SecureVault Backups</div><div class="sv-filename"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></svg><div>secure_vault_backup_20260518_0941.svbackup</div><div class="sv-target"><div class="sv-call ">Save</div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 03 <span>/ 10</span>
+            <div class="segments"><a href="#backup"  title="Back up on your old phone" aria-label="1. Back up on your old phone"></a><a href="#backup-2"  title="Choose where to save" aria-label="2. Choose where to save"></a><a href="#backup-3" aria-current="step" title="Save a copy in Drive" aria-label="3. Save a copy in Drive"></a><a href="#backup-4"  title="Verify the upload" aria-label="4. Verify the upload"></a><a href="#backup-5"  title="Move to the new phone" aria-label="5. Move to the new phone"></a><a href="#backup-6"  title="Restore the key" aria-label="6. Restore the key"></a><a href="#backup-7"  title="Set a new pattern" aria-label="7. Set a new pattern"></a><a href="#backup-8"  title="Bring back the data" aria-label="8. Bring back the data"></a><a href="#backup-9"  title="Choose the matching file" aria-label="9. Choose the matching file"></a><a href="#backup-10"  title="Check the restored vault" aria-label="10. Check the restored vault"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#backup-2"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#backup-4">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="backup-4" class="walk wrap" data-lesson="backup" aria-labelledby="title-backup-4">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Backup &amp; restore</div>
+          <h2 id="title-backup-4" tabindex="-1">Verify the upload</h2>
+          <p>Open Drive and check that the latest <b>.svbackup</b> file is in the folder you chose. Confirm its date and that the upload has finished before switching phones.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Drive handles the upload. SecureVault has no internet permission. Keep the old phone intact until you verify the restore.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#backup-5" aria-label="Next step · Move to the new phone">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-check-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>SecureVault Backups</span><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg></div><div class="sv-path">Google Drive　›　SecureVault Backups</div><div class="sv-target"><div class="sv-row"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></svg><div>secure_vault_backup_20260518_0941.svbackup<small>Today · 4 KB</small></div></div></div><div class="sv-row"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></svg><div>secure_vault_backup_20260504_0830.svbackup<small>May 4 · 3 KB</small></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 04 <span>/ 10</span>
+            <div class="segments"><a href="#backup"  title="Back up on your old phone" aria-label="1. Back up on your old phone"></a><a href="#backup-2"  title="Choose where to save" aria-label="2. Choose where to save"></a><a href="#backup-3"  title="Save a copy in Drive" aria-label="3. Save a copy in Drive"></a><a href="#backup-4" aria-current="step" title="Verify the upload" aria-label="4. Verify the upload"></a><a href="#backup-5"  title="Move to the new phone" aria-label="5. Move to the new phone"></a><a href="#backup-6"  title="Restore the key" aria-label="6. Restore the key"></a><a href="#backup-7"  title="Set a new pattern" aria-label="7. Set a new pattern"></a><a href="#backup-8"  title="Bring back the data" aria-label="8. Bring back the data"></a><a href="#backup-9"  title="Choose the matching file" aria-label="9. Choose the matching file"></a><a href="#backup-10"  title="Check the restored vault" aria-label="10. Check the restored vault"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#backup-3"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#backup-5">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="backup-5" class="walk wrap" data-lesson="backup" aria-labelledby="title-backup-5">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Backup &amp; restore</div>
+          <h2 id="title-backup-5" tabindex="-1">Move to the new phone</h2>
+          <p>Install SecureVault and make sure your backup is accessible on the new phone. Tap <b>Restore with my 24 words</b> on the welcome screen. Review the terms and privacy policy before continuing.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Creating a new vault would generate a different key. It would not open your old backup.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#backup-6" aria-label="Next step · Restore the key">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-recover-view"><div class="sv-onboard"><div class="sv-card"><div class="sv-locale"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>EN</div>
+      <svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><strong>Welcome to SecureVault</strong>
+      <small>Your offline password manager</small>
+      <div class="sv-risk"><b><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg>Important · Storage risks</b>
+        Use only for low-risk data. Keep banking credentials, identity documents and crypto wallet secrets out of your vault. Keep a separate, tested backup.</div>
+      <div class="sv-call ">Create New Vault</div><div class="sv-target"><div class="sv-call pale">Restore with my 24 words</div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 05 <span>/ 10</span>
+            <div class="segments"><a href="#backup"  title="Back up on your old phone" aria-label="1. Back up on your old phone"></a><a href="#backup-2"  title="Choose where to save" aria-label="2. Choose where to save"></a><a href="#backup-3"  title="Save a copy in Drive" aria-label="3. Save a copy in Drive"></a><a href="#backup-4"  title="Verify the upload" aria-label="4. Verify the upload"></a><a href="#backup-5" aria-current="step" title="Move to the new phone" aria-label="5. Move to the new phone"></a><a href="#backup-6"  title="Restore the key" aria-label="6. Restore the key"></a><a href="#backup-7"  title="Set a new pattern" aria-label="7. Set a new pattern"></a><a href="#backup-8"  title="Bring back the data" aria-label="8. Bring back the data"></a><a href="#backup-9"  title="Choose the matching file" aria-label="9. Choose the matching file"></a><a href="#backup-10"  title="Check the restored vault" aria-label="10. Check the restored vault"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#backup-4"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#backup-6">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="backup-6" class="walk wrap" data-lesson="backup" aria-labelledby="title-backup-6">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Backup &amp; restore</div>
+          <h2 id="title-backup-6" tabindex="-1">Restore the key</h2>
+          <p>In the SecureVault app, enter the 24 words in order with a space between words. Tap <b>Verify and Restore</b>. Complete any Android identity prompt.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Use the words that were active when you made this backup. Never enter a crypto wallet phrase.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#backup-7" aria-label="Next step · Set a new pattern">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-phrase-view"><div class="sv-onboard"><div class="sv-card"><div class="sv-head"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div><strong>Restore Vault</strong><small>Enter your 24-word recovery phrase</small></div></div>
+      <div class="sv-warn"><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg>Only enter words from SecureVault. Never use a crypto wallet phrase.</div>
+      <div class="sv-masked">•••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• </div><div class="sv-target"><div class="sv-call ">Verify and Restore</div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 06 <span>/ 10</span>
+            <div class="segments"><a href="#backup"  title="Back up on your old phone" aria-label="1. Back up on your old phone"></a><a href="#backup-2"  title="Choose where to save" aria-label="2. Choose where to save"></a><a href="#backup-3"  title="Save a copy in Drive" aria-label="3. Save a copy in Drive"></a><a href="#backup-4"  title="Verify the upload" aria-label="4. Verify the upload"></a><a href="#backup-5"  title="Move to the new phone" aria-label="5. Move to the new phone"></a><a href="#backup-6" aria-current="step" title="Restore the key" aria-label="6. Restore the key"></a><a href="#backup-7"  title="Set a new pattern" aria-label="7. Set a new pattern"></a><a href="#backup-8"  title="Bring back the data" aria-label="8. Bring back the data"></a><a href="#backup-9"  title="Choose the matching file" aria-label="9. Choose the matching file"></a><a href="#backup-10"  title="Check the restored vault" aria-label="10. Check the restored vault"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#backup-5"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#backup-7">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="backup-7" class="walk wrap" data-lesson="backup" aria-labelledby="title-backup-7">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Backup &amp; restore</div>
+          <h2 id="title-backup-7" tabindex="-1">Set a new pattern</h2>
+          <p>Draw a new pattern and repeat it to confirm. After setup, unlock using that pattern and complete any biometric prompt.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>An empty vault at this point is expected. Your key is ready, and the file still needs to be imported.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#backup-8" aria-label="Next step · Bring back the data">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-pattern-view"><div class="sv-onboard"><div class="sv-card"><strong>Setup Pattern Lock</strong>
+        <small>Connect at least 4 dots</small>
+        <div class="sv-target"><div class="sv-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <span class="sv-blue">Cancel</span></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 07 <span>/ 10</span>
+            <div class="segments"><a href="#backup"  title="Back up on your old phone" aria-label="1. Back up on your old phone"></a><a href="#backup-2"  title="Choose where to save" aria-label="2. Choose where to save"></a><a href="#backup-3"  title="Save a copy in Drive" aria-label="3. Save a copy in Drive"></a><a href="#backup-4"  title="Verify the upload" aria-label="4. Verify the upload"></a><a href="#backup-5"  title="Move to the new phone" aria-label="5. Move to the new phone"></a><a href="#backup-6"  title="Restore the key" aria-label="6. Restore the key"></a><a href="#backup-7" aria-current="step" title="Set a new pattern" aria-label="7. Set a new pattern"></a><a href="#backup-8"  title="Bring back the data" aria-label="8. Bring back the data"></a><a href="#backup-9"  title="Choose the matching file" aria-label="9. Choose the matching file"></a><a href="#backup-10"  title="Check the restored vault" aria-label="10. Check the restored vault"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#backup-6"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#backup-8">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="backup-8" class="walk wrap" data-lesson="backup" aria-labelledby="title-backup-8">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Backup &amp; restore</div>
+          <h2 id="title-backup-8" tabindex="-1">Bring back the data</h2>
+          <p>When SecureVault asks if you want your data back, tap <b>Choose backup file</b> to open the system file picker.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>If you skipped this prompt, open Settings &amp; Backup → Import Backup.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#backup-9" aria-label="Next step · Choose the matching file">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-prompt-view"><div class="sv-toolbar"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg>
+    <svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div>
+    <div class="sv-empty"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg>Vault is empty<br>Tap + below to add<div class="sv-call green"><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add</div></div>
+    <div class="sv-add"><div class="sv-call "><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add</div></div><div class="sv-fade"><div class="sv-sheet"><strong>Your vault key is back. Bring back your data?</strong>
+      <div class="sv-risk">The 24 words restore the key, not the saved platforms. Pick a backup file to bring them back.</div>
+      <div class="sv-target"><div class="sv-call "><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></svg>Choose backup file</div></div>
+      <div class="sv-blue">Not now</div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 08 <span>/ 10</span>
+            <div class="segments"><a href="#backup"  title="Back up on your old phone" aria-label="1. Back up on your old phone"></a><a href="#backup-2"  title="Choose where to save" aria-label="2. Choose where to save"></a><a href="#backup-3"  title="Save a copy in Drive" aria-label="3. Save a copy in Drive"></a><a href="#backup-4"  title="Verify the upload" aria-label="4. Verify the upload"></a><a href="#backup-5"  title="Move to the new phone" aria-label="5. Move to the new phone"></a><a href="#backup-6"  title="Restore the key" aria-label="6. Restore the key"></a><a href="#backup-7"  title="Set a new pattern" aria-label="7. Set a new pattern"></a><a href="#backup-8" aria-current="step" title="Bring back the data" aria-label="8. Bring back the data"></a><a href="#backup-9"  title="Choose the matching file" aria-label="9. Choose the matching file"></a><a href="#backup-10"  title="Check the restored vault" aria-label="10. Check the restored vault"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#backup-7"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#backup-9">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="backup-9" class="walk wrap" data-lesson="backup" aria-labelledby="title-backup-9">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Backup &amp; restore</div>
+          <h2 id="title-backup-9" tabindex="-1">Choose the matching file</h2>
+          <p>Open Drive, select the same Google account and folder, then choose the latest <b>.svbackup</b> made with these words. Follow the import prompts.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Earlier versions saved Drive backups under My Drive → SecureVault Backups. In newer versions, look in the folder you chose.</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#backup-10" aria-label="Next step · Check the restored vault">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-file-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>SecureVault Backups</span><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg></div><div class="sv-path">Google Drive　›　SecureVault Backups</div><div class="sv-target"><div class="sv-row"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></svg><div>secure_vault_backup_20260518_0941.svbackup<small>Today · 4 KB</small></div></div></div><div class="sv-row"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></svg><div>secure_vault_backup_20260504_0830.svbackup<small>May 4 · 3 KB</small></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 09 <span>/ 10</span>
+            <div class="segments"><a href="#backup"  title="Back up on your old phone" aria-label="1. Back up on your old phone"></a><a href="#backup-2"  title="Choose where to save" aria-label="2. Choose where to save"></a><a href="#backup-3"  title="Save a copy in Drive" aria-label="3. Save a copy in Drive"></a><a href="#backup-4"  title="Verify the upload" aria-label="4. Verify the upload"></a><a href="#backup-5"  title="Move to the new phone" aria-label="5. Move to the new phone"></a><a href="#backup-6"  title="Restore the key" aria-label="6. Restore the key"></a><a href="#backup-7"  title="Set a new pattern" aria-label="7. Set a new pattern"></a><a href="#backup-8"  title="Bring back the data" aria-label="8. Bring back the data"></a><a href="#backup-9" aria-current="step" title="Choose the matching file" aria-label="9. Choose the matching file"></a><a href="#backup-10"  title="Check the restored vault" aria-label="10. Check the restored vault"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#backup-8"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#backup-10">Next step <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Tap the blue outline to practice. No typing required.</small>
+        </div>
+      </section>
+<section id="backup-10" class="walk wrap" data-lesson="backup" aria-labelledby="title-backup-10">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> Backup &amp; restore</div>
+          <h2 id="title-backup-10" tabindex="-1">Check the restored vault</h2>
+          <p>Review the import result and compare the entries with your old phone. Open a recently updated item, then lock and unlock the vault again.</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>If an entry is missing, keep the original phone and check the backup date and account. Set up future backups on the new phone.</div></aside>
+        </div>
+        <div class="demo">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-restored-view"><div class="sv-toolbar"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg>
+    <svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div>
+    <div class="sv-item"><i class="sv-grip"></i><b style="background:#7c3aed">G</b>
+    <div><strong>Gmail</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div>
+    <div class="sv-add"><div class="sv-call "><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add</div></div><div class="sv-toast">Successfully imported 1 item</div></div>
+  </div></div></div>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">Step 10 <span>/ 10</span>
+            <div class="segments"><a href="#backup"  title="Back up on your old phone" aria-label="1. Back up on your old phone"></a><a href="#backup-2"  title="Choose where to save" aria-label="2. Choose where to save"></a><a href="#backup-3"  title="Save a copy in Drive" aria-label="3. Save a copy in Drive"></a><a href="#backup-4"  title="Verify the upload" aria-label="4. Verify the upload"></a><a href="#backup-5"  title="Move to the new phone" aria-label="5. Move to the new phone"></a><a href="#backup-6"  title="Restore the key" aria-label="6. Restore the key"></a><a href="#backup-7"  title="Set a new pattern" aria-label="7. Set a new pattern"></a><a href="#backup-8"  title="Bring back the data" aria-label="8. Bring back the data"></a><a href="#backup-9"  title="Choose the matching file" aria-label="9. Choose the matching file"></a><a href="#backup-10" aria-current="step" title="Check the restored vault" aria-label="10. Check the restored vault"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#backup-9"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> Previous</a>
+            <a class="button primary" href="#create">Start over <svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Practice complete. No data was changed.</small>
+        </div>
+      </section>
+  </div></main>
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="index.html#home"><img src="assets/orbit.svg" alt="" width="39" height="39">FaradayLab</a>
+      <div class="foot-links">
+        <a href="privacy/en.html">Privacy policy</a>
+        <a href="terms/en.html">Terms of service</a>
+        <a href="mailto:securevault.faradaylab@gmail.com">Contact <svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></a>
+      </div>
+      <small>© FaradayLab</small>
+    </div>
+  </footer>
+</body>
+</html>

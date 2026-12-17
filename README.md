@@ -3,20 +3,27 @@
 Static English and Traditional Chinese product pages for the SecureVault Android app. GitHub Pages can serve this directory as-is. Fonts, artwork and scripts are local. The site has no analytics, form submissions or external dependencies at runtime.
 
 - [English](index.html) · [繁體中文](index.zh-Hant.html)
+- [Android user guide](guide.html) · [Android 使用教學](guide.zh-Hant.html)
 - [Formal verification](verification.html) · [形式化驗證](verification.zh-Hant.html)
 - [About Jordan Lee](about.html) · [關於開發者](about.zh-Hant.html)
 - [Privacy Policy](privacy/en.html) · [Terms of Service](terms/en.html)
 
 ## Editing and checking the website
 
-Use Node.js 18 or newer. Edit the bilingual templates under `src/` and the CSS and JavaScript files under `assets/`. Regenerate all six pages and commit the output with the templates.
+Use Node.js 18 or newer. Edit the bilingual templates under `src/` and the CSS and JavaScript files under `assets/`. Regenerate all eight pages and commit the output with the templates.
 
 ```sh
 node src/build.mjs
 node src/check.mjs
 ```
 
-For local testing, serve this directory with `python3 -m http.server 3000 --bind 127.0.0.1`. Check both language choices, the mobile menu, feature previews, and the direct policy links.
+For local testing, serve this directory with `python3 -m http.server 3000 --bind 127.0.0.1`. Check both language choices, the mobile menu, feature previews, the four tutorials, and the direct policy links.
+
+## Android tutorials
+
+The home page and tutorials share the HTML illustrations in `src/screens.mjs` and `assets/screens.css`. Keep the sample entries fictional and recovery words masked. The illustrations use no input fields, clipboard, or authentication APIs.
+
+Edit the steps in `src/guide.mjs`. The links `#create`, `#password`, `#autofill` and `#backup` open a lesson. Adding a step number, as in [#backup-5](guide.html#backup-5), opens that step in either language. The pages also work as a continuous guide with JavaScript disabled.
 
 ## Legal URLs
 
