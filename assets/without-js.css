@@ -1,0 +1,10 @@
+.switches,.menu { display:none }
+.preview[hidden] { display:grid !important }
+.showcase { display:block }
+.preview + .preview { border-top:1px solid var(--line) }
+@media (max-width:855px) {
+  .site-header { position:relative }
+  .topbar { height:auto; flex-wrap:wrap; padding:10px 0 }
+  .topbar nav { display:flex; position:static; width:100%; order:3; flex-wrap:wrap; gap:0 18px; padding:0; background:none; box-shadow:none }
+  .topbar nav a { border:0; padding-block:8px; font-size:14px }
+}

@@ -1,0 +1,203 @@
+// Run with node src/build.mjs. Static pages require no server-side runtime.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { icon } from './icons.mjs';
+import { phone, features, featurePanel } from './preview.mjs';
+import { verification, about } from './stories.mjs';
+
+const root = new URL('../', import.meta.url);
+const contact = 'securevault.faradaylab@gmail.com';
+const site = 'https://jordenwendy-commits.github.io/securevault-privacy/';
+const path = (page, zh) => page + (zh ? '.zh-Hant' : '') + '.html';
+const logo = '<img src="assets/orbit.svg" alt="" width="39" height="39">FaradayLab';
+
+function pageShell(page, zh, render) {
+  const t = (english, chinese) => zh ? chinese : english;
+  const lang = t('en','zh-Hant');
+  const home = path('index', zh);
+  const section = (id) => (page === 'index' ? '' : home) + '#' + id;
+  const nav = [
+    ['home', t('Home','首頁'), section('home')],
+    ['features', t('Features','功能'), section('features')],
+    ['security', t('Security','安全性'), section('security')],
+    ['verification', t('Formal verification','形式化驗證'), path('verification',zh)],
+    ['about', t('About','關於我'), path('about',zh)],
+    ['privacy', t('Privacy','隱私權政策'), section('privacy')]
+  ];
+  const titles = {
+    index:t('SecureVault – Offline password manager for Android','SecureVault｜Android 離線密碼管理工具'),
+    verification:t('Formal verification in Lean 4 – SecureVault','Lean 4 形式化驗證｜SecureVault'),
+    about:t('Jordan Lee – The story behind SecureVault','Jordan Lee｜SecureVault 背後的故事')
+  };
+  const description = {
+    index:t('Explore SecureVault by FaradayLab. Store logins, notes and photos on your Android device, choose where you back up, and read the privacy policy.','認識 FaradayLab 的 SecureVault。將登入資料、筆記與照片保存在 Android 手機，自行決定備份位置，並查閱隱私權政策。'),
+    verification:t('See how Jordan Lee uses Lean 4 to check models of pattern delays, automatic locking, and recovery word changes.','了解 Jordan Lee 如何使用 Lean 4 驗證圖形解鎖等待時間、背景鎖定與更換復原詞的模型。'),
+    about:t('Meet Jordan Lee, a wireless engineer in Taiwan, and discover how his interest in quantum information shapes his work on SecureVault.','認識來自臺灣的無線通訊工程師 Jordan Lee，了解他開發 SecureVault 的初衷與量子研究夢想。')
+  };
+  const pageHref = l => path(page,l);
+  const current = page === 'index' ? 'home' : page;
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${titles[page]} | FaradayLab</title>
+  <meta name="description" content="${description[page]}">
+  <meta name="theme-color" content="#050a15">
+  <link rel="icon" href="assets/orbit.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
+  <link rel="alternate" hreflang="en" href="${site + pageHref(false)}">
+  <link rel="alternate" hreflang="zh-Hant" href="${site + pageHref(true)}">
+  <link rel="stylesheet" href="assets/site.css">
+  <noscript><link rel="stylesheet" href="assets/without-js.css"></noscript>
+  <script defer src="assets/site.js"></script>
+</head>
+<body class="${page}">
+  <a class="skip" href="#main">${t('Skip to content','跳到主要內容')}</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="${section('home')}">${logo}</a>
+      <nav id="navigation" aria-label="${t('Main','主選單')}">
+        ${nav.map(([id,label,href])=>`<a data-page="${id}" href="${href}" ${current===id?'aria-current="page"':''}>${label}</a>`).join('\n        ')}
+      </nav>
+      <div class="actions">
+        <a class="mobile-privacy" href="${section('privacy')}">${t('Privacy','隱私權')}</a>
+        <details class="language">
+          <summary aria-label="${t('Language, English','語言，繁體中文')}">${icon('globe')}${t('EN','繁中')}${icon('chevron')}</summary>
+          <div>
+            <a href="${pageHref(false)}" lang="en" hreflang="en" ${zh?'':'aria-current="true"'}>English${zh?'':icon('check')}</a>
+            <a href="${pageHref(true)}" lang="zh-Hant" hreflang="zh-Hant" ${zh?'aria-current="true"':''}>繁體中文${zh?icon('check'):''}</a>
+          </div>
+        </details>
+        <button class="menu" aria-expanded="false" aria-label="${t('Navigation menu','導覽選單')}" aria-controls="navigation">${icon('menu')}${icon('close')}</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">${render({t, lang, zh, section, contact})}</main>
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="${section('home')}">${logo}</a>
+      <div class="foot-links">
+        <a href="privacy/${lang}.html">${t('Privacy policy','隱私權政策')}</a>
+        <a href="terms/${lang}.html">${t('Terms of service','服務條款')}</a>
+        <a href="mailto:${contact}">${t('Contact','聯絡我')} ${icon('mail')}</a>
+      </div>
+      <small>© FaradayLab</small>
+    </div>
+  </footer>
+</body>
+</html>
+`;
+}
+
+// Keep the original policy readable on the published root URL and preserve
+// the existing privacy/ and terms/ URLs for all 13 supported languages.
+function policy(lang,t) {
+  const source = readFileSync(new URL(`privacy/${lang}.html`,root),'utf8');
+  const body = source.match(/<body>([\s\S]*?)<\/body>/)[1];
+  const nav = body.match(/<nav>(.*?)<\/nav>/)[1];
+  const text = body.slice(body.indexOf('<h1>')).replaceAll('../terms/','terms/')
+    .replace('>Terms of Service</a>', t('>Terms of Service</a>', '>服務條款</a>'))
+    .replaceAll('h2>','h3>').replaceAll('h1>','h2>');
+  return `<section id="privacy" class="policy">
+    <div class="wrap">
+      <div class="policy-text">
+        ${text}
+      </div>
+      <aside><h3>${t('Policy languages','隱私權政策語言')}</h3>
+        <div class="langs">${nav.replaceAll('../privacy/','privacy/')}</div>
+      </aside>
+    </div>
+  </section>`;
+}
+
+function index({t, lang, zh}) {
+  const facts = [
+    ['offline',t('Fully offline','完全離線'),t('No internet permission','無需網路權限')],
+    ['lock','AES-256-GCM',t('Authenticated encryption','具完整性驗證的加密')],
+    ['user',t('No account','免註冊'),t('No sign-up or tracking','無帳號、無追蹤')],
+    ['proof',t('Lean 4 proofs','Lean 4 證明'),t('Formally verified models','模型形式化驗證')]
+  ];
+  const topics = [
+    ['key', t('Where are my keys?','金鑰存在哪裡？'),
+      t('Your 24 recovery words generate the key to your vault. To protect that key on your phone, SecureVault runs your unlock pattern through 600,000 rounds of PBKDF2-HMAC-SHA256. On supported devices you can add a second layer with Android Keystore and strong biometric authentication.','SecureVault 由 24 個復原詞衍生保管庫金鑰，再以解鎖圖形透過 PBKDF2-HMAC-SHA256 運算 600,000 次，產生另一把金鑰來保護它。支援的裝置可選擇啟用 Android Keystore 和強式生物辨識，增加一層保護。')],
+    ['lock', t('What does encryption protect?','加密能保護哪些資料？'),
+      t('SecureVault uses AES-256-GCM for sensitive fields, photos and backup files. It generates a fresh random nonce for each encryption and checks the authentication tag before returning the content. The app has no account server and requests no internet permission in the Android release.','SecureVault 使用 AES-256-GCM 加密敏感欄位、照片與備份檔。每次加密都產生新的隨機初始值，解密時會先檢查驗證標籤。App 沒有帳號伺服器，Android 正式版也不要求網路權限。')],
+    ['backup',t('What if I lose my phone?','手機遺失時怎麼辦？'),
+      t('Keep a tested encrypted backup away from your phone and the matching recovery words in a separate, offline location. The words recover the key. The file holds the data. FaradayLab can’t recover either for you. If you select a cloud folder, its provider handles uploads under its own policy.','請在手機以外的地方保存一份已測試的加密備份，並另外離線保管對應的復原詞。復原詞用來還原金鑰，檔案則保存資料。FaradayLab 無法代為取回兩者。若選擇雲端資料夾，上傳由該服務商依自己的政策處理。')],
+    ['phone',t('What should I keep out of my vault?','哪些資料不適合存放？'),
+      t('Use SecureVault for low-risk information. Keep banking credentials, identity documents and crypto wallet secrets out of the vault. A compromised or unlocked phone can expose data on screen or on the clipboard. Removing an entry may leave copies in older backups.','請只存放低風險資料。銀行憑證、身分證件及加密貨幣錢包的機密資料請另行保管。裝置若遭入侵或處於解鎖狀態，畫面和剪貼簿可能暴露內容。刪除項目後，舊備份仍可能保有副本。')]
+  ];
+  return `
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="product">${icon('shield')}SecureVault</div>
+        <h1>${t('Your data.<br>Your keys.<br><em>Your control.</em>','你的資料。<br>你的金鑰。<br><em>由你掌握。</em>')}</h1>
+        <p>${t('An offline password manager for Android. Your passwords, notes, and photos stay encrypted on your device.','專為 Android 設計的離線密碼管理工具。你的密碼、筆記與照片都在裝置上加密保存。')}</p>
+        <div class="ctas">
+          <a class="button primary" href="#features">${t('Explore features','探索功能')} ${icon('down')}</a>
+          <a class="button secondary" href="#security">${icon('shield')} ${t('How it’s secured','了解安全設計')}</a>
+        </div>
+      </div>
+      <div class="hero-art">${phone(t)}</div>
+    </div>
+  </section>
+  <ul class="facts wrap">${facts.map(([img,title,desc])=>`
+    <li>${icon(img)}<div><strong>${title}</strong><span>${desc}</span></div></li>`).join('')}
+  </ul>
+  <section id="features" class="block wrap">
+    <div class="eyebrow">${t('Features','功能介紹')}</div>
+    <h2>${t('Inside SecureVault','探索 SecureVault')}</h2>
+    <div class="showcase">
+      <div class="switches" aria-label="${t('Explore a feature','選擇功能')}">
+        ${features.map((f,i)=>`<button aria-pressed="${i===0}" aria-controls="feature-${i}">${icon(f.icon)} ${t(...f.name)} ${icon('arrow')}</button>`).join('\n        ')}
+      </div>
+      <div class="panels" aria-live="polite">
+        ${features.map((f,i)=>featurePanel(t,f,i,'feature')).join('\n')}
+        <small class="disclaimer">${t('Illustrative preview · Sample data','介面示意 · 範例資料')}</small>
+      </div>
+    </div>
+  </section>
+  <section id="security">
+    <div class="block wrap split">
+      <div class="section-lead">
+        <div class="eyebrow">${t('Security','安全設計')}</div>
+        <h2>${t('How your vault<br>stays private','保管庫如何<br>保護你的隱私')}</h2>
+        <p>${t('The Android app works offline. Your device handles encryption and unlocking. You decide where your backup goes.','Android App 離線運作，裝置負責加密與解鎖。備份存在哪裡，由你決定。')}</p>
+        <a class="text-link" href="#privacy">${t('Read the privacy policy','閱讀隱私權政策')} ${icon('arrow')}</a>
+      </div>
+      <div class="answers">${topics.map(([img,title,text],i)=>`
+        <details ${i===0?'open':''}>
+          <summary>${icon(img)} ${title} ${icon('plus')}</summary>
+          <p>${text}</p>
+        </details>`).join('')}
+      </div>
+    </div>
+  </section>
+  <section class="wrap research split" id="verification">
+    <div class="wave-figure" aria-hidden="true"><span>∀</span><span>λ</span><span>∃</span><b>Lean 4</b></div>
+    <div class="section-lead">
+      <div class="eyebrow">${t('Formal verification','形式化驗證')}</div>
+      <h2>${t('What can we prove?','我們能證明什麼？')}</h2>
+      <p>${t('If your phone shuts down while you’re changing recovery words, can you still open your vault? Explore how I model interruptions and check recovery rules in Lean 4.','更換復原詞時，手機突然關機，還能再打開保管庫嗎？了解我如何用 Lean 4 建立模型，檢查中斷後的復原規則。')}</p>
+      <a class="text-link" href="${path('verification',zh)}">${t('Explore the proofs','探索形式化證明')} ${icon('arrow')}</a>
+    </div>
+  </section>
+  <section class="wrap profile split" id="about">
+    <div class="section-lead">
+      <div class="eyebrow">${t('Behind SecureVault','開發者故事')}</div>
+      <h2>${t('Hi, I’m Jordan Lee.','你好，我是 Jordan Lee。')}</h2>
+      <p>${t('I’ve spent a decade working on Wi-Fi. I built SecureVault in my spare time, with a question about data privacy and a long-held dream of studying quantum information.','我在 Wi-Fi 領域工作了十年。帶著對個人資料安全的關心，以及研究量子資訊的夢想，我利用工作以外的時間開發了 SecureVault。')}</p>
+      <a class="text-link" href="${path('about',zh)}">${t('Read my story','閱讀我的故事')} ${icon('arrow')}</a>
+    </div>
+    <img class="cat" src="assets/schrodinger.webp" alt="${t('Schrödinger’s black cat emerging from a box in a wave of blue light','薛丁格的黑貓在藍色波光中探出箱子')}" width="1536" height="1024" loading="lazy">
+  </section>
+  ${policy(lang,t)}
+`;
+}
+
+for (const zh of [false,true]) {
+  for (const [page,render] of Object.entries({index, verification, about})) {
+    writeFileSync(new URL(path(page,zh),root), pageShell(page,zh,render));
+  }
+}
