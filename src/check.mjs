@@ -32,6 +32,11 @@ for (const suffix of ['', '.zh-Hant']) {
   const guide = readFileSync(join(root,'guide'+suffix+'.html'),'utf8');
   const sections = [...guide.matchAll(/<section id="([^"]+)" class="walk[^>]+>([\s\S]*?)<\/section>/g)];
   const ids = sections.map(([,id])=>id);
+  const views = new Map(sections.map(([,id,step])=>[id,step]));
+  assert(views.get('password-7')?.includes('sv-editCourse-view'), 'Check the multiple-password tutorial link');
+  assert(views.get('password-12')?.includes('sv-photoAdd-view'), 'Check the photo tutorial link');
+  assert(views.get('password-12').includes('<a href="#autofill">'), 'Keep the optional photo lesson skippable');
+  assert(views.get('password-13')?.includes('src="assets/recipe.svg"'), 'Use the local recipe sample');
   assert.deepEqual(ids.filter(id=>!id.includes('-')), ['create','password','autofill','backup']);
   if (sharedSteps) assert.deepEqual(ids, sharedSteps, 'Step URLs differ between languages');
   sharedSteps = ids;
@@ -57,9 +62,11 @@ for (const suffix of ['', '.zh-Hant']) {
     const strengths = body.match(/<tbody>\s*<tr class="advantages">([\s\S]*?)<\/tr>/)?.[1];
     assert(strengths, 'Lead with strengths for ' + id);
     assert.equal((strengths.match(/<td>[^<]+<\/td>/g)||[]).length,2, 'Explain both products’ strengths for ' + id);
-    assert.equal((body.match(/scope="row"/g)||[]).length,7, 'Missing comparison criteria for ' + id);
-    assert.equal((body.match(/<td>/g)||[]).length,14, 'Incomplete columns for ' + id);
-    assert(body.includes('href="https://'), 'Missing source for ' + id);
+    assert.equal((body.match(/scope="row"/g)||[]).length,9, 'Missing comparison criteria for ' + id);
+    assert.equal((body.match(/<td>/g)||[]).length,18, 'Incomplete columns for ' + id);
+    const citations = body.match(/href="https:\/\/[^"]+"/g) || [];
+    assert(citations.length >= 2, 'Check sources for ' + id);
+    assert(!body.includes('undefined'), 'Missing translated value for ' + id);
   }
 }
 

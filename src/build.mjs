@@ -165,7 +165,7 @@ function index({t, lang, zh}) {
       <div class="hero-copy">
         <div class="product">${icon('shield')}SecureVault</div>
         <h1>${t('Your data.<br>Your keys.<br><em>Your control.</em>','你的資料。<br>你的金鑰。<br><em>由你掌握。</em>')}</h1>
-        <p>${t('Pay once for an offline Android password manager. SecureVault encrypts your passwords, notes and photos on your phone.','一次買斷的 Android 離線密碼管理工具。密碼、筆記與照片都在手機上加密保存。')}</p>
+        <p>${t('Keep passwords, PINs and photos together under one account. SecureVault encrypts them offline on Android. Pay once, no subscription.','一個帳號，多組密碼。把登入密碼、PIN 碼與照片放在同一筆資料裡，在 Android 手機上離線加密。一次買斷，免訂閱。')}</p>
         <div class="ctas">
           <a class="button primary" href="#features">${t('Explore features','探索功能')} ${icon('down')}</a>
           <a class="button secondary" href="${path('guide',zh)}">${icon('play')} ${t('User guide','使用教學')}</a>
