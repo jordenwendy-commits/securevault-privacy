@@ -50,7 +50,7 @@ em { color:var(--sky); font-style:normal; background:linear-gradient(100deg,#60e
 .brand,.actions,summary,.ctas,.text-link,.button { display:flex; align-items:center }
 .brand { font-size:23px; line-height:1; letter-spacing:-.045em; font-weight:730; gap:10px }
 .brand img { width:1.74em; height:1.74em }
-.topbar nav { display:flex; align-items:stretch; gap:clamp(18px,2.5vw,42px); height:100% }
+.topbar nav { display:flex; align-items:stretch; gap:clamp(16px,2vw,36px); height:100% }
 .topbar nav a { position:relative; display:grid; align-items:center; font-size:14px; font-weight:560; color:#c5cfe0 }
 .topbar nav a:hover,.topbar nav [aria-current],.language summary:hover,.foot-links a:hover,footer .brand:hover { color:var(--sky) }
 .topbar nav a[aria-current]::after { content:""; position:absolute; bottom:-1px; width:100%; height:2px; background:var(--sky); box-shadow:0 -4px 18px #36bfff70 }
@@ -92,28 +92,7 @@ em { color:var(--sky); font-style:normal; background:linear-gradient(100deg,#60e
   box-shadow:inset 0 0 .008em .004em #bfddfb, inset -.012em -.002em .009em .004em #020509, -.008em .002em .003em #142034,-.016em .003em .004em #89a4c3,-.031em .003em .002em #263650,-.036em .004em .004em #090f22,-.039em .005em .003em #508bc0, -.05em .025em .12em #01122ac9,0 0 .25em #1989ff54 }
 .case::before { content:""; position:absolute; inset:.014em; background:#04060b; border-radius:.143em }
 .case::after { content:""; position:absolute; top:19%; height:15%; right:-.011em; width:.012em; border-radius:1em; background:linear-gradient(90deg,#172538,#bbd6ee); box-shadow:0 .41em .002em #668299 }
-.screen { position:relative; height:100%; background:radial-gradient(ellipse at 20% 0%,#12233b,transparent 63%),linear-gradient(160deg,#0a1424,#08101e); color:#f5f9ff; border-radius:.122em; padding:.034em .047em; box-shadow:inset 0 0 0 .003em #43516a; overflow:hidden }
-.screen::after { content:""; position:absolute; inset:0; background:linear-gradient(122deg,#e1ecff12 2%,transparent 34%,#fff0 69%,#4491f11e) }
-.status,.appbar,.group,.search,.entry,.mock-head,.mock-row { display:flex; align-items:center }
-.status { justify-content:space-between; padding:0 1em; font-size:.038em; height:1.15em; line-height:1 }
-.status b { font-weight:750 }
-.status i { position:absolute; width:1.23em; height:1.23em; left:50%; top:.73em; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side,#19315d,#0a101c 48%,#01040b 55%); box-shadow:0 1px 2px #5c789155 }
-.status svg { width:4.8em }
-.appbar { font-weight:755; font-size:.066em; letter-spacing:-.035em; gap:.35em; margin:1.38em 0 .86em }
-.appbar .i-shield { color:#6bd6ff; stroke-width:2.2 }
-.appbar .i-gear { font-size:.81em; margin-left:auto; color:#d4e3f7 }
-.search { font-size:.041em; gap:.65em; height:3.1em; padding:0 1em; color:#9dadc4; background:#213047a8; border:1px solid #52678650; border-radius:2em }
-.group { justify-content:space-between; font-size:.046em; font-weight:660; margin:1.48em .2em .7em }
-.group .icon { color:var(--dim); width:1em }
-.entry { font-weight:670; letter-spacing:-.01em; font-size:.047em; line-height:1.3; gap:.8em; padding:0 .84em; height:4.38em; background:linear-gradient(110deg,#1c2a3f,#162234); border-radius:.84em; margin-bottom:.57em; box-shadow:0 1px 0 #1d2e4a; border:1px solid #aabfff0a }
-.entry span { display:grid; place-items:center; width:2.46em; aspect-ratio:1; border-radius:50% }
-.entry svg { width:75% }
-.entry small { color:#acbbcf; font-size:.77em; display:block; font-weight:450; margin-top:.15em }
-.entry .icon { margin-left:auto; width:1.14em; color:#a9bdd4 }
-.new-item { position:absolute; right:.065em; bottom:.095em; background:linear-gradient(140deg,#6cdcff,#3093fe); color:#061737; border-radius:50%; width:.157em; height:.157em; display:grid; place-items:center }
-.new-item .icon { width:.083em; height:.083em; stroke-width:2.2 }
-.screen::before { content:""; position:absolute; bottom:.022em; left:32%; width:36%; height:.012em; border-radius:2em; background:#fafafa }
-.glass { position:absolute; width:72%; height:auto; right:-34%; bottom:6.8%; transform:rotate(6deg); filter:drop-shadow(0 12px 12px #02091677) drop-shadow(0 0 18px #0084ff54) }
+.glass { position:absolute; width:72%; height:auto; right:-38%; bottom:15%; transform:rotate(6deg); filter:drop-shadow(0 12px 12px #02091677) drop-shadow(0 0 18px #0084ff54) }
 .facts { display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid #1c3049; padding:34px 0 }
 .facts li { display:flex; gap:18px; align-items:center; justify-content:center }
 .facts li+li { border-left:1px solid #21314a }
@@ -135,12 +114,6 @@ em { color:var(--sky); font-style:normal; background:linear-gradient(100deg,#60e
 .panels { position:relative; min-height:346px; display:grid; background:radial-gradient(ellipse at 4% 0%,#123569,transparent 70%),#081222; border:1px solid #253a57; border-radius:26px }
 .preview { display:grid; gap:7%; align-items:center; grid-template-columns:47% 1fr; padding:6%; animation:appear .32s ease-out }
 @keyframes appear { from { opacity:0; transform:translateY(5px) } to {opacity:1;transform:none} }
-.mock { color:var(--ink); background:linear-gradient(150deg,#152844,#0b1525); padding:9%; border:1px solid #638eb74f; border-radius:22px; box-shadow:0 30px 45px #0003; font-size:clamp(.85rem,1.07vw,1rem) }
-.mock-head { gap:11px; font-weight:700; line-height:1.35; font-size:1.16em; padding-bottom:16px }
-.mock-head .icon,.mock-row .icon { color:#6ddaff }
-.mock-row { min-height:48px; gap:10px; font-size:.92em; border-top:1px solid #243857; color:#ccdaec; flex-wrap:wrap; padding:7px 0 }
-.mock-row span { display:flex; margin-left:auto; font-size:.94em; overflow-wrap:anywhere }
-.mock-row .i-check { background:#155068; padding:2px; border-radius:100% }
 .disclaimer { position:absolute; bottom:13px; right:26px; color:#93a8c6; font-size:.75rem }
 .caption p { margin-top:15px; font-size:.97rem; line-height:1.75 }
 .caption h3 { line-height:1.25; letter-spacing:-.03em }
@@ -225,8 +198,6 @@ footer small,.reading small { color:var(--dim) }
   .facts span { font-size:13px }
   .preview { grid-template-columns:1fr; gap:20px; padding:32px 7% 50px }
   .panels { min-height:475px }
-  .mock { padding:20px 26px }
-  .mock-row { min-height:42px }
   .switches button { padding:17px 14px }
   .hero p { max-width:23em }
 }
@@ -325,7 +296,6 @@ footer small,.reading small { color:var(--dim) }
   .caption h3 { font-size:1.28rem }
   .caption p { margin-top:10px; font-size:.93rem }
   .panels { min-height:455px }
-  .mock { padding:17px 21px }
   .disclaimer { font-size:.7rem }
 }
 @media (max-width:430px) {

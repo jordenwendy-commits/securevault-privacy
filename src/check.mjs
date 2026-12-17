@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const html = dir => readdirSync(dir).filter(name => name.endsWith('.html'));
 const pages = html(root).map(file => join(root,file));
-assert.equal(pages.length, 6);
+assert.equal(pages.length, 8);
 
 for (const section of ['privacy', 'terms']) {
   const dir = join(root,section);
@@ -26,6 +26,27 @@ for (const file of pages) {
     if (hash) assert(readFileSync(destination,'utf8').includes('id="' + hash + '"'), file + ' → ' + target);
   }
 }
+// Check that lesson shortcuts, progress links and phone highlights stay in sync.
+let sharedSteps;
+for (const suffix of ['', '.zh-Hant']) {
+  const guide = readFileSync(join(root,'guide'+suffix+'.html'),'utf8');
+  const sections = [...guide.matchAll(/<section id="([^"]+)" class="walk[^>]+>([\s\S]*?)<\/section>/g)];
+  const ids = sections.map(([,id])=>id);
+  assert.deepEqual(ids.filter(id=>!id.includes('-')), ['create','password','autofill','backup']);
+  if (sharedSteps) assert.deepEqual(ids, sharedSteps, 'Step URLs differ between languages');
+  sharedSteps = ids;
+  assert(!/<(form|input|textarea|video|iframe)\b|contenteditable/i.test(guide), 'Keep demos input-free');
+  sections.forEach(([,id,step],i)=>{
+    const next = ids[(i+1)%ids.length];
+    assert(step.includes('class="button primary" href="#'+next+'"'), 'Next step for ' + id);
+    assert(step.includes('href="#'+id+'" aria-current="step"'), 'Progress for ' + id);
+    if (i === ids.length-1) return;
+    assert(step.includes('class="demo-next" href="#'+next+'"'), 'Demo link for ' + id);
+    assert.equal((step.match(/class="sv-target"/g)||[]).length, 1, 'Highlight for ' + id);
+  });
+}
+console.log('Checked ' + sharedSteps.length + ' tutorial steps in both languages.');
+
 for (const [name,lang] of [['index.html','en'], ['index.zh-Hant.html','zh-Hant']]) {
   const home = readFileSync(join(root,name), 'utf8');
   const policy = readFileSync(join(root,'privacy',lang + '.html'), 'utf8');

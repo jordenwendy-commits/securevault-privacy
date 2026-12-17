@@ -1,5 +1,9 @@
 // Inline line icons inherit text color and work even when opened locally.
 const shapes = {
+  dice: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h.1m4 4h.1m4 4h.1m-8 0h.1m8-8h.1" stroke-width="2.6"/>',
+  info: '<circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/>',
+  file: '<path d="M5 2h9l5 5v15H5zM14 2v6h5"/>',
+  more: '<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/>',
   down: '<path d="M12 4v16m-7-7 7 7 7-7"/>',
   arrow: '<path d="M3.5 12h17m-7-7 7 7-7 7"/>',
   chevron: '<path d="m6 9 6 6 6-6"/>',

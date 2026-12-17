@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { icon } from './icons.mjs';
 import { phone, features, featurePanel } from './preview.mjs';
+import { guide } from './guide.mjs';
 import { verification, about } from './stories.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -18,22 +19,32 @@ function pageShell(page, zh, render) {
   const nav = [
     ['home', t('Home','首頁'), section('home')],
     ['features', t('Features','功能'), section('features')],
+    ['guide', t('User guide','使用教學'), path('guide',zh)],
     ['security', t('Security','安全性'), section('security')],
     ['verification', t('Formal verification','形式化驗證'), path('verification',zh)],
     ['about', t('About','關於我'), path('about',zh)],
     ['privacy', t('Privacy','隱私權政策'), section('privacy')]
   ];
   const titles = {
+    guide:t('Android user guide – SecureVault','Android 使用教學｜SecureVault'),
     index:t('SecureVault – Offline password manager for Android','SecureVault｜Android 離線密碼管理工具'),
     verification:t('Formal verification in Lean 4 – SecureVault','Lean 4 形式化驗證｜SecureVault'),
     about:t('Jordan Lee – The story behind SecureVault','Jordan Lee｜SecureVault 背後的故事')
   };
   const description = {
+    guide:t('Follow four interactive Android tutorials. Create a SecureVault vault, save passwords, set up Autofill, and restore a Google Drive backup on a new phone.','透過四堂 Android 互動教學，學習建立 SecureVault 保管庫、新增密碼、設定自動填入，以及用 Google 雲端硬碟備份與換機還原。'),
     index:t('Explore SecureVault by FaradayLab. Store logins, notes and photos on your Android device, choose where you back up, and read the privacy policy.','認識 FaradayLab 的 SecureVault。將登入資料、筆記與照片保存在 Android 手機，自行決定備份位置，並查閱隱私權政策。'),
     verification:t('See how Jordan Lee uses Lean 4 to check models of pattern delays, automatic locking, and recovery word changes.','了解 Jordan Lee 如何使用 Lean 4 驗證圖形解鎖等待時間、背景鎖定與更換復原詞的模型。'),
     about:t('Meet Jordan Lee, a wireless engineer in Taiwan, and discover how his interest in quantum information shapes his work on SecureVault.','認識來自臺灣的無線通訊工程師 Jordan Lee，了解他開發 SecureVault 的初衷與量子研究夢想。')
   };
   const pageHref = l => path(page,l);
+  const resources = ['<link rel="stylesheet" href="assets/site.css">'];
+  if (page === 'index' || page === 'guide') {
+    resources.push('<link rel="stylesheet" href="assets/screens.css">');
+  }
+  if (page === 'guide') {
+    resources.push('<link rel="stylesheet" href="assets/guide.css">', '<script defer src="assets/guide.js"></script>');
+  }
   const current = page === 'index' ? 'home' : page;
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -47,7 +58,7 @@ function pageShell(page, zh, render) {
   <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
   <link rel="alternate" hreflang="en" href="${site + pageHref(false)}">
   <link rel="alternate" hreflang="zh-Hant" href="${site + pageHref(true)}">
-  <link rel="stylesheet" href="assets/site.css">
+  ${resources.join('\n  ')}
   <noscript><link rel="stylesheet" href="assets/without-js.css"></noscript>
   <script defer src="assets/site.js"></script>
 </head>
@@ -136,7 +147,7 @@ function index({t, lang, zh}) {
         <p>${t('An offline password manager for Android. Your passwords, notes, and photos stay encrypted on your device.','專為 Android 設計的離線密碼管理工具。你的密碼、筆記與照片都在裝置上加密保存。')}</p>
         <div class="ctas">
           <a class="button primary" href="#features">${t('Explore features','探索功能')} ${icon('down')}</a>
-          <a class="button secondary" href="#security">${icon('shield')} ${t('How it’s secured','了解安全設計')}</a>
+          <a class="button secondary" href="${path('guide',zh)}">${icon('play')} ${t('User guide','使用教學')}</a>
         </div>
       </div>
       <div class="hero-art">${phone(t)}</div>
@@ -197,7 +208,7 @@ function index({t, lang, zh}) {
 }
 
 for (const zh of [false,true]) {
-  for (const [page,render] of Object.entries({index, verification, about})) {
+  for (const [page,render] of Object.entries({index, guide, verification, about})) {
     writeFileSync(new URL(path(page,zh),root), pageShell(page,zh,render));
   }
 }
