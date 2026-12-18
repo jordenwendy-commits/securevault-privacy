@@ -38,7 +38,7 @@ function pageShell(page, zh, render) {
     about:t('Jordan Lee – The story behind SecureVault','Jordan Lee｜SecureVault 背後的故事')
   };
   const description = {
-    compare:t('Compare SecureVault with Google Password Manager, Bitwarden, 1Password, KeePassDX and Enpass on Android. See reminders, recovery options, sync and pricing.','比較 SecureVault、Google 密碼管理工具、Bitwarden、1Password、KeePassDX 與 Enpass 在 Android 上的更新提醒、復原方式、同步與收費。'),
+    compare:t('Compare SecureVault with five ways to manage passwords on Android. Explore offline editing, named password fields, family sharing, backups and reminders.','從瀏覽器內建工具、雲端同步到本機保管庫，依五種使用情境比較 SecureVault 的多組密碼、離線編輯、備份與更新提醒。'),
     guide:t('Practice eight Android tasks, including adjusting text size, using Security settings, setting reminders, changing recovery words and restoring a backup.','透過八堂 Android 互動教學，練習建立保管庫、新增密碼、自動填入、備份與換機、定期更新提醒、更換復原詞、調整字體大小和設定安全性。'),
     index:t('SecureVault encrypts passwords, PINs and photos offline on Android. The app does not send your vault to FaradayLab. You choose where to store encrypted backups.','SecureVault 在 Android 手機上離線加密密碼、PIN 碼與照片。App 不會把保管庫傳給 FaradayLab，加密備份存在哪裡由你決定。'),
     verification:t('Explore Lean 4 models of pattern delays, background locking, recovery word changes and sync decisions. Browse the theorem index and the limits of each proof.','探索 Lean 4 如何驗證圖形解鎖等待時間、背景鎖定、更換復原詞與同步決策。查看定理索引及證明範圍。'),

@@ -49,7 +49,7 @@ logo=$(node --input-type=module -e "import {android} from './src/source.mjs'; co
 git -C ../SecureVault diff --stat "$logo" HEAD -- lib/core lib/services android/app/src/main
 ```
 
-Update the record and this description together after reviewing the diff. Run the optional checker again against the new revision, then rebuild the site. The date in `src/compare.mjs` tracks the last review of the competitor documentation.
+Update the record and this description together after reviewing the diff. Run the optional checker again against the new revision, then rebuild the site.
 
 ## Editing and checking the website
 
@@ -70,7 +70,9 @@ The app icon links to the three layers at `#logo`. The inline SVG in `src/logo.m
 
 ## Product comparisons
 
-The comparison pages support `#google`, `#bitwarden`, `#1password`, `#keepassdx` and `#enpass` in both languages. Each fragment opens the matching comparison. All five tables remain readable without JavaScript. Print either page to share all five comparisons, one per A4 sheet. When updating `src/compare.mjs`, check the Android release and the linked product documentation, then update the shared review date and version.
+Both languages use `#browser`, `#cloud`, `#family`, `#file` and `#own-cloud`. These fragments select common password management workflows. A tool can fit several categories. Each table pairs SecureVault features with practical checks for the reader’s setup. With JavaScript disabled all five tables remain readable. Print either language to share all five on separate A4 sheets.
+
+Keep comparisons neutral in the visible copy, page description, links, fragments and print layout. Avoid third-party product names and product-specific claims. Check the Android release when updating SecureVault details in `src/compare.mjs`.
 
 ## Android tutorials
 
@@ -98,7 +100,7 @@ The original [public root](https://jordenwendy-commits.github.io/securevault-pri
 
 To update these pages, compare all 13 pairs with the app’s dated archive and review any differences, including support email, Autofill, purchase information and local rights. Keep the web notice date distinct from the in-app version. Do not overwrite web clarifications with an older app export. Run the source checker against a checkout containing the recorded revisions, then rebuild both home pages and run the site checker. The source check verifies the archive against Android resources. It does not establish legal compliance or check Google Play checkout.
 
-For each comparison claim, keep the plan, platform, date and source in the review record. Recheck sources when products change. Leave the last checked date unchanged until the relevant material has actually been reviewed.
+Keep any supporting research on specific products in a separate private record with the plan, platform, date and source. Review any wording that may imply all tools in a category behave alike.
 
 ## Fonts and icons
 
