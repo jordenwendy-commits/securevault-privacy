@@ -13,6 +13,10 @@ export const features = [
     title:['One account, several passwords.','一個帳號，多組密碼。'],
     text:['Keep the website password, practice PIN and handout PDF password in one course entry. Label each one, then find all three with one search.','同一個課程帳號，網站登入、練習區 PIN 和講義 PDF 各有一組密碼。依用途分開命名，搜尋一次就能找到三組。'],
     link:['Add another password','教學 · 新增第二組密碼'] },
+  { icon:'calendar', name:['Change reminders','定期更新提醒'], view:'intervals', lesson:'reminders',
+    title:['One account, two schedules.','同一個帳號，分開提醒。'],
+    text:['Your course login changes every 3 months and your practice PIN every 6. Give each field its own reminder. When you open your vault, the list of due fields takes you straight to the one to update.','課程登入密碼每 3 個月換一次，練習區 PIN 每 6 個月換一次。各自設定提醒，更新其中一組不會改動另一組的日期。解鎖後，從到期清單點一下就能找到該更新的欄位。'],
+    link:['Set separate reminders','教學 · 分別設定提醒'] },
   { icon:'photo', name:['Encrypted photos','加密照片'], view:'photoSave', lesson:'password-12',
     title:['Your recipe and course login, together.','打開課程帳號，就能找到配方卡。'],
     text:['Add up to four low-risk photos to an entry, like a recipe from a baking class. SecureVault encrypts compressed copies and thumbnails on your phone and includes them in encrypted backups. Keep your originals.','每筆資料可加入最多四張低風險照片，例如烘焙課的配方卡。App 會在手機上加密壓縮後的副本與縮圖，並納入加密備份。請另行保留需要的原圖。'],
@@ -32,7 +36,11 @@ export const features = [
   { icon:'backup', name:['Encrypted backups','加密備份'], view:'elsewhere', lesson:'backup',
     title:['Choose where your backup goes.','備份存在哪裡，由你決定。'],
     text:['Save an encrypted backup to a folder you choose. Keep your 24 recovery words separately and offline. To restore on a new phone, you’ll need both the backup file and the words that protect it.','選擇資料夾保存加密備份，另將 24 個復原詞離線保管。在新手機上還原時，需要同時備妥檔案和該份備份對應的復原詞。'],
-    link:['Back up and restore','教學 · 備份與換機'] }
+    link:['Back up and restore','教學 · 備份與換機'] },
+  { icon:'refresh', name:['Recovery words','更換復原詞'], view:'changeIntro', lesson:'rekey',
+    title:['Lost your recovery words?','找不到復原詞了？'],
+    text:['If you can still unlock and verify access to the original vault, you can create 24 new words and re-encrypt it on your phone. Make a fresh backup. Earlier backups still need the old words.','只要仍能解鎖原保管庫並再次通過驗證，就能在原手機產生 24 個新詞，重新加密保管庫。完成後請立即做一份新備份。舊備份仍需舊詞才能開啟。'],
+    link:['Practice replacing the 24 words','教學 · 更換 24 個復原詞'] }
 ];
 
 export function featurePanel(t, feature, i, prefix) {

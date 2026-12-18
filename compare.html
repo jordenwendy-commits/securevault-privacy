@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compare Android password managers – SecureVault | FaradayLab</title>
-  <meta name="description" content="Compare SecureVault with Google Password Manager, Bitwarden, 1Password and KeePassDX for Android. Check sync, offline access, phone changes, passkeys and pricing.">
+  <meta name="description" content="Compare SecureVault with Google Password Manager, Bitwarden, 1Password, KeePassDX and Enpass on Android. See reminders, recovery options, sync and pricing.">
   <meta name="theme-color" content="#050a15">
   <link rel="icon" href="assets/orbit.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
@@ -74,12 +74,16 @@
           <span>vs. KeePassDX</span>
           <strong>Keep five recent backups</strong>
         </a>
+        <a href="#enpass" aria-controls="enpass">
+          <span>vs. Enpass</span>
+          <strong>Go to the field that’s due</strong>
+        </a>
       </nav>
 
       <article class="comparison" id="google" aria-labelledby="question-google">
         <div class="print-heading">
           <span>FaradayLab · Android password managers</span>
-          <span>1 / 4</span>
+          <span>1 / 5</span>
         </div>
         <div class="buyer-question">
           <h2 id="question-google">One account. Which password opens the PDF?</h2>
@@ -110,6 +114,13 @@
               <td>Google documents multiple saved logins and protected notes. Its help pages do not list multiple named password fields in one login.</td>
             </tr>
             <tr>
+              <th scope="row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>Change reminders</th>
+              <td>Choose 3, 6 or 12 months per field, or leave it off. Open the vault to see what’s due. No background notifications.<a class="row-lesson" href="guide.html#reminders">Set two reminders <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>Checks for weak, reused and compromised passwords. Personal help pages do not list per-field schedules.</td>
+            </tr>
+            <tr>
               <th scope="row"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4a1.5 1.5 0 0 0-2 0L5 21"/></svg>Photos & files</th>
               <td>Up to four photos per entry. Compressed copies and thumbnails are encrypted on device and included in encrypted backups.</td>
@@ -132,6 +143,13 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg>New phone</th>
               <td>Restore the key with your 24 recovery words, then import the matching .svbackup file. You need both.</td>
               <td>Sign in to the same Google Account. Transfer any passwords saved only on the old device separately.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>Recovery options</th>
+              <td>Unlock and verify the original vault to replace its 24 words and re-encrypt it locally. Make a new backup. Old backups need the old words.<a class="row-lesson" href="guide.html#rekey">Replace lost words <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>With on-device encryption, recovery options include your Google password or an eligible device’s screen lock.</td>
             </tr>
             <tr>
               <th scope="row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -159,6 +177,10 @@
           <strong>Official sources</strong>
           <a href="https://support.google.com/accounts/answer/6208650?hl=en" referrerpolicy="no-referrer">Google Password Manager<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://support.google.com/accounts/answer/9457609?hl=en" referrerpolicy="no-referrer">Password Checkup<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://support.google.com/accounts/answer/11350823?hl=en" referrerpolicy="no-referrer">Recovery options<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://support.google.com/chrome/answer/95606?hl=en&amp;co=GENIE.Platform%3DAndroid" referrerpolicy="no-referrer">Android logins and notes<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://support.google.com/chrome/answer/95606?hl=en&amp;co=GENIE.Platform%3DDesktop" referrerpolicy="no-referrer">Multiple logins in Chrome<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -166,13 +188,13 @@
           <a href="https://passwords.google/" referrerpolicy="no-referrer">Android integration<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <p class="review-date">SecureVault 1.1.0 · Personal use on Android · Checked <time datetime="2026-12-17">2026-12-17</time><br>
+        <p class="review-date">SecureVault 1.1.0 · Personal use on Android · Checked <time datetime="2026-12-18">2026-12-18</time><br>
           Features depend on your plan, device and Android version.</p>
       </article>
       <article class="comparison" id="bitwarden" aria-labelledby="question-bitwarden">
         <div class="print-heading">
           <span>FaradayLab · Android password managers</span>
-          <span>2 / 4</span>
+          <span>2 / 5</span>
         </div>
         <div class="buyer-question">
           <h2 id="question-bitwarden">What if I lose signal before I save a password?</h2>
@@ -203,6 +225,13 @@
               <td>Add named custom fields to a login. The Hidden type masks the value on screen.</td>
             </tr>
             <tr>
+              <th scope="row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>Change reminders</th>
+              <td>Choose 3, 6 or 12 months per field, or leave it off. Open the vault to see what’s due. No background notifications.<a class="row-lesson" href="guide.html#reminders">Set two reminders <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>Personal vaults have health reports. Scheduled password rotation is documented for organizations using Privileged Controls.</td>
+            </tr>
+            <tr>
               <th scope="row"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4a1.5 1.5 0 0 0-2 0L5 21"/></svg>Photos & files</th>
               <td>Up to four photos per entry. Compressed copies and thumbnails are encrypted on device and included in encrypted backups.</td>
@@ -225,6 +254,13 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg>New phone</th>
               <td>Restore the key with your 24 recovery words, then import the matching .svbackup file. You need both.</td>
               <td>Sign in and complete any required verification to download the latest synced vault.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>Recovery options</th>
+              <td>Unlock and verify the original vault to replace its 24 words and re-encrypt it locally. Make a new backup. Old backups need the old words.<a class="row-lesson" href="guide.html#rekey">Replace lost words <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>Changing a master password normally requires the current one. Emergency access needs advance setup.</td>
             </tr>
             <tr>
               <th scope="row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -262,16 +298,24 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://bitwarden.com/help/custom-fields/" referrerpolicy="no-referrer">Custom fields<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://bitwarden.com/help/reports/" referrerpolicy="no-referrer">Vault reports<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://bitwarden.com/help/password-rotation/" referrerpolicy="no-referrer">Organization rotation<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://bitwarden.com/help/master-password/" referrerpolicy="no-referrer">Master password<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://bitwarden.com/help/forgot-master-password/" referrerpolicy="no-referrer">Recovery options<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://bitwarden.com/pricing/" referrerpolicy="no-referrer">Personal plans<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <p class="review-date">SecureVault 1.1.0 · Personal use on Android · Checked <time datetime="2026-12-17">2026-12-17</time><br>
+        <p class="review-date">SecureVault 1.1.0 · Personal use on Android · Checked <time datetime="2026-12-18">2026-12-18</time><br>
           Features depend on your plan, device and Android version.</p>
       </article>
       <article class="comparison" id="1password" aria-labelledby="question-1password">
         <div class="print-heading">
           <span>FaradayLab · Android password managers</span>
-          <span>3 / 4</span>
+          <span>3 / 5</span>
         </div>
         <div class="buyer-question">
           <h2 id="question-1password">If I mostly use one phone, do I need a subscription?</h2>
@@ -302,6 +346,13 @@
               <td>Add named Password fields to a login. The official guide shows how on the web and desktop.</td>
             </tr>
             <tr>
+              <th scope="row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>Change reminders</th>
+              <td>Choose 3, 6 or 12 months per field, or leave it off. Open the vault to see what’s due. No background notifications.<a class="row-lesson" href="guide.html#reminders">Set two reminders <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>Watchtower allows one expiry alert per item, even if the item has multiple date fields.</td>
+            </tr>
+            <tr>
               <th scope="row"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4a1.5 1.5 0 0 0-2 0L5 21"/></svg>Photos & files</th>
               <td>Up to four photos per entry. Compressed copies and thumbnails are encrypted on device and included in encrypted backups.</td>
@@ -324,6 +375,13 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg>New phone</th>
               <td>Restore the key with your 24 recovery words, then import the matching .svbackup file. You need both.</td>
               <td>Add your account on the new device. For password-based accounts, keep your Secret Key and account password handy.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>Recovery options</th>
+              <td>Unlock and verify the original vault to replace its 24 words and re-encrypt it locally. Make a new backup. Old backups need the old words.<a class="row-lesson" href="guide.html#rekey">Replace lost words <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>Individual and family users can replace an account recovery code in the unlocked app. This invalidates the previous code.</td>
             </tr>
             <tr>
               <th scope="row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -359,16 +417,20 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://support.1password.com/custom-fields/" referrerpolicy="no-referrer">Password fields<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://support.1password.com/watchtower/" referrerpolicy="no-referrer">Expiry alerts<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://support.1password.com/recovery-codes/" referrerpolicy="no-referrer">Recovery codes<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://1password.com/pricing/personal" referrerpolicy="no-referrer">Individual plan<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <p class="review-date">SecureVault 1.1.0 · Personal use on Android · Checked <time datetime="2026-12-17">2026-12-17</time><br>
+        <p class="review-date">SecureVault 1.1.0 · Personal use on Android · Checked <time datetime="2026-12-18">2026-12-18</time><br>
           Features depend on your plan, device and Android version.</p>
       </article>
       <article class="comparison" id="keepassdx" aria-labelledby="question-keepassdx">
         <div class="print-heading">
           <span>FaradayLab · Android password managers</span>
-          <span>4 / 4</span>
+          <span>4 / 5</span>
         </div>
         <div class="buyer-question">
           <h2 id="question-keepassdx">Both work offline. How do I keep a backup current?</h2>
@@ -399,6 +461,13 @@
               <td>KeePassDX templates support named protected fields that mask values like a password.</td>
             </tr>
             <tr>
+              <th scope="row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>Change reminders</th>
+              <td>Choose 3, 6 or 12 months per field, or leave it off. Open the vault to see what’s due. No background notifications.<a class="row-lesson" href="guide.html#reminders">Set two reminders <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>Set an expiry date for an entry. The project lists relative intervals and expiry reminders as feature requests.</td>
+            </tr>
+            <tr>
               <th scope="row"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4a1.5 1.5 0 0 0-2 0L5 21"/></svg>Photos & files</th>
               <td>Up to four photos per entry. Compressed copies and thumbnails are encrypted on device and included in encrypted backups.</td>
@@ -421,6 +490,13 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg>New phone</th>
               <td>Restore the key with your 24 recovery words, then import the matching .svbackup file. You need both.</td>
               <td>Open the database on the new phone with its master password, key file or both, as configured.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>Recovery options</th>
+              <td>Unlock and verify the original vault to replace its 24 words and re-encrypt it locally. Make a new backup. Old backups need the old words.<a class="row-lesson" href="guide.html#rekey">Replace lost words <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>Open the database, then change the master key in Settings.</td>
             </tr>
             <tr>
               <th scope="row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -456,10 +532,135 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://github.com/Kunzisoft/KeePassDX/wiki/Backup" referrerpolicy="no-referrer">Database backups<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://github.com/Kunzisoft/KeePassDX/issues/470#issuecomment-605435211" referrerpolicy="no-referrer">Expiry date<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://github.com/Kunzisoft/KeePassDX/issues/2645" referrerpolicy="no-referrer">Intervals<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://github.com/Kunzisoft/KeePassDX/issues/2707" referrerpolicy="no-referrer">Reminder request<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://github.com/Kunzisoft/KeePassDX/issues/1844#issuecomment-2156725370" referrerpolicy="no-referrer">Master key<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://github.com/Kunzisoft/KeePassDX/wiki/Passkeys" referrerpolicy="no-referrer">Passkeys<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <p class="review-date">SecureVault 1.1.0 · Personal use on Android · Checked <time datetime="2026-12-17">2026-12-17</time><br>
+        <p class="review-date">SecureVault 1.1.0 · Personal use on Android · Checked <time datetime="2026-12-18">2026-12-18</time><br>
+          Features depend on your plan, device and Android version.</p>
+      </article>
+      <article class="comparison" id="enpass" aria-labelledby="question-enpass">
+        <div class="print-heading">
+          <span>FaradayLab · Android password managers</span>
+          <span>5 / 5</span>
+        </div>
+        <div class="buyer-question">
+          <h2 id="question-enpass">Do the login and PIN change together?</h2>
+          <div>
+            <p>At Star Class the login changes every 3 months and the practice PIN every 6. Each field keeps its own schedule in SecureVault. For a deadline in days, Enpass lets you enter the exact interval.</p>
+            <a class="text-link" href="guide.html#reminders">Practice setting two schedules <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <table aria-label="SecureVault compared with Enpass">
+          <thead><tr>
+            <th scope="col">Feature</th>
+            <th scope="col"><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.1 5.4 3 8.4 3.6v6c0 4.6-3.7 8.4-8.4 10.4-4.7-2-8.4-5.8-8.4-10.4v-6C6.6 5 9.5 4.1 12 2Z"/><path d="m8.6 11.9 2.3 2.4 4.9-5"/></svg>SecureVault</th>
+            <th scope="col">Enpass</th>
+          </tr></thead>
+          <tbody>
+            <tr class="advantages">
+              <th scope="row"><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>Key strengths</th>
+              <td>Tap the due list in your vault to jump to the exact password or PIN you need to change.</td>
+              <td>Set the exact number of days before a password expires, even for a 90-day rule.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Multiple passwords</th>
+              <td>Name each field. Generate passwords of 4–64 characters using letters, digits or symbols, or PINs of 4–12 digits.</td>
+              <td>Add and name password fields within one item. Sensitive values can be masked.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>Change reminders</th>
+              <td>Choose 3, 6 or 12 months per field, or leave it off. Open the vault to see what’s due. No background notifications.<a class="row-lesson" href="guide.html#reminders">Set two reminders <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>Set an expiry interval in days for each password field. The security audit lists items with expired passwords.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4a1.5 1.5 0 0 0-2 0L5 21"/></svg>Photos & files</th>
+              <td>Up to four photos per entry. Compressed copies and thumbnails are encrypted on device and included in encrypted backups.</td>
+              <td>Supports file storage in vaults. Plan limits apply.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg>Storage & account</th>
+              <td>Save and edit entries on your phone offline. No SecureVault account or internet permission required.</td>
+              <td>Store vaults locally and choose whether to sync them through your own cloud account.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg>Device sync</th>
+              <td>No built-in sync. You can back up to a folder automatically. A separate cloud app can upload those files.</td>
+              <td>Sync with your own cloud storage or over Wi-Fi.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-phone" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg>New phone</th>
+              <td>Restore the key with your 24 recovery words, then import the matching .svbackup file. You need both.</td>
+              <td>Connect to the synced vault and unlock it with the vault password.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>Recovery options</th>
+              <td>Unlock and verify the original vault to replace its 24 words and re-encrypt it locally. Make a new backup. Old backups need the old words.<a class="row-lesson" href="guide.html#rekey">Replace lost words <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>With biometrics enabled, the Google Play app may let you view your master password after biometric verification.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a9 9 0 0 1 15 5m-3 9c1-2 1-5 1-8a6 6 0 1 0-12 0c0 2-.2 4-1 5m-2-4q-.2-2 .4-4m5 11c.4-1 1-4 1-8a2.6 2.6 0 0 1 5.2 0c0 2 .1 6-1.4 10M12 12q0 4-.7 6m9.4-4-.2 2"/></svg>Password autofill</th>
+              <td>Choose by name when multiple passwords match. Confirm unfamiliar apps or sites before filling.</td>
+              <td>Supports Android Autofill in compatible apps and browsers.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg>Passkeys</th>
+              <td>SecureVault cannot save or use passkeys yet.</td>
+              <td>Create and use passkeys on compatible Android devices.</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-tag" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h9l9 9a1.6 1.6 0 0 1 0 2l-7 7a1.6 1.6 0 0 1-2 0l-9-9z"/><circle cx="8" cy="8" r="1.45"/></svg>Pricing model</th>
+              <td>One-time purchase on Google Play. No subscription.</td>
+              <td>Limited free plan and paid Premium plans.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="print-note"><strong>Before you switch</strong>
+          Low-risk data only. Keep IDs out of the vault and retain original photos. CSV and KeePass logins need manual entry. Store recovery words offline, separate from your backup.</p>
+        <div class="compare-sources">
+          <strong>Official sources</strong>
+          <a href="https://help.enpass.io/personal/latest/all/customizing-fields" referrerpolicy="no-referrer">Fields<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/customizing-password-fields" referrerpolicy="no-referrer">Expiry<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/password-health-audit" referrerpolicy="no-referrer">Audit<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/view-master-password" referrerpolicy="no-referrer">Master password<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/creating-syncing-vaults" referrerpolicy="no-referrer">Vault sync<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/adding-an-existing-vault" referrerpolicy="no-referrer">Restore<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/autofill-on-android" referrerpolicy="no-referrer">Autofill<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/creating-storing-passkeys" referrerpolicy="no-referrer">Passkeys<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://www.enpass.io/pricing/" referrerpolicy="no-referrer">Plans & storage<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <p class="review-date">SecureVault 1.1.0 · Personal use on Android · Checked <time datetime="2026-12-18">2026-12-18</time><br>
           Features depend on your plan, device and Android version.</p>
       </article>
       <section class="before-switch">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Android 使用教學｜SecureVault | FaradayLab</title>
-  <meta name="description" content="透過四堂 Android 互動教學，學習建立 SecureVault 保管庫、新增密碼、設定自動填入，以及用 Google 雲端硬碟備份與換機還原。">
+  <meta name="description" content="透過六堂 Android 互動教學，練習建立保管庫、新增密碼、自動填入、備份與換機、分別設定更新提醒和更換復原詞。">
   <meta name="theme-color" content="#050a15">
   <link rel="icon" href="assets/orbit.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
@@ -53,7 +53,7 @@
     <h1>使用教學</h1>
     <small>點藍框練習，無需輸入資料</small>
     <nav class="chapters" aria-label="教學主題">
-    <a href="#create"><span>01</span>建立保管庫</a><a href="#password"><span>02</span>新增密碼</a><a href="#autofill"><span>03</span>自動填入</a><a href="#backup"><span>04</span>備份與換機</a>
+    <a href="#create"><span>01</span>建立保管庫</a><a href="#password"><span>02</span>新增密碼</a><a href="#autofill"><span>03</span>自動填入</a><a href="#backup"><span>04</span>備份與換機</a><a href="#reminders"><span>05</span>定期更新提醒</a><a href="#rekey"><span>06</span>更換復原詞</a>
     </nav>
   </div>
   <div class="guide-stage">
@@ -484,7 +484,7 @@
           <h2 id="title-password-5" tabindex="-1">儲存這筆資料</h2>
           <p>你可以設定「定期更新提醒」，也可以保留「不提醒」。最後點右上角的「<b>儲存</b>」，確認新項目已出現在保管庫清單。</p>
           <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>提醒時間到了，App 會提示你更新密碼，密碼仍需自行更換。</div></aside>
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>保管庫會列出到期項目，密碼仍要到原網站更換。<a href="#reminders">練習分別設定提醒</a>。</div></aside>
         </div>
         <div class="demo"><a class="demo-next" href="#password-6" aria-label="下一步 · 查看與複製密碼">
           <div class="device" aria-hidden="true"><div class="case"><div class="screen">
@@ -539,7 +539,7 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div>
     <div class="sv-item"><i class="sv-grip"></i><b style="background:#7c3aed">G</b>
-    <div><strong>Gmail</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div>
+    <div><strong>Gmail</strong><small>demo.user@example.com</small></div></div>
     <div class="sv-add"><div class="sv-call "><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>新增</div></div><div class="sv-fade"><div class="sv-sheet"><div class="sv-between"><strong>Gmail</strong><span class="sv-blue">編輯平台</span></div>
       <small>帳號 / Email</small><div class="sv-field"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -581,7 +581,7 @@
   <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg><svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">星</b>
-    <div><strong>星光學苑</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-fade"><div class="sv-sheet"><div class="sv-between"><strong>星光學苑</strong>
+    <div><strong>星光學苑</strong><small>demo.user@example.com</small></div></div><div class="sv-fade"><div class="sv-sheet"><div class="sv-between"><strong>星光學苑</strong>
         <div class="sv-target"><span class="sv-blue">編輯平台</span></div></div>
         <small>帳號 / Email</small><div class="sv-field"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>demo.user@example.com</span><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -746,7 +746,7 @@
   <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg><svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">星</b>
-    <div><strong>星光學苑</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-fade"><div class="sv-sheet"><div class="sv-between"><strong>星光學苑</strong>
+    <div><strong>星光學苑</strong><small>demo.user@example.com</small></div></div><div class="sv-fade"><div class="sv-sheet"><div class="sv-between"><strong>星光學苑</strong>
         <span class="sv-blue">編輯平台</span></div>
         <small>帳號 / Email</small><div class="sv-field"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>demo.user@example.com</span><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -876,9 +876,9 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg></div><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div>
     <div class="sv-item"><i class="sv-grip"></i><b style="background:#7c3aed">G</b>
-    <div><strong>Gmail</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#db2777">E</b>
-    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">N</b>
-    <div><strong>Netflix</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div>
+    <div><strong>Gmail</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#db2777">E</b>
+    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">N</b>
+    <div><strong>Netflix</strong><small>demo.user@example.com</small></div></div>
     <div class="sv-add"><div class="sv-call "><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>新增</div></div></div>
   </div></div></div></a>
@@ -902,7 +902,7 @@
           <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 自動填入</div>
           <h2 id="title-autofill-2" tabindex="-1">找到自動填入</h2>
-          <p>向下滑到「<b>安全性</b>」區塊，點「<b>自動填入</b>」。手機會開啟 Android 的服務選擇畫面。</p>
+          <p>進入「<b>安全性</b>」，在「進階」下點「<b>自動填入</b>」，開啟 Android 的服務選擇畫面。</p>
           <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>若已設定 SecureVault 為自動填入服務，可直接跳到瀏覽器設定或登入步驟。</div></aside>
         </div>
@@ -911,14 +911,12 @@
     <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
     <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
     <div class="sv-ui sv-autofill-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>設定與備份</span></div><div class="sv-section">安全性</div><div class="sv-group"><div class="sv-row"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><div>圖形鎖<small>已設定</small></div></div><div class="sv-row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a9 9 0 0 1 15 5m-3 9c1-2 1-5 1-8a6 6 0 1 0-12 0c0 2-.2 4-1 5m-2-4q-.2-2 .4-4m5 11c.4-1 1-4 1-8a2.6 2.6 0 0 1 5.2 0c0 2 .1 6-1.4 10M12 12q0 4-.7 6m9.4-4-.2 2"/></svg><div>生物辨識解鎖</div><i class="sv-toggle"></i></div><div class="sv-row"><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.1 5.4 3 8.4 3.6v6c0 4.6-3.7 8.4-8.4 10.4-4.7-2-8.4-5.8-8.4-10.4v-6C6.6 5 9.5 4.1 12 2Z"/><path d="m8.6 11.9 2.3 2.4 4.9-5"/></svg><div>螢幕安全（禁止截圖）</div><i class="sv-toggle"></i></div><div class="sv-row"><svg class="icon i-phone" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg><div>背景時模糊畫面</div><i class="sv-toggle"></i></div><div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>自動鎖定時間<small>1 分鐘</small></div><i class="sv-toggle"></i></div><div class="sv-target"><div class="sv-row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div>自動填入<small>點這裡把 SecureVault 設為自動填入服務</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div></div></div>
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>安全性</span></div><div class="sv-section">自動鎖定</div><div class="sv-group"><div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>自動鎖定時間<small>1 分鐘</small></div><i class="sv-toggle"></i></div></div><div class="sv-section">進階</div><div class="sv-group"><div class="sv-target"><div class="sv-row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div>自動填入<small>點這裡選擇自動填入服務</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg><div>更換復原詞<small>產生新的 24 個字，並在 App 內重新加密保管庫</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
   </div></div></div></a>
         </div>
         <div class="guide-actions">
@@ -1094,10 +1092,10 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="sv-search"><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg>搜尋平台或帳號…</div>
       <div class="sv-section">建議</div><div class="sv-target"><div class="sv-item"><b style="background:#db2777">E</b>
-    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div></div>
+    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div></div></div>
       <div class="sv-section">所有平台</div><div class="sv-item"><b style="background:#7c3aed">G</b>
-    <div><strong>Gmail</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><b style="background:#2563eb">N</b>
-    <div><strong>Netflix</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div></div>
+    <div><strong>Gmail</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><b style="background:#2563eb">N</b>
+    <div><strong>Netflix</strong><small>demo.user@example.com</small></div></div></div>
   </div></div></div></a>
         </div>
         <div class="guide-actions">
@@ -1164,12 +1162,12 @@
     <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
     <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
     <div class="sv-ui sv-backup-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>設定與備份</span></div><div class="sv-pro">☆　Premium Member</div><div class="sv-section">資料管理</div><div class="sv-group"><div class="sv-target"><div class="sv-row"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>設定與備份</span></div><div class="sv-section">資料管理</div><div class="sv-group"><div class="sv-target"><div class="sv-row"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg><div>備份資料夾<small>把加密備份存到你選的資料夾或其他位置</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-row"><svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg><div>匯入備份<small>載入 .svbackup 加密備份檔</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>更換復原詞</div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-section">安全性</div><div class="sv-group"><div class="sv-row"><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.1 5.4 3 8.4 3.6v6c0 4.6-3.7 8.4-8.4 10.4-4.7-2-8.4-5.8-8.4-10.4v-6C6.6 5 9.5 4.1 12 2Z"/><path d="m8.6 11.9 2.3 2.4 4.9-5"/></svg><div>安全性<small>圖形＋指紋</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-section">外觀設定</div><div class="sv-group"><div class="sv-row"><svg class="icon i-phone" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg><div>主題<small>跟隨系統</small></div></div></div></div>
   </div></div></div></a>
@@ -1491,7 +1489,7 @@
           <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>如果缺少資料，請保留舊手機，先核對備份日期和帳號。確認還原成功後，記得在新手機重新設定日後的備份。</div></aside>
         </div>
-        <div class="demo">
+        <div class="demo"><a class="demo-next" href="#reminders" aria-label="下一課 · 一個帳號，兩個更新日期">
           <div class="device" aria-hidden="true"><div class="case"><div class="screen">
     <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
     <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
@@ -1501,11 +1499,11 @@
     <svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div>
-    <div class="sv-item"><i class="sv-grip"></i><b style="background:#7c3aed">G</b>
-    <div><strong>Gmail</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div>
+    <div class="sv-target"><div class="sv-item"><i class="sv-grip"></i><b style="background:#7c3aed">G</b>
+    <div><strong>Gmail</strong><small>demo.user@example.com</small></div></div></div>
     <div class="sv-add"><div class="sv-call "><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>新增</div></div><div class="sv-toast">成功匯入 1 筆資料</div></div>
-  </div></div></div>
+  </div></div></div></a>
         </div>
         <div class="guide-actions">
           <div class="step-count">步驟 10 <span>/ 10</span>
@@ -1513,6 +1511,767 @@
           </div>
           <div class="ctas">
             <a class="button secondary" href="#backup-9"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#reminders">下一課 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="reminders" class="walk wrap" data-lesson="reminders" aria-labelledby="title-reminders">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 定期更新提醒</div>
+          <h2 id="title-reminders" tabindex="-1">一個帳號，兩個更新日期</h2>
+          <p>打開「星光學苑」，點「<b>編輯平台</b>」。這門課規定每 3 個月換登入密碼，每 6 個月換練習區 PIN。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>還沒有第二個欄位？先<a href="#password-7">練習新增欄位</a>。依實際需要設定提醒即可。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#reminders-2" aria-label="下一步 · 找到網站登入欄位">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-editCourse-view"><div class="sv-toolbar"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg><svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">星</b>
+    <div><strong>星光學苑</strong><small>demo.user@example.com</small></div></div><div class="sv-fade"><div class="sv-sheet"><div class="sv-between"><strong>星光學苑</strong>
+        <div class="sv-target"><span class="sv-blue">編輯平台</span></div></div>
+        <small>帳號 / Email</small><div class="sv-field"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>demo.user@example.com</span><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v9.5A1.5 1.5 0 0 0 4 15h1"/></svg></div><div class="sv-section">安全欄位</div>
+        <small>網站登入</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••••••••</span><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v9.5A1.5 1.5 0 0 0 4 15h1"/></svg></div>
+        <small>練習區 PIN</small><div class="sv-field"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><span>••••••</span><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2.2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v9.5A1.5 1.5 0 0 0 4 15h1"/></svg></div>
+        </div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 01 <span>/ 07</span>
+            <div class="segments"><a href="#reminders" aria-current="step" title="一個帳號，兩個更新日期" aria-label="1. 一個帳號，兩個更新日期"></a><a href="#reminders-2"  title="找到網站登入欄位" aria-label="2. 找到網站登入欄位"></a><a href="#reminders-3"  title="選擇提醒週期" aria-label="3. 選擇提醒週期"></a><a href="#reminders-4"  title="儲存兩組設定" aria-label="4. 儲存兩組設定"></a><a href="#reminders-5"  title="到期後查看提醒" aria-label="5. 到期後查看提醒"></a><a href="#reminders-6"  title="直接找到該更新的欄位" aria-label="6. 直接找到該更新的欄位"></a><a href="#reminders-7"  title="存回更新後的密碼" aria-label="7. 存回更新後的密碼"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#backup-10"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#reminders-2">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="reminders-2" class="walk wrap" data-lesson="reminders" aria-labelledby="title-reminders-2">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 定期更新提醒</div>
+          <h2 id="title-reminders-2" tabindex="-1">找到網站登入欄位</h2>
+          <p>練習區 PIN 已設為每 6 個月提醒。找到「網站登入」，點選下方的「<b>定期更新提醒</b>」。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>密碼、PIN、API 金鑰和文字欄位都能分別設定。沒有期限的欄位可保留「不提醒」。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#reminders-3" aria-label="下一步 · 選擇提醒週期">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-setInterval-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>編輯平台</span><b>儲存</b></div><div class="sv-section">星光學苑</div><div class="sv-group"><div class="sv-reminder"><small>網站登入</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••••••••</span></div>
+      <small>定期更新提醒</small>
+      <div class="sv-target"><div class="sv-between"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><b>不提醒</b><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div>
+      </div><div class="sv-reminder"><small>練習區 PIN</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••</span></div>
+      <small>定期更新提醒</small>
+      <div class="sv-between"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><b>每 6 個月</b><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <small>上次更新 2026/03/01</small></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 02 <span>/ 07</span>
+            <div class="segments"><a href="#reminders"  title="一個帳號，兩個更新日期" aria-label="1. 一個帳號，兩個更新日期"></a><a href="#reminders-2" aria-current="step" title="找到網站登入欄位" aria-label="2. 找到網站登入欄位"></a><a href="#reminders-3"  title="選擇提醒週期" aria-label="3. 選擇提醒週期"></a><a href="#reminders-4"  title="儲存兩組設定" aria-label="4. 儲存兩組設定"></a><a href="#reminders-5"  title="到期後查看提醒" aria-label="5. 到期後查看提醒"></a><a href="#reminders-6"  title="直接找到該更新的欄位" aria-label="6. 直接找到該更新的欄位"></a><a href="#reminders-7"  title="存回更新後的密碼" aria-label="7. 存回更新後的密碼"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#reminders"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#reminders-3">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="reminders-3" class="walk wrap" data-lesson="reminders" aria-labelledby="title-reminders-3">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 定期更新提醒</div>
+          <h2 id="title-reminders-3" tabindex="-1">選擇提醒週期</h2>
+          <p>為登入密碼選擇「<b>每 3 個月</b>」。App 從保管庫記錄的上次欄位內容變更時間起算。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>可以選 3、6、12 個月或不提醒。週期按日曆月份計算，3 個月不一定剛好是 90 天。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#reminders-4" aria-label="下一步 · 儲存兩組設定">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-intervalMenu-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>編輯平台</span><b>儲存</b></div><div class="sv-section">星光學苑</div><div class="sv-group"><div class="sv-reminder"><small>網站登入</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••••••••</span></div>
+      <small>定期更新提醒</small>
+      <div class="sv-between"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><b>不提醒</b><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      </div><div class="sv-reminder"><small>練習區 PIN</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••</span></div>
+      <small>定期更新提醒</small>
+      <div class="sv-between"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><b>每 6 個月</b><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <small>上次更新 2026/03/01</small></div></div><div class="sv-field-menu"><div>不提醒</div><div class="sv-target"><div>每 3 個月</div></div><div>每 6 個月</div><div>每 12 個月</div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 03 <span>/ 07</span>
+            <div class="segments"><a href="#reminders"  title="一個帳號，兩個更新日期" aria-label="1. 一個帳號，兩個更新日期"></a><a href="#reminders-2"  title="找到網站登入欄位" aria-label="2. 找到網站登入欄位"></a><a href="#reminders-3" aria-current="step" title="選擇提醒週期" aria-label="3. 選擇提醒週期"></a><a href="#reminders-4"  title="儲存兩組設定" aria-label="4. 儲存兩組設定"></a><a href="#reminders-5"  title="到期後查看提醒" aria-label="5. 到期後查看提醒"></a><a href="#reminders-6"  title="直接找到該更新的欄位" aria-label="6. 直接找到該更新的欄位"></a><a href="#reminders-7"  title="存回更新後的密碼" aria-label="7. 存回更新後的密碼"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#reminders-2"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#reminders-4">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="reminders-4" class="walk wrap" data-lesson="reminders" aria-labelledby="title-reminders-4">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 定期更新提醒</div>
+          <h2 id="title-reminders-4" tabindex="-1">儲存兩組設定</h2>
+          <p>兩組上次都在 3 月 1 日更新。登入密碼在 6 月 1 日到期，練習區 PIN 則是 9 月 1 日。點「<b>儲存</b>」。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>設定提醒不會更改密碼。下一步將示範 6 月到期時的畫面。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#reminders-5" aria-label="下一步 · 到期後查看提醒">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-intervals-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>編輯平台</span><div class="sv-target"><b>儲存</b></div></div><div class="sv-section">星光學苑</div><div class="sv-group"><div class="sv-reminder"><small>網站登入</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••••••••</span></div>
+      <small>定期更新提醒</small>
+      <div class="sv-between"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><b>每 3 個月</b><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <small>上次更新 2026/03/01</small></div><div class="sv-reminder"><small>練習區 PIN</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••</span></div>
+      <small>定期更新提醒</small>
+      <div class="sv-between"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><b>每 6 個月</b><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <small>上次更新 2026/03/01</small></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 04 <span>/ 07</span>
+            <div class="segments"><a href="#reminders"  title="一個帳號，兩個更新日期" aria-label="1. 一個帳號，兩個更新日期"></a><a href="#reminders-2"  title="找到網站登入欄位" aria-label="2. 找到網站登入欄位"></a><a href="#reminders-3"  title="選擇提醒週期" aria-label="3. 選擇提醒週期"></a><a href="#reminders-4" aria-current="step" title="儲存兩組設定" aria-label="4. 儲存兩組設定"></a><a href="#reminders-5"  title="到期後查看提醒" aria-label="5. 到期後查看提醒"></a><a href="#reminders-6"  title="直接找到該更新的欄位" aria-label="6. 直接找到該更新的欄位"></a><a href="#reminders-7"  title="存回更新後的密碼" aria-label="7. 存回更新後的密碼"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#reminders-3"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#reminders-5">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="reminders-5" class="walk wrap" data-lesson="reminders" aria-labelledby="title-reminders-5">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 定期更新提醒</div>
+          <h2 id="title-reminders-5" tabindex="-1">到期後查看提醒</h2>
+          <p>到了 6 月 1 日，解鎖 SecureVault，點清單上方的「<b>有 1 個欄位該更新了</b>」。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>提醒會顯示在保管庫裡。SecureVault 不會在背景發送手機推播。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#reminders-6" aria-label="下一步 · 直接找到該更新的欄位">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-dueBanner-view"><div class="sv-toolbar"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg><svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg></div>
+      <div class="sv-due"><div class="sv-target"><div class="sv-row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><div>有 1 個欄位該更新了</div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div></div>
+      <div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">星</b>
+    <div><strong><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg>星光學苑</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#db2777">E</b>
+    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">N</b>
+    <div><strong>Netflix</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#15803d">G</b>
+    <div><strong>GitHub</strong><small>demo.user@example.com</small></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 05 <span>/ 07</span>
+            <div class="segments"><a href="#reminders"  title="一個帳號，兩個更新日期" aria-label="1. 一個帳號，兩個更新日期"></a><a href="#reminders-2"  title="找到網站登入欄位" aria-label="2. 找到網站登入欄位"></a><a href="#reminders-3"  title="選擇提醒週期" aria-label="3. 選擇提醒週期"></a><a href="#reminders-4"  title="儲存兩組設定" aria-label="4. 儲存兩組設定"></a><a href="#reminders-5" aria-current="step" title="到期後查看提醒" aria-label="5. 到期後查看提醒"></a><a href="#reminders-6"  title="直接找到該更新的欄位" aria-label="6. 直接找到該更新的欄位"></a><a href="#reminders-7"  title="存回更新後的密碼" aria-label="7. 存回更新後的密碼"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#reminders-4"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#reminders-6">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="reminders-6" class="walk wrap" data-lesson="reminders" aria-labelledby="title-reminders-6">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 定期更新提醒</div>
+          <h2 id="title-reminders-6" tabindex="-1">直接找到該更新的欄位</h2>
+          <p>核對平台、欄位名稱及到期日，點「<b>網站登入</b>」進入對應欄位。若 App 提示驗證，請依指示完成。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>練習區 PIN 還沒到期，所以這次清單只會出現網站登入密碼。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#reminders-7" aria-label="下一步 · 存回更新後的密碼">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-dueSheet-view"><div class="sv-toolbar"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg><svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg></div>
+      <div class="sv-due"><div class="sv-row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><div>有 1 個欄位該更新了</div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div>
+      <div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">星</b>
+    <div><strong><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg>星光學苑</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#db2777">E</b>
+    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">N</b>
+    <div><strong>Netflix</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#15803d">G</b>
+    <div><strong>GitHub</strong><small>demo.user@example.com</small></div></div><div class="sv-fade"><div class="sv-sheet"><strong>該更新的欄位</strong>
+        <div class="sv-target"><div class="sv-row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg><div>網站登入<small>星光學苑 · 2026/06/01 到期</small></div><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 06 <span>/ 07</span>
+            <div class="segments"><a href="#reminders"  title="一個帳號，兩個更新日期" aria-label="1. 一個帳號，兩個更新日期"></a><a href="#reminders-2"  title="找到網站登入欄位" aria-label="2. 找到網站登入欄位"></a><a href="#reminders-3"  title="選擇提醒週期" aria-label="3. 選擇提醒週期"></a><a href="#reminders-4"  title="儲存兩組設定" aria-label="4. 儲存兩組設定"></a><a href="#reminders-5"  title="到期後查看提醒" aria-label="5. 到期後查看提醒"></a><a href="#reminders-6" aria-current="step" title="直接找到該更新的欄位" aria-label="6. 直接找到該更新的欄位"></a><a href="#reminders-7"  title="存回更新後的密碼" aria-label="7. 存回更新後的密碼"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#reminders-5"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#reminders-7">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="reminders-7" class="walk wrap" data-lesson="reminders" aria-labelledby="title-reminders-7">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 定期更新提醒</div>
+          <h2 id="title-reminders-7" tabindex="-1">存回更新後的密碼</h2>
+          <p>請先在課程網站更換密碼，確認網站接受新密碼後，再更新 SecureVault 的「網站登入」欄位並點「<b>儲存</b>」。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>存入新密碼後，這個欄位會重新計時。PIN 的到期日仍是 9 月 1 日。若密碼外洩，請立即更換。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey" aria-label="下一課 · 找不到 24 個復原詞？">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-updateLogin-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>編輯平台</span><div class="sv-target"><b>儲存</b></div></div><div class="sv-section">星光學苑</div><div class="sv-group"><div class="sv-reminder"><small>網站登入</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••••••••</span></div>
+      <small>定期更新提醒</small>
+      <div class="sv-between"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><b>每 3 個月</b><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <small>上次更新 2026/03/01</small></div><div class="sv-reminder"><small>練習區 PIN</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••</span></div>
+      <small>定期更新提醒</small>
+      <div class="sv-between"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><b>每 6 個月</b><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <small>上次更新 2026/03/01</small></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 07 <span>/ 07</span>
+            <div class="segments"><a href="#reminders"  title="一個帳號，兩個更新日期" aria-label="1. 一個帳號，兩個更新日期"></a><a href="#reminders-2"  title="找到網站登入欄位" aria-label="2. 找到網站登入欄位"></a><a href="#reminders-3"  title="選擇提醒週期" aria-label="3. 選擇提醒週期"></a><a href="#reminders-4"  title="儲存兩組設定" aria-label="4. 儲存兩組設定"></a><a href="#reminders-5"  title="到期後查看提醒" aria-label="5. 到期後查看提醒"></a><a href="#reminders-6"  title="直接找到該更新的欄位" aria-label="6. 直接找到該更新的欄位"></a><a href="#reminders-7" aria-current="step" title="存回更新後的密碼" aria-label="7. 存回更新後的密碼"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#reminders-6"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey">下一課 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey" tabindex="-1">找不到 24 個復原詞？</h2>
+          <p>請保留原手機和 App 資料。若仍能解鎖原保管庫，點右上角齒輪，在「設定與備份」中選「<b>安全性</b>」。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>只解開手機螢幕鎖還不夠。請勿重設或解除安裝 App。若只剩舊備份，新詞無法開啟它。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey-2" aria-label="下一步 · 找到更換功能">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-settingsSecurity-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>設定與備份</span></div><div class="sv-section">資料管理</div><div class="sv-group"><div class="sv-row"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg><div>備份資料夾<small>把加密備份存到你選的資料夾或其他位置</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="sv-row"><svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg><div>匯入備份<small>載入 .svbackup 加密備份檔</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-section">安全性</div><div class="sv-group"><div class="sv-target"><div class="sv-row"><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.1 5.4 3 8.4 3.6v6c0 4.6-3.7 8.4-8.4 10.4-4.7-2-8.4-5.8-8.4-10.4v-6C6.6 5 9.5 4.1 12 2Z"/><path d="m8.6 11.9 2.3 2.4 4.9-5"/></svg><div>安全性<small>圖形＋指紋</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div></div><div class="sv-section">外觀設定</div><div class="sv-group"><div class="sv-row"><svg class="icon i-phone" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg><div>主題<small>跟隨系統</small></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 01 <span>/ 12</span>
+            <div class="segments"><a href="#rekey" aria-current="step" title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2"  title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3"  title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4"  title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5"  title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6"  title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7"  title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8"  title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9"  title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10"  title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11"  title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12"  title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#reminders-7"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey-2">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey-2" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey-2">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey-2" tabindex="-1">找到更換功能</h2>
+          <p>向下滑到「<b>進階</b>」，點選「<b>更換復原詞</b>」。接下來需要再次驗證你能開啟這個保管庫。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>App 會產生新的一組復原詞，無法顯示原本遺失的那一組。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey-3" aria-label="下一步 · 先確認舊備份的限制">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-changeSetting-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>安全性</span></div><div class="sv-section">自動鎖定</div><div class="sv-group"><div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>自動鎖定時間<small>1 分鐘</small></div><i class="sv-toggle"></i></div></div><div class="sv-section">進階</div><div class="sv-group"><div class="sv-row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div>自動填入<small>點這裡選擇自動填入服務</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="sv-target"><div class="sv-row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg><div>更換復原詞<small>產生新的 24 個字，並在 App 內重新加密保管庫</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 02 <span>/ 12</span>
+            <div class="segments"><a href="#rekey"  title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2" aria-current="step" title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3"  title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4"  title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5"  title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6"  title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7"  title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8"  title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9"  title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10"  title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11"  title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12"  title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#rekey"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey-3">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey-3" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey-3">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey-3" tabindex="-1">先確認舊備份的限制</h2>
+          <p>App 將在這支手機上重新加密保管庫。更換前建立的備份仍需要舊詞。讀完說明，點「<b>繼續</b>」。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>如果還保有舊詞，請為仍需使用的舊備份保留它們。接著準備好紙筆。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey-4" aria-label="下一步 · 再次驗證原保管庫">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-changeIntro-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>安全性</span></div><div class="sv-section">自動鎖定</div><div class="sv-group"><div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>自動鎖定時間<small>1 分鐘</small></div><i class="sv-toggle"></i></div></div><div class="sv-section">進階</div><div class="sv-group"><div class="sv-row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div>自動填入<small>點這裡選擇自動填入服務</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="sv-row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg><div>更換復原詞<small>產生新的 24 個字，並在 App 內重新加密保管庫</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-fade center"><div class="sv-card">
+        <svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>
+        <strong>更換復原詞</strong>
+        <div class="sv-risk">產生新的 24 個字，並在 App 內重新加密保管庫
+          <p>更換前的備份仍需要舊的復原詞。</p>
+        </div>
+        <div class="sv-target"><div class="sv-call ">繼續</div></div>
+      </div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 03 <span>/ 12</span>
+            <div class="segments"><a href="#rekey"  title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2"  title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3" aria-current="step" title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4"  title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5"  title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6"  title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7"  title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8"  title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9"  title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10"  title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11"  title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12"  title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#rekey-2"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey-4">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey-4" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey-4">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey-4" tabindex="-1">再次驗證原保管庫</h2>
+          <p>在 Android App 裡畫出目前的<b>保管庫解鎖圖形</b>。已啟用生物辨識時，請依 Android 的提示完成驗證。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>在這個教學網頁只要點藍框即可。切勿在網頁上輸入真實圖形或復原詞。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey-5" aria-label="下一步 · 產生新的 24 個字">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-confirmPattern-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>安全性</span></div><div class="sv-section">自動鎖定</div><div class="sv-group"><div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>自動鎖定時間<small>1 分鐘</small></div><i class="sv-toggle"></i></div></div><div class="sv-section">進階</div><div class="sv-group"><div class="sv-row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div>自動填入<small>點這裡選擇自動填入服務</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="sv-row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg><div>更換復原詞<small>產生新的 24 個字，並在 App 內重新加密保管庫</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-fade"><div class="sv-sheet"><strong>更換復原詞</strong>
+      <small>確認你的解鎖圖形</small>
+      <div class="sv-target"><div class="sv-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 04 <span>/ 12</span>
+            <div class="segments"><a href="#rekey"  title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2"  title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3"  title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4" aria-current="step" title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5"  title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6"  title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7"  title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8"  title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9"  title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10"  title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11"  title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12"  title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#rekey-3"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey-5">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey-5" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey-5">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey-5" tabindex="-1">產生新的 24 個字</h2>
+          <p>找個隱密的地方，點「<b>產生 24 個字的復原詞</b>」。只使用你自己手機上的 SecureVault 產生的詞。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>請勿拍照、截圖、存入雲端筆記，或用訊息傳送這些詞。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey-6" aria-label="下一步 · 按順序抄下新詞">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-newPhrase-view"><div class="sv-onboard"><div class="sv-card"><div class="sv-head"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div><strong>更換復原詞</strong><small>請將 24 個單字抄寫在紙張或金屬板上，並妥善保管。</small></div></div><div class="sv-warn"><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg>極度重要，請勿截圖</div><div class="sv-ghost"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg></div>
+      <div class="sv-target"><div class="sv-call ">產生 24 個字的復原詞</div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 05 <span>/ 12</span>
+            <div class="segments"><a href="#rekey"  title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2"  title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3"  title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4"  title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5" aria-current="step" title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6"  title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7"  title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8"  title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9"  title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10"  title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11"  title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12"  title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#rekey-4"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey-6">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey-6" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey-6">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey-6" tabindex="-1">按順序抄下新詞</h2>
+          <p>離線抄下全部 24 個字，核對拼字和順序。勾選已抄寫的選項，再點「<b>開始驗證</b>」。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>這份紀錄要和手機、新備份分開保管。教學畫面用圓點遮蔽單字。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey-7" aria-label="下一步 · 核對新詞">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-words-view"><div class="sv-onboard"><div class="sv-card"><div class="sv-words"><span>15　••••••</span><span>16　••••••</span><span>17　••••••</span><span>18　••••••</span><span>19　••••••</span><span>20　••••••</span><span>21　••••••</span><span>22　••••••</span><span>23　••••••</span><span>24　••••••</span></div>
+    <div class="sv-consent"><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>我確認已抄寫復原詞的全部 24 個字</div>
+    <div class="sv-between">↻ 重新產生<div class="sv-target"><div class="sv-call ">開始驗證</div></div></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 06 <span>/ 12</span>
+            <div class="segments"><a href="#rekey"  title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2"  title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3"  title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4"  title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5"  title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6" aria-current="step" title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7"  title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8"  title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9"  title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10"  title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11"  title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12"  title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#rekey-5"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey-7">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey-7" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey-7">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey-7" tabindex="-1">核對新詞</h2>
+          <p>讀完 App 的備份安全須知，再依照剛抄下的新詞回答驗證問題。點「<b>完成</b>」，等待保管庫重新加密。若有生物辨識提示，請依指示驗證。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>這一步核對的是剛才抄下的新詞，不用輸入遺失的舊詞。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey-8" aria-label="下一步 · 上鎖以完成更換">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-quiz-view"><div class="sv-onboard"><div class="sv-card"><div class="sv-count">6</div>
+      <strong>選取第 11 個單字</strong>
+      <small>點選答案</small>
+      <div class="sv-words"><span class="">••••••</span><span class="chosen">••••••</span><span class="">••••••</span><span class="">••••••</span></div>
+      <div class="sv-target"><div class="sv-call ">完成</div></div><div class="sv-progress"></div><small>6 / 6</small></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 07 <span>/ 12</span>
+            <div class="segments"><a href="#rekey"  title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2"  title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3"  title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4"  title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5"  title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6"  title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7" aria-current="step" title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8"  title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9"  title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10"  title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11"  title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12"  title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#rekey-6"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey-8">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey-8" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey-8">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey-8" tabindex="-1">上鎖以完成更換</h2>
+          <p>看到「已更換復原詞」後，點「<b>上鎖並完成</b>」。請妥善保存剛記下的新詞。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>保管庫重新加密時，先前存放在其他位置的備份檔不會跟著更新。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey-9" aria-label="下一步 · 重新解鎖保管庫">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-changeDone-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>安全性</span></div><div class="sv-section">自動鎖定</div><div class="sv-group"><div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>自動鎖定時間<small>1 分鐘</small></div><i class="sv-toggle"></i></div></div><div class="sv-section">進階</div><div class="sv-group"><div class="sv-row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div>自動填入<small>點這裡選擇自動填入服務</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="sv-row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg><div>更換復原詞<small>產生新的 24 個字，並在 App 內重新加密保管庫</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-fade center"><div class="sv-card">
+        <svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>
+        <strong>已更換復原詞</strong>
+        <div class="sv-risk">上鎖後重新解鎖以完成更換，並建立新的加密備份。
+          <p>更換前的備份仍需要舊的復原詞。</p>
+        </div>
+        <div class="sv-target"><div class="sv-call ">上鎖並完成</div></div>
+      </div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 08 <span>/ 12</span>
+            <div class="segments"><a href="#rekey"  title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2"  title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3"  title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4"  title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5"  title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6"  title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7"  title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8" aria-current="step" title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9"  title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10"  title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11"  title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12"  title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#rekey-7"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey-9">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey-9" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey-9">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey-9" tabindex="-1">重新解鎖保管庫</h2>
+          <p>用平常的圖形重新解鎖，並依提示通過生物辨識。確認資料都在，再開啟「設定與備份」。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>如果已開啟資料夾自動備份，這次解鎖後 App 會安排新備份。請確認備份確實完成。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey-10" aria-label="下一步 · 建立新備份">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-unlock-view"><div class="sv-fade"><div class="sv-sheet"><strong>請繪製圖形以解鎖</strong>
+        <small>請至少連接 4 個節點</small>
+        <div class="sv-target"><div class="sv-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <span class="sv-blue">忘記圖形？使用復原詞還原</span></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 09 <span>/ 12</span>
+            <div class="segments"><a href="#rekey"  title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2"  title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3"  title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4"  title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5"  title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6"  title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7"  title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8"  title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9" aria-current="step" title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10"  title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11"  title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12"  title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#rekey-8"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey-10">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey-10" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey-10">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey-10" tabindex="-1">建立新備份</h2>
+          <p>點「<b>備份資料夾</b>」，準備建立一份由新復原詞保護的加密備份。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>要另選儲存位置，可以參考<a href="#backup-2">備份到其他位置</a>。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey-11" aria-label="下一步 · 備份到指定資料夾">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-backup-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>設定與備份</span></div><div class="sv-section">資料管理</div><div class="sv-group"><div class="sv-target"><div class="sv-row"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg><div>備份資料夾<small>把加密備份存到你選的資料夾或其他位置</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-row"><svg class="icon i-down" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg><div>匯入備份<small>載入 .svbackup 加密備份檔</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-section">安全性</div><div class="sv-group"><div class="sv-row"><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.1 5.4 3 8.4 3.6v6c0 4.6-3.7 8.4-8.4 10.4-4.7-2-8.4-5.8-8.4-10.4v-6C6.6 5 9.5 4.1 12 2Z"/><path d="m8.6 11.9 2.3 2.4 4.9-5"/></svg><div>安全性<small>圖形＋指紋</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-section">外觀設定</div><div class="sv-group"><div class="sv-row"><svg class="icon i-phone" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg><div>主題<small>跟隨系統</small></div></div></div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 10 <span>/ 12</span>
+            <div class="segments"><a href="#rekey"  title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2"  title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3"  title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4"  title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5"  title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6"  title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7"  title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8"  title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9"  title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10" aria-current="step" title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11"  title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12"  title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#rekey-9"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey-11">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey-11" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey-11">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey-11" tabindex="-1">備份到指定資料夾</h2>
+          <p>已選好資料夾後，點「<b>立即備份</b>」。讓 SecureVault 保持開啟與解鎖，直到備份完成。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>請在這支手機以外的地方保留一份備份，以免手機遺失或損壞。</div></aside>
+        </div>
+        <div class="demo"><a class="demo-next" href="#rekey-12" aria-label="下一步 · 確認新備份已完成">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-freshBackup-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>備份資料夾</span></div><div class="sv-backup">
+      <div class="sv-row"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg><div>SecureVault Backups</div></div>
+      <div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>上次備份 · 2026/05/18</div></div>
+      <div class="sv-call pale"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg>選擇資料夾</div>
+      <div class="sv-target"><div class="sv-call pale"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg>立即備份</div></div>
+      <div class="sv-call pale"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></svg>備份到其他位置</div>
+      </div></div>
+  </div></div></div></a>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 11 <span>/ 12</span>
+            <div class="segments"><a href="#rekey"  title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2"  title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3"  title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4"  title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5"  title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6"  title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7"  title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8"  title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9"  title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10"  title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11" aria-current="step" title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12"  title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#rekey-10"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
+            <a class="button primary" href="#rekey-12">下一步 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+          <small><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>點手機畫面中的藍框練習，無需輸入任何資料。</small>
+        </div>
+      </section>
+<section id="rekey-12" class="walk wrap" data-lesson="rekey" aria-labelledby="title-rekey-12">
+        <div class="directions">
+          <div class="sv-kicker"><svg class="icon i-android" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M1 18A11 11 0 0 1 23 18ZM6.3 13a1 1 0 1 0 2 0 1 1 0 1 0-2 0m9.4 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/><path d="m5.5 4 2.4 4m10.6-4-2.4 4"/></svg> SecureVault <span>·</span> 更換復原詞</div>
+          <h2 id="title-rekey-12" tabindex="-1">確認新備份已完成</h2>
+          <p>確認上次備份時間和資料夾裡新增的 <b>.svbackup</b> 檔。若有同步到雲端，也請確認上傳完成。對應的新詞要離線分開保管。</p>
+          <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>若要測試還原，請用另一台裝置，保留原保管庫。<a href="#backup-5">複習換機還原步驟</a>。</div></aside>
+        </div>
+        <div class="demo">
+          <div class="device" aria-hidden="true"><div class="case"><div class="screen">
+    <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
+    <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
+    <div class="sv-ui sv-backupChecked-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>備份資料夾</span></div><div class="sv-backup">
+      <div class="sv-row"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg><div>SecureVault Backups</div></div>
+      <div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>上次備份 · 2026/06/01 09:41</div></div>
+      <div class="sv-call pale"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg>選擇資料夾</div>
+      <div class="sv-call pale"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg>立即備份</div>
+      <div class="sv-call pale"><svg class="icon i-file" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5"/></svg>備份到其他位置</div>
+      <div class="sv-row"><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><div>備份完成</div></div></div></div>
+  </div></div></div>
+        </div>
+        <div class="guide-actions">
+          <div class="step-count">步驟 12 <span>/ 12</span>
+            <div class="segments"><a href="#rekey"  title="找不到 24 個復原詞？" aria-label="1. 找不到 24 個復原詞？"></a><a href="#rekey-2"  title="找到更換功能" aria-label="2. 找到更換功能"></a><a href="#rekey-3"  title="先確認舊備份的限制" aria-label="3. 先確認舊備份的限制"></a><a href="#rekey-4"  title="再次驗證原保管庫" aria-label="4. 再次驗證原保管庫"></a><a href="#rekey-5"  title="產生新的 24 個字" aria-label="5. 產生新的 24 個字"></a><a href="#rekey-6"  title="按順序抄下新詞" aria-label="6. 按順序抄下新詞"></a><a href="#rekey-7"  title="核對新詞" aria-label="7. 核對新詞"></a><a href="#rekey-8"  title="上鎖以完成更換" aria-label="8. 上鎖以完成更換"></a><a href="#rekey-9"  title="重新解鎖保管庫" aria-label="9. 重新解鎖保管庫"></a><a href="#rekey-10"  title="建立新備份" aria-label="10. 建立新備份"></a><a href="#rekey-11"  title="備份到指定資料夾" aria-label="11. 備份到指定資料夾"></a><a href="#rekey-12" aria-current="step" title="確認新備份已完成" aria-label="12. 確認新備份已完成"></a></div>
+          </div>
+          <div class="ctas">
+            <a class="button secondary" href="#rekey-11"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg> 上一步</a>
             <a class="button primary" href="#create">從頭複習 <svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg></a>

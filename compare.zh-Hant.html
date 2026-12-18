@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Android 密碼管理工具比較｜SecureVault | FaradayLab</title>
-  <meta name="description" content="比較 SecureVault、Google 密碼管理工具、Bitwarden、1Password 與 KeePassDX 在 Android 上的離線操作、同步、換機、通行金鑰和收費方式。">
+  <meta name="description" content="比較 SecureVault、Google 密碼管理工具、Bitwarden、1Password、KeePassDX 與 Enpass 在 Android 上的更新提醒、復原方式、同步與收費。">
   <meta name="theme-color" content="#050a15">
   <link rel="icon" href="assets/orbit.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
@@ -74,12 +74,16 @@
           <span>vs. KeePassDX</span>
           <strong>自動留存最近五份備份</strong>
         </a>
+        <a href="#enpass" aria-controls="enpass">
+          <span>vs. Enpass</span>
+          <strong>直達待更新欄位</strong>
+        </a>
       </nav>
 
       <article class="comparison" id="google" aria-labelledby="question-google">
         <div class="print-heading">
           <span>FaradayLab · Android 密碼管理工具比較</span>
-          <span>1 / 4</span>
+          <span>1 / 5</span>
         </div>
         <div class="buyer-question">
           <h2 id="question-google">同一個帳號，登入和開 PDF 用的密碼不同？</h2>
@@ -110,6 +114,13 @@
               <td>Google 支援多筆登入資料和受保護的附註。官方說明未列出在同一筆登入資料中新增多個可命名的密碼欄位。</td>
             </tr>
             <tr>
+              <th scope="row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>定期更新提醒</th>
+              <td>每個欄位可選 3、6、12 個月或不提醒。解鎖保管庫後查看到期清單，沒有背景推播。<a class="row-lesson" href="guide.zh-Hant.html#reminders">練習分別設定 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>可檢查弱密碼、重複使用或已外洩的密碼。個人版說明未列出逐欄設定週期的功能。</td>
+            </tr>
+            <tr>
               <th scope="row"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4a1.5 1.5 0 0 0-2 0L5 21"/></svg>照片與附件</th>
               <td>每筆最多可拍攝或選取四張照片。手機會壓縮照片，將副本與縮圖一起加密存放，並納入加密備份。</td>
@@ -132,6 +143,13 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg>換手機</th>
               <td>先用 24 個復原詞還原金鑰，再匯入對應的 .svbackup 加密檔。兩者缺一不可。</td>
               <td>登入同一個 Google 帳戶。只存在舊手機的密碼需要另外移轉。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>仍能解鎖時的復原選項</th>
+              <td>解鎖原保管庫並再次驗證，可換 24 個新詞並在手機重新加密。請立即做新備份，舊備份仍需舊詞。<a class="row-lesson" href="guide.zh-Hant.html#rekey">練習更換復原詞 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>啟用裝置端加密後，可用 Google 帳戶密碼或符合條件的裝置螢幕鎖復原存取權。</td>
             </tr>
             <tr>
               <th scope="row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -159,6 +177,10 @@
           <strong>官方資料</strong>
           <a href="https://support.google.com/accounts/answer/6208650?hl=zh-Hant" referrerpolicy="no-referrer">Google 密碼管理工具<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://support.google.com/accounts/answer/9457609?hl=zh-Hant" referrerpolicy="no-referrer">密碼檢查<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://support.google.com/accounts/answer/11350823?hl=zh-Hant" referrerpolicy="no-referrer">復原選項<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://support.google.com/chrome/answer/95606?hl=zh-Hant&amp;co=GENIE.Platform%3DAndroid" referrerpolicy="no-referrer">Android 登入與附註<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://support.google.com/chrome/answer/95606?hl=zh-Hant&amp;co=GENIE.Platform%3DDesktop" referrerpolicy="no-referrer">Chrome 多筆登入資料<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -166,13 +188,13 @@
           <a href="https://passwords.google/" referrerpolicy="no-referrer">Android 整合<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <p class="review-date">SecureVault 1.1.0 · Android 個人使用情境 · 資料查核日期 <time datetime="2026-12-17">2026-12-17</time><br>
+        <p class="review-date">SecureVault 1.1.0 · Android 個人使用情境 · 資料查核日期 <time datetime="2026-12-18">2026-12-18</time><br>
           實際功能依方案、裝置與 Android 版本而異。</p>
       </article>
       <article class="comparison" id="bitwarden" aria-labelledby="question-bitwarden">
         <div class="print-heading">
           <span>FaradayLab · Android 密碼管理工具比較</span>
-          <span>2 / 4</span>
+          <span>2 / 5</span>
         </div>
         <div class="buyer-question">
           <h2 id="question-bitwarden">剛改完密碼就斷線，來得及存嗎？</h2>
@@ -203,6 +225,13 @@
               <td>可在登入資料中加入自訂欄位並命名。選擇「Hidden」類型即可遮蔽欄位內容。</td>
             </tr>
             <tr>
+              <th scope="row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>定期更新提醒</th>
+              <td>每個欄位可選 3、6、12 個月或不提醒。解鎖保管庫後查看到期清單，沒有背景推播。<a class="row-lesson" href="guide.zh-Hant.html#reminders">練習分別設定 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>個人保管庫有密碼健康報告。官方的定期輪替功能適用於使用 Privileged Controls 的組織。</td>
+            </tr>
+            <tr>
               <th scope="row"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4a1.5 1.5 0 0 0-2 0L5 21"/></svg>照片與附件</th>
               <td>每筆最多可拍攝或選取四張照片。手機會壓縮照片，將副本與縮圖一起加密存放，並納入加密備份。</td>
@@ -225,6 +254,13 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg>換手機</th>
               <td>先用 24 個復原詞還原金鑰，再匯入對應的 .svbackup 加密檔。兩者缺一不可。</td>
               <td>登入帳號並完成必要的驗證，即可下載最近同步的保管庫。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>仍能解鎖時的復原選項</th>
+              <td>解鎖原保管庫並再次驗證，可換 24 個新詞並在手機重新加密。請立即做新備份，舊備份仍需舊詞。<a class="row-lesson" href="guide.zh-Hant.html#rekey">練習更換復原詞 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>一般變更主密碼時須輸入原密碼。若要透過緊急存取取得協助，須事先設定。</td>
             </tr>
             <tr>
               <th scope="row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -262,16 +298,24 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://bitwarden.com/help/custom-fields/" referrerpolicy="no-referrer">自訂欄位<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://bitwarden.com/help/reports/" referrerpolicy="no-referrer">保管庫報告<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://bitwarden.com/help/password-rotation/" referrerpolicy="no-referrer">組織密碼輪替<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://bitwarden.com/help/master-password/" referrerpolicy="no-referrer">主密碼<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://bitwarden.com/help/forgot-master-password/" referrerpolicy="no-referrer">復原選項<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://bitwarden.com/pricing/" referrerpolicy="no-referrer">個人方案<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <p class="review-date">SecureVault 1.1.0 · Android 個人使用情境 · 資料查核日期 <time datetime="2026-12-17">2026-12-17</time><br>
+        <p class="review-date">SecureVault 1.1.0 · Android 個人使用情境 · 資料查核日期 <time datetime="2026-12-18">2026-12-18</time><br>
           實際功能依方案、裝置與 Android 版本而異。</p>
       </article>
       <article class="comparison" id="1password" aria-labelledby="question-1password">
         <div class="print-heading">
           <span>FaradayLab · Android 密碼管理工具比較</span>
-          <span>3 / 4</span>
+          <span>3 / 5</span>
         </div>
         <div class="buyer-question">
           <h2 id="question-1password">平常只用一支手機，需要付月費嗎？</h2>
@@ -302,6 +346,13 @@
               <td>支援新增並命名「Password」自訂欄位。官方文件示範網頁版與桌面版的設定方式。</td>
             </tr>
             <tr>
+              <th scope="row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>定期更新提醒</th>
+              <td>每個欄位可選 3、6、12 個月或不提醒。解鎖保管庫後查看到期清單，沒有背景推播。<a class="row-lesson" href="guide.zh-Hant.html#reminders">練習分別設定 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>Watchtower 可以設定到期提示。即使有多個日期欄位，每筆項目仍只能設定一個提示。</td>
+            </tr>
+            <tr>
               <th scope="row"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4a1.5 1.5 0 0 0-2 0L5 21"/></svg>照片與附件</th>
               <td>每筆最多可拍攝或選取四張照片。手機會壓縮照片，將副本與縮圖一起加密存放，並納入加密備份。</td>
@@ -324,6 +375,13 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg>換手機</th>
               <td>先用 24 個復原詞還原金鑰，再匯入對應的 .svbackup 加密檔。兩者缺一不可。</td>
               <td>在新裝置加入帳號。使用帳號密碼登入時，請備妥 Secret Key 和帳號密碼。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>仍能解鎖時的復原選項</th>
+              <td>解鎖原保管庫並再次驗證，可換 24 個新詞並在手機重新加密。請立即做新備份，舊備份仍需舊詞。<a class="row-lesson" href="guide.zh-Hant.html#rekey">練習更換復原詞 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>個人及家庭帳號可在解鎖 App 後替換帳號復原碼，原本的碼隨即失效。</td>
             </tr>
             <tr>
               <th scope="row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -359,16 +417,20 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://support.1password.com/custom-fields/" referrerpolicy="no-referrer">密碼欄位<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://support.1password.com/watchtower/" referrerpolicy="no-referrer">到期提示<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://support.1password.com/recovery-codes/" referrerpolicy="no-referrer">替換復原碼<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://1password.com/pricing/personal" referrerpolicy="no-referrer">個人方案<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <p class="review-date">SecureVault 1.1.0 · Android 個人使用情境 · 資料查核日期 <time datetime="2026-12-17">2026-12-17</time><br>
+        <p class="review-date">SecureVault 1.1.0 · Android 個人使用情境 · 資料查核日期 <time datetime="2026-12-18">2026-12-18</time><br>
           實際功能依方案、裝置與 Android 版本而異。</p>
       </article>
       <article class="comparison" id="keepassdx" aria-labelledby="question-keepassdx">
         <div class="print-heading">
           <span>FaradayLab · Android 密碼管理工具比較</span>
-          <span>4 / 4</span>
+          <span>4 / 5</span>
         </div>
         <div class="buyer-question">
           <h2 id="question-keepassdx">兩款都能離線用，怎麼避免忘記備份？</h2>
@@ -399,6 +461,13 @@
               <td>可在 KeePassDX 範本中設定具名的受保護欄位，像密碼一樣遮蔽內容。</td>
             </tr>
             <tr>
+              <th scope="row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>定期更新提醒</th>
+              <td>每個欄位可選 3、6、12 個月或不提醒。解鎖保管庫後查看到期清單，沒有背景推播。<a class="row-lesson" href="guide.zh-Hant.html#reminders">練習分別設定 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>可設定整筆項目的到期日。專案把相對期間和到期提醒列為功能需求。</td>
+            </tr>
+            <tr>
               <th scope="row"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4a1.5 1.5 0 0 0-2 0L5 21"/></svg>照片與附件</th>
               <td>每筆最多可拍攝或選取四張照片。手機會壓縮照片，將副本與縮圖一起加密存放，並納入加密備份。</td>
@@ -421,6 +490,13 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg>換手機</th>
               <td>先用 24 個復原詞還原金鑰，再匯入對應的 .svbackup 加密檔。兩者缺一不可。</td>
               <td>在新手機開啟資料庫，依原設定使用主密碼、金鑰檔或兩者解鎖。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>仍能解鎖時的復原選項</th>
+              <td>解鎖原保管庫並再次驗證，可換 24 個新詞並在手機重新加密。請立即做新備份，舊備份仍需舊詞。<a class="row-lesson" href="guide.zh-Hant.html#rekey">練習更換復原詞 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>開啟資料庫後，可在設定中變更資料庫的主金鑰。</td>
             </tr>
             <tr>
               <th scope="row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -456,10 +532,135 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://github.com/Kunzisoft/KeePassDX/wiki/Backup" referrerpolicy="no-referrer">資料庫備份<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://github.com/Kunzisoft/KeePassDX/issues/470#issuecomment-605435211" referrerpolicy="no-referrer">到期日<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://github.com/Kunzisoft/KeePassDX/issues/2645" referrerpolicy="no-referrer">相對期間<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://github.com/Kunzisoft/KeePassDX/issues/2707" referrerpolicy="no-referrer">提醒需求<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://github.com/Kunzisoft/KeePassDX/issues/1844#issuecomment-2156725370" referrerpolicy="no-referrer">變更主金鑰<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
           <a href="https://github.com/Kunzisoft/KeePassDX/wiki/Passkeys" referrerpolicy="no-referrer">通行金鑰<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
-        <p class="review-date">SecureVault 1.1.0 · Android 個人使用情境 · 資料查核日期 <time datetime="2026-12-17">2026-12-17</time><br>
+        <p class="review-date">SecureVault 1.1.0 · Android 個人使用情境 · 資料查核日期 <time datetime="2026-12-18">2026-12-18</time><br>
+          實際功能依方案、裝置與 Android 版本而異。</p>
+      </article>
+      <article class="comparison" id="enpass" aria-labelledby="question-enpass">
+        <div class="print-heading">
+          <span>FaradayLab · Android 密碼管理工具比較</span>
+          <span>5 / 5</span>
+        </div>
+        <div class="buyer-question">
+          <h2 id="question-enpass">登入密碼和 PIN 要一起換嗎？</h2>
+          <div>
+            <p>星光學苑的登入密碼每 3 個月更新，練習區 PIN 每 6 個月更新。SecureVault 會分開計算兩組期限。若規定以天數計算，Enpass 可直接填入天數。</p>
+            <a class="text-link" href="guide.zh-Hant.html#reminders">練習設定兩組提醒 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <table aria-label="SecureVault 比較對象為 Enpass">
+          <thead><tr>
+            <th scope="col">比較項目</th>
+            <th scope="col"><svg class="icon i-shield" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2.5 2.1 5.4 3 8.4 3.6v6c0 4.6-3.7 8.4-8.4 10.4-4.7-2-8.4-5.8-8.4-10.4v-6C6.6 5 9.5 4.1 12 2Z"/><path d="m8.6 11.9 2.3 2.4 4.9-5"/></svg>SecureVault</th>
+            <th scope="col">Enpass</th>
+          </tr></thead>
+          <tbody>
+            <tr class="advantages">
+              <th scope="row"><svg class="icon i-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg>主要優勢</th>
+              <td>從保管庫的到期清單點一下，就能找到該更新的密碼或 PIN 欄位。</td>
+              <td>可按天數設定到期時間，方便配合每 90 天更換一次的規定。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>同一筆多組密碼</th>
+              <td>密碼和 PIN 可分欄命名。產生密碼時可選 4–64 個字元，搭配大小寫字母、數字或符號。PIN 可選 4–12 位數字。</td>
+              <td>可以在同一筆項目中新增並命名密碼欄位，遮蔽敏感內容。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>定期更新提醒</th>
+              <td>每個欄位可選 3、6、12 個月或不提醒。解鎖保管庫後查看到期清單，沒有背景推播。<a class="row-lesson" href="guide.zh-Hant.html#reminders">練習分別設定 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>可為每個密碼欄位設定到期天數，在安全檢查中查看密碼已過期的項目。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4a1.5 1.5 0 0 0-2 0L5 21"/></svg>照片與附件</th>
+              <td>每筆最多可拍攝或選取四張照片。手機會壓縮照片，將副本與縮圖一起加密存放，並納入加密備份。</td>
+              <td>可在保管庫內儲存檔案，限制依方案而異。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg>儲存與帳號</th>
+              <td>密碼存在手機上，可離線新增、修改。App 不要求網路權限，也不用註冊 SecureVault 帳號。</td>
+              <td>保管庫存於本機，可自行決定是否透過個人雲端帳戶同步。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg>跨裝置同步</th>
+              <td>沒有內建跨裝置同步。可自動備份到指定資料夾，上傳由你選用的雲端 App 負責。</td>
+              <td>支援個人雲端空間或 Wi-Fi 同步。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-phone" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M10 18.5h4"/></svg>換手機</th>
+              <td>先用 24 個復原詞還原金鑰，再匯入對應的 .svbackup 加密檔。兩者缺一不可。</td>
+              <td>連接已同步的保管庫，再以該保管庫的密碼解鎖。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>仍能解鎖時的復原選項</th>
+              <td>解鎖原保管庫並再次驗證，可換 24 個新詞並在手機重新加密。請立即做新備份，舊備份仍需舊詞。<a class="row-lesson" href="guide.zh-Hant.html#rekey">練習更換復原詞 <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a></td>
+              <td>Google Play 版若已啟用生物辨識，符合條件時可驗證身分，從設定查看主密碼。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a9 9 0 0 1 15 5m-3 9c1-2 1-5 1-8a6 6 0 1 0-12 0c0 2-.2 4-1 5m-2-4q-.2-2 .4-4m5 11c.4-1 1-4 1-8a2.6 2.6 0 0 1 5.2 0c0 2 .1 6-1.4 10M12 12q0 4-.7 6m9.4-4-.2 2"/></svg>密碼自動填入</th>
+              <td>相容的 App 或網站要求密碼時，若有多組可填入，就依名稱選擇。未精確比對時會再請你確認。</td>
+              <td>支援在相容的 Android App 和瀏覽器自動填入。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg>通行金鑰（Passkey）</th>
+              <td>尚未支援通行金鑰。</td>
+              <td>可在相容的 Android 裝置建立及使用通行金鑰。</td>
+            </tr>
+            <tr>
+              <th scope="row"><svg class="icon i-tag" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h9l9 9a1.6 1.6 0 0 1 0 2l-7 7a1.6 1.6 0 0 1-2 0l-9-9z"/><circle cx="8" cy="8" r="1.45"/></svg>收費方式</th>
+              <td>Google Play 一次買斷，免訂閱。</td>
+              <td>提供有限額的免費方案及付費 Premium 方案。</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="print-note"><strong>換用前請留意</strong>
+          僅建議存放低風險資料，請勿存放身分證件。照片為壓縮副本。現有的 CSV 檔案或 KeePass 資料庫無法直接匯入，需手動新增。請將復原詞離線保管，並與加密備份檔分開存放。</p>
+        <div class="compare-sources">
+          <strong>官方資料</strong>
+          <a href="https://help.enpass.io/personal/latest/all/customizing-fields" referrerpolicy="no-referrer">自訂欄位<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/customizing-password-fields" referrerpolicy="no-referrer">到期天數<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/password-health-audit" referrerpolicy="no-referrer">安全檢查<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/view-master-password" referrerpolicy="no-referrer">主密碼<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/creating-syncing-vaults" referrerpolicy="no-referrer">同步<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/adding-an-existing-vault" referrerpolicy="no-referrer">還原<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/autofill-on-android" referrerpolicy="no-referrer">自動填入<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://help.enpass.io/personal/latest/all/creating-storing-passkeys" referrerpolicy="no-referrer">通行金鑰<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="https://www.enpass.io/pricing/" referrerpolicy="no-referrer">方案與儲存空間<svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <p class="review-date">SecureVault 1.1.0 · Android 個人使用情境 · 資料查核日期 <time datetime="2026-12-18">2026-12-18</time><br>
           實際功能依方案、裝置與 Android 版本而異。</p>
       </article>
       <section class="before-switch">

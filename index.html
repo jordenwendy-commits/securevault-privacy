@@ -12,6 +12,8 @@
   <link rel="alternate" hreflang="zh-Hant" href="https://jordenwendy-commits.github.io/securevault-privacy/index.zh-Hant.html">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/logo.css">
+  <link rel="stylesheet" href="assets/safe.css">
+  <script defer src="assets/safe.js"></script>
   <link rel="stylesheet" href="assets/screens.css">
   <noscript><link rel="stylesheet" href="assets/without-js.css"></noscript>
   <script defer src="assets/site.js"></script>
@@ -74,11 +76,11 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div>
     <div class="sv-item"><i class="sv-grip"></i><b style="background:#7c3aed">G</b>
-    <div><strong>Gmail</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#db2777">E</b>
-    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">N</b>
-    <div><strong>Netflix</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#15803d">G</b>
-    <div><strong>GitHub</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#c2410c">S</b>
-    <div><strong>Spotify</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div>
+    <div><strong>Gmail</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#db2777">E</b>
+    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">N</b>
+    <div><strong>Netflix</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#15803d">G</b>
+    <div><strong>GitHub</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#c2410c">S</b>
+    <div><strong>Spotify</strong><small>demo.user@example.com</small></div></div>
     <div class="sv-add"><div class="sv-call "><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add</div></div></div>
   </div></div>
@@ -97,6 +99,153 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10"/><path d="m8 11.5 4 4L22 3"/></svg><div><strong>Lean 4 proofs</strong><span>Formally verified models</span></div></li>
   </ul>
   <section id="features" class="block wrap">
+    <section id="safe" class="safe-story" aria-labelledby="safe-title">
+    <div class="safe-title">
+      <div class="eyebrow">How SecureVault works</div>
+      <h2 id="safe-title">A safe in your pocket</h2>
+      <div class="safe-modes" hidden role="group" aria-label="Choose an animation">
+        <button type="button" aria-pressed="true" aria-controls="safe-part-0">Encrypted backup</button><button type="button" aria-pressed="false" aria-controls="safe-part-1">Everyday access</button>
+      </div>
+    </div>
+    <div class="safe-scene">
+      <svg class="safe-art" viewBox="0 0 720 400" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <linearGradient id="steel" x2=".65" y2="1">
+        <stop stop-color="#d4f6ff"/><stop offset=".26" stop-color="#6ba8dc"/><stop offset=".55" stop-color="#214a79"/><stop offset=".8" stop-color="#528bbd"/><stop offset="1" stop-color="#1a3b68"/>
+      </linearGradient>
+      <linearGradient id="marine" x2=".7" y2="1">
+        <stop stop-color="#346093"/><stop offset=".5" stop-color="#183762"/><stop offset="1" stop-color="#0b1a35"/>
+      </linearGradient>
+      <linearGradient id="aqua" x2=".8" y2="1">
+        <stop stop-color="#6cf3fa"/><stop offset=".58" stop-color="#26b1eb"/><stop offset="1" stop-color="#0964ac"/>
+      </linearGradient>
+      <linearGradient id="gold" x2=".25" y2="1">
+        <stop stop-color="#fff4b0"/><stop offset=".42" stop-color="#ffdb68"/><stop offset="1" stop-color="#f29b26"/>
+      </linearGradient>
+      <linearGradient id="palm" x2=".1" y2="1">
+        <stop stop-color="#ffd4af"/><stop offset="1" stop-color="#c56842"/>
+      </linearGradient>
+      <radialGradient id="pool"><stop stop-color="#269df9" stop-opacity=".24"/><stop offset="1" stop-color="#0072fa" stop-opacity="0"/></radialGradient>
+      <path id="key-shape" fill-rule="evenodd" d="M-18-10a32 32 0 1 0 0 20h35v13h14v-13h12v8h16V9h10V-2l-8-8ZM-56 0a9 9 0 1 1 18 0 9 9 0 1 1-18 0Z"/>
+      <g id="gold-key">
+        <use href="#key-shape" y="5" fill="#aa600e" stroke="#ffb733" stroke-width="2"/>
+        <use href="#key-shape" fill="url(#gold)" stroke="#fff4b4" stroke-width="2"/>
+        <path d="M-14-2H57" fill="none" stroke="#b06b17" stroke-width="4"/>
+        <path d="M-14 0H57" fill="none" stroke="#fff39b" stroke-width="2"/>
+      </g>
+      <g id="dial-arm">
+        <rect x="-7" y="-50" width="14" height="56" rx="6" fill="url(#steel)" stroke="#aedff5"/>
+        <rect x="-9" y="-53" width="18" height="23" rx="6" fill="url(#marine)" stroke="#9fd3ff" stroke-width="2"/>
+      </g>
+    </defs>
+    <ellipse cx="348" cy="215" rx="364" ry="221" fill="url(#pool)"/>
+    <g stroke="#77c7ff" stroke-opacity=".23" fill="none">
+      <ellipse cx="347" cy="327" rx="316" ry="49" stroke-dasharray="3 9"/>
+      <ellipse cx="347" cy="327" rx="248" ry="34"/>
+      <path d="M24 328h670" stroke-opacity=".12"/>
+    </g>
+    <g class="safe-cloud" opacity="0">
+      <path d="M115 244a73 73 0 1 1 9-146C161-14 326 0 343 115a65 65 0 1 1 22 129Z" stroke="#72dafa" stroke-width="3" fill="#185482" fill-opacity=".55"/>
+      <path d="M395 191v-51m-22 21 22-22 22 22" stroke="#a0ecff" stroke-width="6" fill="none"/>
+      <path d="M433 194h65" stroke="#8acbff" stroke-dasharray="2 10" stroke-width="3"/>
+    </g>
+    <g class="safe-body" transform="translate(343 203)">
+      <ellipse cy="128" rx="166" ry="21" fill="#020612" opacity=".7"/>
+      <rect x="-99" y="110" width="43" height="22" rx="6" fill="#192f4c" stroke="#5d90c5"/>
+      <rect x="56" y="110" width="43" height="22" rx="6" fill="#192f4c" stroke="#5d90c5"/>
+      <rect x="-119" y="-135" width="238" height="252" rx="27" fill="url(#steel)" stroke="#7ab9ec" stroke-width="2"/>
+      <rect x="-117" y="-124" width="234" height="245" rx="24" fill="url(#marine)" stroke="#97d9ff" stroke-width="2"/>
+      <rect x="-100" y="-106" width="200" height="210" rx="13" fill="#061226" stroke="#071122" stroke-width="6"/>
+      <rect x="-85" y="-91" width="170" height="176" rx="8" fill="#0d2444" stroke="#193e66"/>
+      <path d="M-96 99l13-14H83l13 14" fill="#244b75"/>
+      <path d="M-76-91H76" stroke="#6fdcff" stroke-width="3"/>
+      <g class="safe-book" transform="translate(-237 2) rotate(-11)">
+        <rect x="-57" y="-77" width="119" height="161" rx="11" fill="#09264b" stroke="#54b5e1" stroke-width="2"/>
+        <rect x="-56" y="-74" width="115" height="153" rx="8" fill="#d8ecff"/>
+        <path d="M-40 75h94" stroke="#91b4d2" stroke-width="2"/>
+        <rect x="-61" y="-83" width="116" height="155" rx="10" fill="url(#aqua)" stroke="#9cf6ff" stroke-width="2"/>
+        <path d="M-40-82V71" stroke="#155e97" stroke-opacity=".74" stroke-width="3"/>
+        <path d="M-52-50h-14m14 33h-14m14 33h-14m14 33h-14" stroke="#d7f4ff" stroke-width="6"/>
+        <rect x="-25" y="-33" width="65" height="41" rx="8" fill="#0b3761"/>
+        <path d="M-11-13h37" stroke="#f0faff" stroke-width="7" stroke-dasharray=".1 12"/>
+        <path d="M-18 26h51m-51 11h32" stroke="#aeedff" stroke-width="3"/>
+      </g>
+      <g transform="translate(97 0)">
+        <g class="safe-door" transform="matrix(-.31 -.21 0 1 0 0)">
+          <rect x="-199" y="-107" width="201" height="214" rx="14" fill="url(#steel)" stroke="#8ac4ef" stroke-width="3"/>
+          <rect x="-191" y="-99" width="184" height="197" rx="10" fill="url(#marine)" stroke="#102746" stroke-width="3"/>
+          <g transform="translate(-100 0)">
+            <circle r="68" fill="#07152b" stroke="url(#steel)" stroke-width="7"/>
+            <circle r="59" stroke="#90cfff" stroke-width="5" stroke-dasharray=".5 7.22" fill="url(#marine)"/>
+            <g class="safe-dial">
+              <use href="#dial-arm"/><use href="#dial-arm" transform="rotate(120)"/><use href="#dial-arm" transform="rotate(240)"/>
+              <circle r="22" fill="url(#steel)" stroke="#0b2038" stroke-width="3"/>
+              <circle r="15" fill="#122e55"/>
+              <path d="M-7 0l5 5L8-6" fill="none" stroke="#68fbc0" stroke-width="4"/>
+            </g>
+            <rect class="safe-led" x="-15" y="-86" width="30" height="7" rx="3.5" fill="#77ffd2"/>
+            <path d="M-15 81H15" stroke="#6f94bb" stroke-width="3"/>
+          </g>
+        </g>
+        <rect x="-6" y="-76" width="16" height="43" rx="5" fill="url(#steel)"/>
+        <rect x="-6" y="33" width="16" height="43" rx="5" fill="url(#steel)"/>
+      </g>
+    </g>
+    <g class="safe-hand">
+      <path d="M679 242l-37-14-42-23q-12-6-26-1l-16 6q-8 5-1 12l14 4-27 1-29-12q-16-7-20 4-2 7 8 14l42 28q15 9 31 11l51 3 40 13Z" fill="url(#palm)" stroke="#ffcdac" stroke-width="2"/>
+      <path d="M599 254l-62-9-29-16q-11-5-14-11m146 14-37-14-48 1q-9 11 6 16l31 3" stroke="#b55f3b" stroke-width="3" fill="none"/>
+      <path d="M621 218l-42-1q-16 1-11 13l35 6" fill="#ffcea5"/>
+      <path d="M653 225l53 16-15 67-59-18Z" fill="url(#marine)" stroke="#68a3dc" stroke-width="2"/>
+      <path d="M654 225l-19 65" stroke="#7eddff" stroke-width="9"/>
+      <circle cx="679" cy="285" r="5" fill="#c4dcfe"/>
+      <g transform="translate(591 157) rotate(-15)"><use href="#gold-key"/></g>
+    </g>
+    <g class="safe-phone" opacity="0" transform="translate(560 199)">
+      <rect x="-94" y="-159" width="188" height="318" rx="29" fill="#070e20" stroke="url(#steel)" stroke-width="6"/>
+      <rect x="-85" y="-149" width="170" height="298" rx="22" fill="url(#marine)"/>
+      <circle cy="-136" r="5" fill="#030915"/>
+      <path d="M-24 139H24" stroke="#9ac3fa" stroke-width="5"/>
+      <g class="safe-wrapped">
+        <use href="#gold-key" transform="translate(5 0) scale(.82)"/>
+        <g class="safe-pattern"><g id="safe-pattern-lock">
+          <rect x="-69" y="-43" width="138" height="86" rx="17" fill="#0a3158" stroke="#67dfff" stroke-width="3"/>
+          <path d="M-24-23V0L0 22l24-22v-23" fill="none" stroke="#70deff" stroke-width="5"/>
+          <path d="M-24 -23h49" stroke="#c4f5ff" stroke-width="8" stroke-dasharray=".1 23.9"/><path d="M-24 0h49" stroke="#c4f5ff" stroke-width="8" stroke-dasharray=".1 23.9"/><path d="M-24 22h49" stroke="#c4f5ff" stroke-width="8" stroke-dasharray=".1 23.9"/>
+        </g></g>
+        <g class="safe-bio"><g id="safe-bio-lock" fill="none" stroke="#7ef9c4" stroke-width="4">
+          <rect x="-77" y="-58" width="154" height="116" rx="20" fill="#0c403f" stroke-width="3"/>
+          <path d="M-29-10a31 31 0 0 1 60 10q0 12 6 19M-29 2q0 11-6 17m11 9q6-12 6-27a18 18 0 1 1 36 0q0 16 8 26M-12 32q6-14 6-31a6 6 0 1 1 12 0q-1 18 7 32M0 17l-2 14"/>
+        </g></g>
+      </g>
+      <g class="safe-working-key" opacity="0">
+        <use href="#gold-key" transform="translate(5 0) scale(.82)"/>
+        <use class="safe-peel-pattern" href="#safe-pattern-lock"/>
+        <use class="safe-peel-bio" href="#safe-bio-lock"/>
+      </g>
+    </g>
+  </svg>
+      <div class="safe-controls" hidden>
+        <button type="button" class="safe-play">
+          <span><svg class="icon i-play" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.8"/><path fill="currentColor" stroke="none" d="M9.8 7.7 16.6 12l-6.8 4.3Z"/></svg>Play</span>
+          <span hidden><svg class="icon i-pause" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.8"/><path d="M9.5 8v8m5-8v8" stroke-width="2.6"/></svg>Pause</span>
+          <span hidden><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg>Replay</span>
+        </button>
+        <div class="safe-track" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+    <div class="safe-notes">
+      <div id="safe-part-0">
+        <h3>Encrypted backup</h3>
+        <ol><li><strong>Pack your password book</strong><p>Picture your saved logins as a notebook. Your phone puts a copy in a small safe.</p></li><li><strong>Lock it on your phone</strong><p>SecureVault encrypts the backup before saving it. Your 24 recovery words can recreate the key.</p></li><li><strong>Keep the key separate</strong><p>Even a cloud folder gets only the locked copy. Keep the words offline and a second backup elsewhere in case the file is deleted.</p></li></ol>
+      </div><div id="safe-part-1">
+        <h3>Everyday access</h3>
+        <ol><li><strong>Protect the vault key</strong><p>Your phone derives a key from your pattern to encrypt the vault key. On supported phones, a hardware-backed device key also helps derive it.</p></li><li><strong>Add a biometric lock if you choose</strong><p>With biometrics enabled, Android Keystore adds another lock. Your phone saves the protected copy.</p></li><li><strong>Unlock from the outside in</strong><p>Draw your pattern. If enabled, strong biometrics unlock the outer layer first. The pattern-derived key then opens the inner layer.</p></li><li><strong>Read, then lock</strong><p>The vault key lets you read your passwords. Locking clears its main copy in memory. The encrypted copy stays on your phone.</p></li></ol>
+      </div>
+    </div>
+  </section>
     <div class="eyebrow">Features</div>
     <div class="features-heading">
       <h2>Inside SecureVault</h2>
@@ -108,20 +257,26 @@
         <button aria-pressed="true" aria-controls="feature-0"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg> Multiple passwords <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></button>
-        <button aria-pressed="false" aria-controls="feature-1"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+        <button aria-pressed="false" aria-controls="feature-1"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg> Change reminders <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></button>
+        <button aria-pressed="false" aria-controls="feature-2"><svg class="icon i-photo" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4a1.5 1.5 0 0 0-2 0L5 21"/></svg> Encrypted photos <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></button>
-        <button aria-pressed="false" aria-controls="feature-2"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+        <button aria-pressed="false" aria-controls="feature-3"><svg class="icon i-folder" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm0-9h20"/></svg> Vault & folders <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></button>
-        <button aria-pressed="false" aria-controls="feature-3"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+        <button aria-pressed="false" aria-controls="feature-4"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg> Password generator <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></button>
-        <button aria-pressed="false" aria-controls="feature-4"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+        <button aria-pressed="false" aria-controls="feature-5"><svg class="icon i-fingerprint" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a9 9 0 0 1 15 5m-3 9c1-2 1-5 1-8a6 6 0 1 0-12 0c0 2-.2 4-1 5m-2-4q-.2-2 .4-4m5 11c.4-1 1-4 1-8a2.6 2.6 0 0 1 5.2 0c0 2 .1 6-1.4 10M12 12q0 4-.7 6m9.4-4-.2 2"/></svg> Android Autofill <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></button>
-        <button aria-pressed="false" aria-controls="feature-5"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+        <button aria-pressed="false" aria-controls="feature-6"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg> Encrypted backups <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></button>
+        <button aria-pressed="false" aria-controls="feature-7"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg> Recovery words <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></button>
       </div>
       <div class="panels" aria-live="polite">
@@ -131,7 +286,7 @@
   <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg><svg class="icon i-gear" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">S</b>
-    <div><strong>Star Class</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-fade"><div class="sv-sheet"><div class="sv-between"><strong>Star Class</strong>
+    <div><strong>Star Class</strong><small>demo.user@example.com</small></div></div><div class="sv-fade"><div class="sv-sheet"><div class="sv-between"><strong>Star Class</strong>
         <span class="sv-blue">Edit Platform</span></div>
         <small>Account / Email</small><div class="sv-field"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>demo.user@example.com</span><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -153,6 +308,28 @@
   </article>
 <article class="preview" id="feature-1" hidden>
     <div class="mock" aria-hidden="true">
+      <div class="sv-ui sv-intervals-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Edit Platform</span><b>Save</b></div><div class="sv-section">Star Class</div><div class="sv-group"><div class="sv-reminder"><small>Website login</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••••••••</span></div>
+      <small>Remind me to change it</small>
+      <div class="sv-between"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><b>Every 3 months</b><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <small>Last changed 2026/03/01</small></div><div class="sv-reminder"><small>Practice PIN</small><div class="sv-field"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg><span>••••••</span></div>
+      <small>Remind me to change it</small>
+      <div class="sv-between"><svg class="icon i-calendar" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><b>Every 6 months</b><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      <small>Last changed 2026/03/01</small></div></div></div>
+    </div>
+    <div class="caption"><h3>One account, two schedules.</h3><p>Your course login changes every 3 months and your practice PIN every 6. Give each field its own reminder. When you open your vault, the list of due fields takes you straight to the one to update.</p>
+      <a class="text-link" href="guide.html#reminders">Set separate reminders <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </article>
+<article class="preview" id="feature-2" hidden>
+    <div class="mock" aria-hidden="true">
       <div class="sv-ui sv-photoSave-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Edit Platform</span><b>Save</b></div><div class="sv-section">BASIC INFO</div><div class="sv-group"><small>Platform Name</small><div class="sv-field"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg><span>Star Class</span></div><small>Account / Email</small><div class="sv-field"><svg class="icon i-mail" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -171,7 +348,7 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>
   </article>
-<article class="preview" id="feature-2" hidden>
+<article class="preview" id="feature-3" hidden>
     <div class="mock" aria-hidden="true">
       <div class="sv-ui sv-home-view"><div class="sv-toolbar"><svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
   <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg><b>SecureVault</b><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -180,11 +357,11 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10 2-.6 2.3-2 .9-2.3-.9-2 3.6L5 9.6v2.8L3.1 14l2 3.7 2.3-.9 2 .9.6 2.3h4l.6-2.3 2-.9 2.3.9 2-3.7-1.9-1.6V9.6l1.9-1.7-2-3.6-2.3.9-2-.9L14 2Z"/><circle cx="12" cy="11" r="3.2"/></svg><svg class="icon i-more" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3.2"/></svg></div>
     <div class="sv-item"><i class="sv-grip"></i><b style="background:#7c3aed">G</b>
-    <div><strong>Gmail</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#db2777">E</b>
-    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">N</b>
-    <div><strong>Netflix</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#15803d">G</b>
-    <div><strong>GitHub</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#c2410c">S</b>
-    <div><strong>Spotify</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div>
+    <div><strong>Gmail</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#db2777">E</b>
+    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#2563eb">N</b>
+    <div><strong>Netflix</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#15803d">G</b>
+    <div><strong>GitHub</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><i class="sv-grip"></i><b style="background:#c2410c">S</b>
+    <div><strong>Spotify</strong><small>demo.user@example.com</small></div></div>
     <div class="sv-add"><div class="sv-call "><svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>Add</div></div></div>
     </div>
@@ -193,7 +370,7 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>
   </article>
-<article class="preview" id="feature-3" hidden>
+<article class="preview" id="feature-4" hidden>
     <div class="mock" aria-hidden="true">
       <div class="sv-ui sv-generator-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Add Platform</span><b>Save</b></div><div class="sv-section">BASIC INFO</div><div class="sv-group"><small>Platform Name</small><div class="sv-field"><svg class="icon i-globe" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -216,7 +393,7 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>
   </article>
-<article class="preview" id="feature-4" hidden>
+<article class="preview" id="feature-5" hidden>
     <div class="mock" aria-hidden="true">
       <div class="sv-ui sv-picker-view"><div class="sv-bar"><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg><span>Autofill</span></div><div class="sv-row"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -225,17 +402,17 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="sv-search"><svg class="icon i-search" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.4" cy="10.4" r="6.9"/><path d="m16 16 5 5"/></svg>Search platform or account…</div>
       <div class="sv-section">Suggested</div><div class="sv-item"><b style="background:#db2777">E</b>
-    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div>
+    <div><strong>Example Shop</strong><small>demo.user@example.com</small></div></div>
       <div class="sv-section">All platforms</div><div class="sv-item"><b style="background:#7c3aed">G</b>
-    <div><strong>Gmail</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div><div class="sv-item"><b style="background:#2563eb">N</b>
-    <div><strong>Netflix</strong><small>demo.user@example.com</small></div><time>2026-05-18</time></div></div>
+    <div><strong>Gmail</strong><small>demo.user@example.com</small></div></div><div class="sv-item"><b style="background:#2563eb">N</b>
+    <div><strong>Netflix</strong><small>demo.user@example.com</small></div></div></div>
     </div>
     <div class="caption"><h3>Choose the login to fill.</h3><p>Enable SecureVault in Android’s autofill settings. Unlock your vault, check the app or website shown in the picker, then choose a login.</p>
       <a class="text-link" href="guide.html#autofill">Set up Autofill <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>
   </article>
-<article class="preview" id="feature-5" hidden>
+<article class="preview" id="feature-6" hidden>
     <div class="mock" aria-hidden="true">
       <div class="sv-ui sv-elsewhere-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Backup folder</span></div><div class="sv-backup">
@@ -255,6 +432,29 @@
     </div>
     <div class="caption"><h3>Choose where your backup goes.</h3><p>Save an encrypted backup to a folder you choose. Keep your 24 recovery words separately and offline. To restore on a new phone, you’ll need both the backup file and the words that protect it.</p>
       <a class="text-link" href="guide.html#backup">Back up and restore <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </article>
+<article class="preview" id="feature-7" hidden>
+    <div class="mock" aria-hidden="true">
+      <div class="sv-ui sv-changeIntro-view"><div class="sv-bar"><svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg><span>Security</span></div><div class="sv-section">Auto-lock</div><div class="sv-group"><div class="sv-row"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg><div>Auto-lock timeout<small>1 minute</small></div><i class="sv-toggle"></i></div></div><div class="sv-section">Advanced</div><div class="sv-group"><div class="sv-row"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg><div>Autofill<small>Tap to choose an autofill service</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="sv-row"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg><div>Change recovery phrase<small>Get 24 new words and seal the vault again inside the app</small></div><svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div></div><div class="sv-fade center"><div class="sv-card">
+        <svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>
+        <strong>Change recovery phrase</strong>
+        <div class="sv-risk">Get 24 new words and seal the vault again inside the app
+          <p>Earlier backups still require the old words.</p>
+        </div>
+        <div class="sv-call ">Continue</div>
+      </div></div></div>
+    </div>
+    <div class="caption"><h3>Lost your recovery words?</h3><p>If you can still unlock and verify access to the original vault, you can create 24 new words and re-encrypt it on your phone. Make a fresh backup. Earlier backups still need the old words.</p>
+      <a class="text-link" href="guide.html#rekey">Practice replacing the 24 words <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>
   </article>
@@ -402,7 +602,7 @@
         </li>
         <li class="shield">
           <span aria-hidden="true">02</span>
-          <div><h3>Shield · Protecting the key</h3><p>Your phone derives a key from your pattern to encrypt the vault key. With biometrics enabled, a hardware-backed Android Keystore key adds a second layer of encryption.</p></div>
+          <div><h3>Shield · Protecting the key</h3><p>Your phone derives a key from your pattern and, where supported, a hardware-backed device key. It uses this key to encrypt the vault key. With biometrics enabled, a separate Android Keystore key adds a second layer of encryption.</p></div>
         </li>
         <li class="core">
           <span aria-hidden="true">03</span>
@@ -438,9 +638,12 @@
           <summary><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg> How does my phone protect the vault key? <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-          <p>Your vault key is the data encryption key (DEK). When you set a new pattern, SecureVault combines it with a random salt and runs 600,000 rounds of PBKDF2-HMAC-SHA256. This produces a key encryption key (KEK) that protects the stored DEK. Choose a pattern that’s hard to guess.</p>
-          <p>If you enable biometrics, a hardware-backed Android Keystore key encrypts the result again. Android requires strong biometric authentication each time it uses that key. SecureVault tries StrongBox when creating a new key on supported phones. Other hardware-backed Keystore implementations can also provide this protection.</p>
-          <p>While the vault is open, the app keeps the DEK in memory. Locking overwrites its main copy with zeros. Other temporary copies may still exist, so this cannot guarantee protection against memory dumps.</p>
+          <p>Your vault key encrypts your data. While the vault is open, SecureVault keeps this data encryption key (DEK) in its own process memory.</p>
+          <p><strong>On a normally functioning Android device, other ordinary apps cannot read this key directly.</strong> Android assigns each app a separate user ID (UID) by default. The Linux kernel isolates processes, and SELinux restricts access. Each process has its own virtual address space. Even if another app knows the address of the DEK, using that address in its own process cannot read SecureVault’s memory.</p>
+          <p>When you set a new pattern, SecureVault derives a key encryption key (KEK) to encrypt the DEK for storage. It uses your pattern, a random salt and 600,000 rounds of PBKDF2-HMAC-SHA256. On supported phones, a hardware-backed device key also contributes to the derivation. Choose a hard-to-guess pattern.</p>
+          <p>If you enable biometrics, a separate hardware-backed Android Keystore key adds another layer of encryption. Each use of that key requires strong biometric authentication. SecureVault tries StrongBox first when creating it on supported phones. It can also use other hardware-backed Keystore implementations.</p>
+          <p>Locking the vault overwrites the main copy of the DEK with zeros. This limits how long the key stays in memory. If the operating system or SecureVault’s own process is compromised, a memory dump could still expose the key or a temporary copy.</p>
+          <p><a href="https://source.android.com/docs/security/app-sandbox" referrerpolicy="no-referrer">How the Android app sandbox works</a></p>
         </details>
         <details id="encryption">
           <summary><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
@@ -461,6 +664,13 @@
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
           <p>A sufficiently powerful quantum computer could use Shor’s algorithm to break ECC and RSA. That method does not apply to AES-256. Quantum search could still speed up attempts to guess an AES key.</p>
           <p>This distinction applies to the encryption of your saved data. We make no claim that the entire app or your phone is quantum-resistant.</p>
+        </details>
+        <details id="lost-words">
+          <summary><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg> I lost my recovery words. Can I still make a new backup? <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <p>If you can still unlock the original vault and verify your pattern again, you can replace the 24 words on that phone. Complete any required biometric checks. Record the new words offline, lock and reopen the vault, then make and verify a fresh encrypted backup.</p>
+          <p>Unlocking the phone alone is not enough. Earlier backups still need the old words. If all you have is an old backup without its words, a new phrase cannot open it. <a href="guide.html#rekey">Practice changing your recovery phrase</a>.</p>
         </details>
         <details id="recovery">
           <summary><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"

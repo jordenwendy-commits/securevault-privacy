@@ -1,4 +1,4 @@
-// Each choice is a real fragment link. With scripts disabled the four
+// Each choice is a real fragment link. With scripts disabled the
 // comparisons stay in reading order, and the same links jump to the tables.
 {
   const choices = [...document.querySelectorAll('.product-choices a')];

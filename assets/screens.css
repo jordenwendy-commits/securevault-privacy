@@ -22,7 +22,7 @@
 .sv-item>div { flex:1; min-width:0 }
 .sv-item strong,.sv-item small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .sv-item strong { font-size:1em; margin-bottom:.15em; letter-spacing:.01em }
-.sv-item time { font-size:.76em; color:#62666a }
+.sv-item strong .i-backup { display:inline-block; color:#c95b0a; margin-right:.3em; vertical-align:middle; width:1.15em; height:1.15em }
 .sv-add { position:absolute; right:1em; bottom:1em }
 .sv-call { padding:.7em 1.15em; justify-content:center; gap:.55em; background:var(--blue); color:white; border-radius:4em; font-size:.92em; font-weight:600; text-align:center }
 .sv-add .sv-call { padding:1.05em 1.28em; min-width:6.2em; border-radius:1.08em; box-shadow:0 .32em .48em #0003 }
@@ -148,9 +148,29 @@
 .sv-restored-view .sv-add { bottom:4em }
 .sv-toast { position:absolute; bottom:0; width:100%; background:#202124; color:white; padding:1.2em; font-size:.86em }
 
+/* Per-field reminders and recovery phrase changes. */
+.sv-setInterval-view,.sv-intervalMenu-view,.sv-intervals-view,.sv-updateLogin-view,
+.sv-settingsSecurity-view,.sv-changeSetting-view,.sv-changeIntro-view,.sv-changeDone-view { background:#f6f7f9 }
+.sv-reminder + .sv-reminder { border-top:1px solid #dfe3eb; margin-top:1.45em; padding-top:1.45em }
+.sv-reminder .sv-between { margin:.6em 0; color:var(--blue); padding:.5em .25em; background:#eef5ff; border:0; border-radius:.5em }
+.sv-reminder .sv-between b { flex:1; margin-left:.6em }
+.sv-intervalMenu-view .sv-field-menu { top:26%; left:11%; right:11% }
+.sv-due { margin:1em; background:#fff1d7; color:#704002; border-radius:.85em }
+.sv-dueSheet-view .sv-sheet { padding-bottom:3.5em }
+.sv-dueSheet-view .sv-sheet strong { margin-bottom:1em }
+.sv-changeIntro-view .sv-risk p,.sv-changeDone-view .sv-risk p { color:#7b4014; margin-top:.9em }
+.sv-changeIntro-view .sv-card>.icon,.sv-changeDone-view .sv-card>.icon { width:2.3em; height:2.3em; color:var(--blue); margin:0 auto 1em }
 /* Feature cards show a close-up of the same screens as the walkthrough. */
 .mock { width:100%; max-width:340px; margin:auto; height:auto; border-radius:19px; box-shadow:0 18px 34px #0004 }
 .mock .sv-ui { font-size:4.38cqw; height:99cqw; overflow:hidden }
+.mock .sv-intervals-view .sv-bar,.mock .sv-intervals-view .sv-field,.mock .sv-changeIntro-view>:not(.sv-fade) { display:none }
+.mock .sv-intervals-view { font-size:4.55cqw }
+.mock .sv-intervals-view .sv-section { font-size:1em; margin:1em 1.15em .6em; color:#252f40 }
+.mock .sv-reminder small:first-child { color:#17273f; font-weight:700; font-size:1em }
+.mock .sv-reminder + .sv-reminder { padding-top:.95em; margin-top:.95em }
+.mock .sv-changeIntro-view .sv-fade { background:white }
+.mock .sv-changeIntro-view .sv-card { width:100%; padding:1.3em; box-shadow:none }
+.mock .sv-changeIntro-view .sv-risk { margin:1em 0 }
 .mock .sv-multiple-view .sv-sheet { border-radius:0; padding:1.1em 1.3em }
 .mock .sv-multiple-view .sv-sheet::before,.mock .sv-multiple-view .sv-sheet .sv-section { display:none }
 .mock .sv-multiple-view .sv-between { margin:0 0 .85em }
