@@ -1,3 +1,7 @@
+/* Roboto, subset from the Flutter font bundle for these mockups. */
+@font-face { font-family:VaultRoboto; font-weight:400; font-display:swap; src:url(roboto-Regular.woff) format('woff') }
+@font-face { font-family:VaultRoboto; font-weight:500; font-display:swap; src:url(roboto-Medium.woff) format('woff') }
+@font-face { font-family:VaultRoboto; font-weight:700; font-display:swap; src:url(roboto-Bold.woff) format('woff') }
 /* Android light theme, scaled from the width of each phone or feature crop. */
 .screen,.mock { position:relative; container-type:inline-size; background:#fff; color:#16191e; overflow:hidden; color-scheme:light }
 .screen { height:100%; border-radius:.122em; display:flex; flex-direction:column }
@@ -5,7 +9,7 @@
 .status { height:2.5em; flex:none; display:flex; align-items:center; justify-content:space-between; padding:0 2.1em; font:600 .038em/1 system-ui }
 .status i { position:absolute; width:1.22em; height:1.22em; left:50%; top:.67em; transform:translateX(-50%); border-radius:50%; background:radial-gradient(closest-side,#19315d,#0a101c 48%,#01040b 55%) }
 .status svg { width:4.5em }
-.sv-ui { --blue:#0b57d0; --soft:#3b82f6; --grey:#626970; position:relative; flex:1; min-height:0; font:400 4.68cqw/1.44 Roboto,Arial,system-ui,sans-serif; text-align:left; overflow:hidden; user-select:none; background:white }
+.sv-ui { --blue:#0b57d0; --soft:#3b82f6; --grey:#626970; position:relative; flex:1; min-height:0; font:400 4.68cqw/1.44 VaultRoboto,Roboto,Arial,system-ui,sans-serif; text-align:left; overflow:hidden; user-select:none; background:white }
 .sv-ui .icon { display:block; width:1.35em; height:1.35em }
 .sv-ui small { display:block; font-size:.86em; color:var(--grey); line-height:1.45 }
 .sv-ui strong { display:block; font-size:1.22em; font-weight:700; line-height:1.35 }
@@ -13,7 +17,7 @@
 .sv-toolbar,.sv-bar { padding:0 .9em; min-height:4.55em; background:white }
 .sv-toolbar b,.sv-bar span,.sv-field>span,.sv-row>div,.sv-chrome span { flex:1; min-width:0 }
 .sv-toolbar b { font-size:1.61em; letter-spacing:.01em }
-.sv-toolbar .sv-logo { width:1.85em; height:1.85em; color:var(--blue) }
+.sv-toolbar .i-high { width:1.85em; height:1.85em; color:var(--blue) }
 .sv-toolbar .i-more { margin-right:-.5em }
 .sv-item { border-radius:.8em; margin:.58em .85em; background:white; padding:.64em .78em; box-shadow:0 .1em .44em #00000010; min-height:4.25em; gap:.68em }
 .sv-grip { width:.67em; flex:none; height:1em; background:radial-gradient(circle,#9a9da1 .09em,transparent .107em) 0 0 / 50% 33.33% }
@@ -22,7 +26,7 @@
 .sv-item>div { flex:1; min-width:0 }
 .sv-item strong,.sv-item small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .sv-item strong { font-size:1em; margin-bottom:.15em; letter-spacing:.01em }
-.sv-item strong .i-backup { display:inline-block; color:#c95b0a; margin-right:.3em; vertical-align:middle; width:1.15em; height:1.15em }
+.sv-item strong .i-update { display:inline-block; color:#c95b0a; margin-right:.3em; vertical-align:middle; width:1.15em; height:1.15em }
 .sv-add { position:absolute; right:1em; bottom:1em }
 .sv-call { padding:.7em 1.15em; justify-content:center; gap:.55em; background:var(--blue); color:white; border-radius:4em; font-size:.92em; font-weight:600; text-align:center }
 .sv-add .sv-call { padding:1.05em 1.28em; min-width:6.2em; border-radius:1.08em; box-shadow:0 .32em .48em #0003 }
@@ -33,13 +37,31 @@
 .sv-blue,.sv-bar b { color:var(--blue) }
 .sv-bar { gap:1.65em; min-height:3.65em }
 .sv-bar span { font-size:1.15em; line-height:1.16 }
-.sv-bar .i-arrow { transform:rotate(180deg) }
+.sv-bar .i-arrow { color:inherit }
 .sv-call.pale { background:#f8f9fa; color:#272b34; border:1px solid #dce1e8; font-weight:500 }
 .sv-call.muted { background:#eee; color:#777 }
 .sv-onboard,.sv-fade { position:absolute; inset:0; display:grid; align-items:center; justify-items:center; background:#e6ebf2 }
 .sv-card { text-align:center; background:#fff; width:87%; padding:1.8em 1.45em; border-radius:1.8em; box-shadow:0 .66em 1.8em #1c2a4312; color:#111827 }
-.sv-card>.sv-logo { width:4.35em; height:4.35em; color:var(--soft); margin:1.3em auto 2em }
+.sv-logo { display:grid; place-items:center; width:4.35em; height:4.35em; color:var(--soft); margin:1.3em auto 2em }
+.sv-logo .icon { grid-area:1/1; width:100%; height:100% }
+.sv-logo .i-check { width:50%; height:50%; color:white; transform:translateY(-10%) }
 .sv-card>strong { font-size:1.29em; margin-bottom:.48em }
+.sv-sun { position:absolute; bottom:1em; left:1em; color:#e99b18; padding:.62em; background:white; border-radius:50% }
+.sv-return { position:absolute; bottom:calc(100% + .95em); left:0; padding:.46em; background:white; border-radius:.66em }
+.sv-onboard .sv-card { position:relative }
+.sv-onboard .sv-return .icon { width:1.25em }
+.sv-quiz-view .sv-card,.sv-phrase-view .sv-card { margin-top:2.6em }
+.sv-pattern-view .sv-app-title { position:absolute; top:.6em; left:1em; font-size:1.3em }
+.sv-pattern-view .sv-onboard { background:#e8eaf1 }
+.sv-welcome-view .sv-card,.sv-recover-view .sv-card { width:89%; font-size:.92em; padding:1.55em }
+.sv-onboard .sv-risk { font-size:.82em; line-height:1.5 }
+.sv-onboard .sv-risk b { font-size:1.15em; font-weight:700 }
+.sv-rules-view .sv-fade strong { display:flex; align-items:center; gap:.6em; text-align:left }
+.sv-rules-view .sv-fade .i-warning { color:#d72c33 }
+.sv-rules-view .sv-fade .sv-card { text-align:left; padding:1.45em }
+.sv-words-view .sv-words,.sv-rules-view .sv-words { margin-block:.2em 1.1em; gap:.65em }
+.sv-words-view .sv-words span,.sv-rules-view .sv-words span { padding:.66em 0 }
+.sv-words-view .sv-card,.sv-rules-view .sv-onboard .sv-card { padding:1.35em; width:91% }
 .sv-card>.i-fingerprint { color:#328a62; margin:0 auto 1em; width:2em; height:2em }
 .sv-locale { display:flex; width:fit-content; margin-left:auto; gap:.55em; background:#f1f2f3; border:1px solid #e8eaee; border-radius:3em; padding:.4em 1em; font-size:.76em; font-weight:600 }
 .sv-risk { font-size:.88em; margin:1.65em 0; text-align:left; line-height:1.55 }
@@ -59,7 +81,7 @@
 .sv-words span,.sv-masked { border:1px solid #e5e7eb; background:#fafafa; border-radius:.72em; padding:.95em 0; font-family:monospace }
 .sv-words .chosen { background:var(--soft); color:#fff }
 .sv-consent { font-size:.82em; padding:.9em; margin:1em 0; color:#292c31; border-color:#f36f71 }
-.sv-consent .icon { width:1.2em; height:1.2em; background:#e74343; color:white; border-radius:50%; padding:.14em }
+.sv-consent .icon { width:1.35em; height:1.35em; color:#df3636 }
 .sv-count { width:3.4em; line-height:3.05em; border:solid .17em var(--soft); border-radius:50%; color:var(--soft); font-weight:700; margin:0 auto 2em }
 .sv-progress,.sv-slider { height:.34em; border-radius:1em; background:var(--soft); margin:1.7em auto .6em }
 .sv-dots { display:grid; grid-template-columns:repeat(3,1fr); margin:2em auto; width:95%; aspect-ratio:1; place-items:center; gap:22%; padding:2% }
@@ -71,14 +93,16 @@
 .sv-sheet::before { content:""; display:block; width:2.5em; height:.22em; margin:.68em auto 1.25em; background:#777; border-radius:.2em }
 .sv-unlock-view .sv-sheet { text-align:center }
 .sv-unlock-view .sv-sheet small { margin-top:.52em }
-.sv-copy-view .sv-sheet { min-height:76% }
+.screen :is(.sv-copy-view,.sv-editCourse-view,.sv-multiple-view) .sv-sheet { height:85% }
 .sv-moreFields-view,.sv-fieldMenu-view,.sv-saveField-view { background:#f6f7f9 }
-.sv-saveField-view .sv-field,.sv-photoSave-view .sv-field { margin-bottom:.75em }
+.sv-saveField-view .sv-field { margin-bottom:.75em }
 .sv-ui.sv-photoSave-view>.sv-photo-tools { margin-block:1em }
-.sv-field-menu { position:absolute; left:16%; right:12%; top:40%; background:white; padding:1em; box-shadow:0 .25em 1.5em #13244838; border-radius:.65em }
-.sv-field-menu div:not(.sv-target) { padding:.8em .55em }
+.sv-field-menu { position:absolute; left:13%; right:9%; bottom:12%; background:white; padding:1em; box-shadow:0 .25em 1.5em #13244838; border-radius:.65em }
+.sv-field-menu div:not(.sv-target) { padding:.8em .55em; font-size:.95em }
 .sv-field-menu small { padding:.1em .65em }
 .sv-photoAdd-view,.sv-photoSave-view { background:#f6f7f9 }
+.screen :is(.sv-photoAdd-view,.sv-photoSave-view) .sv-group:last-child { font-size:.81em }
+.screen :is(.sv-photoAdd-view,.sv-photoSave-view) .sv-photo-tools { margin-block:1.15em }
 .sv-ui>.sv-photo-tools { font-weight:600; gap:1.35em }
 .sv-photo-tools span,.sv-photo-tile span { flex:1 }
 .sv-photo-tile { display:flex; align-items:center; background:white; margin:0 1em; padding:.8em; border-radius:.85em; gap:.8em }
@@ -94,6 +118,25 @@
 .sv-colors b:first-child { border:.24em solid #16181a }
 .sv-ui>.sv-between { margin:1.8em 1.34em }
 .sv-group .sv-between { padding-bottom:.55em; border-bottom:1px solid #666 }
+.sv-ui:has(.sv-editor) { background:#f6f7f9 }
+.sv-edit-name,.sv-icon-setting,.sv-value-row,.sv-edit,.sv-actions { display:flex; align-items:center; gap:.7em }
+.sv-edit-name,.sv-icon-setting { color:#535963; font-size:.84em }
+.sv-icon-setting { padding:.45em 0 }
+.sv-icon-setting.sv-blue { color:var(--blue); margin-bottom:.85em }
+.sv-edit-name .i-handle { margin-left:auto }
+.sv-edit-name .i-minus { color:#b2b8c0 }
+.sv-editor .sv-field { gap:.55em; margin:.42em 0 .8em; min-height:2.8em }
+.sv-editor .sv-field>span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.sv-editor .sv-field .icon { width:1.22em; height:1.22em }
+.sv-editor+.sv-editor { margin-top:1em; padding-top:.95em; border-top:1px solid #e1e5eb }
+.sv-editor+.sv-target,.sv-editor+.sv-call { margin-top:1.25em }
+.sv-strength { height:.23em; border-radius:4em; background:#00c853; margin:-.35em 0 .85em }
+:is(.sv-moreFields-view,.sv-saveField-view,.sv-fieldMenu-view,.sv-intervals-view,.sv-setInterval-view,.sv-intervalMenu-view) .sv-group { font-size:.87em }
+.sv-value-row { background:#f1f2f4; padding:.65em .84em; margin-bottom:.55em; border-radius:.7em; justify-content:space-between }
+.sv-value-row small { margin-bottom:.21em }
+.sv-value-row span { font-size:.92em }
+.sv-edit { gap:.35em; font-size:.93em }
+.sv-copy-view .sv-sheet,.sv-editCourse-view .sv-sheet,.sv-multiple-view .sv-sheet { background:white }
 .sv-sheet .sv-section { margin-left:0 }
 .sv-sheet code { color:#262626; flex:1; text-align:center; font-size:1.02em; letter-spacing:.01em }
 .sv-sheet code span { color:#1565c0 }
@@ -112,7 +155,7 @@
 .sv-group .sv-row { padding:.98em 0 }
 .sv-row+.sv-row { border-top:1px solid #eaecef }
 .sv-row small { margin-top:.28em }
-.sv-row .i-chevron { transform:rotate(-90deg); color:#828891 }
+.sv-row .i-chevron { color:#828891 }
 .sv-row .icon:first-child { color:var(--blue) }
 .sv-group .sv-row .icon:first-child { box-sizing:content-box; padding:.65em; border-radius:50%; background:#e8f2ff }
 .sv-group .sv-row:where(:nth-child(odd)) .icon:first-child { color:#168448; background:#e8f7eb }
@@ -133,11 +176,16 @@
 .sv-call.orange { background:#ce6103; margin-top:1.2em }
 .sv-search { margin:.25em 1em; font-size:.89em }
 .sv-picker-view .sv-row { padding:.75em 1em }
-.sv-backup { padding:1em; font-size:.94em }
-.sv-backup .sv-call { margin:.86em 0; width:fit-content; padding:.65em 1.3em; color:var(--blue) }
+.sv-backup { padding:1.1em; font-size:.9em; overflow-wrap:anywhere }
+.sv-backup-buttons { display:flex; flex-wrap:wrap; gap:.85em; margin:.9em 0 }
+.sv-backup .sv-call { width:fit-content; padding:.65em 1.08em; font-size:.94em }
+.sv-backup .sv-call.pale { background:transparent; color:var(--blue); border:1px solid #8c929b }
+.sv-backup .sv-backup-buttons .sv-target { margin-block:0 }
+.sv-backup .sv-complete { padding:.3em .6em }
 .sv-backup .sv-call.muted { color:#777 }
-.sv-backup .sv-row { padding-inline:0 }
-.sv-backup small { margin:1.3em 0; padding-bottom:1em; border-bottom:1px solid #ccc }
+.sv-backup .sv-row { padding:.95em 0 }
+.sv-backup .sv-row small { font-size:.88em }
+.sv-backup>small { margin:1.3em 0; padding-bottom:1em; border-bottom:1px solid #ccc }
 .sv-backup .sv-toggle { background:#d9dce0 }
 .sv-backup .sv-toggle::before { margin-left:.18em; background:#999 }
 .sv-path { padding:1.1em; background:#f4f6f8; color:#425166; font-size:.87em }
@@ -151,15 +199,17 @@
 /* Per-field reminders and recovery phrase changes. */
 .sv-setInterval-view,.sv-intervalMenu-view,.sv-intervals-view,.sv-updateLogin-view,
 .sv-settingsSecurity-view,.sv-changeSetting-view,.sv-changeIntro-view,.sv-changeDone-view { background:#f6f7f9 }
-.sv-reminder + .sv-reminder { border-top:1px solid #dfe3eb; margin-top:1.45em; padding-top:1.45em }
-.sv-reminder .sv-between { margin:.6em 0; color:var(--blue); padding:.5em .25em; background:#eef5ff; border:0; border-radius:.5em }
-.sv-reminder .sv-between b { flex:1; margin-left:.6em }
-.sv-intervalMenu-view .sv-field-menu { top:26%; left:11%; right:11% }
+.sv-reminder .sv-between { margin:0 0 .36em; padding:.42em .25em; color:#242b35; font-size:1em }
+.sv-reminder .sv-between b { flex:1; font-weight:400 }
+.sv-reminder .sv-target { margin:.65em 0 }
+.sv-reminder>small { margin-left:2.4em }
+.sv-intervalMenu-view .sv-field-menu { top:36%; left:11%; right:11%; bottom:auto }
 .sv-due { margin:1em; background:#fff1d7; color:#704002; border-radius:.85em }
 .sv-dueSheet-view .sv-sheet { padding-bottom:3.5em }
 .sv-dueSheet-view .sv-sheet strong { margin-bottom:1em }
-.sv-changeIntro-view .sv-risk p,.sv-changeDone-view .sv-risk p { color:#7b4014; margin-top:.9em }
-.sv-changeIntro-view .sv-card>.icon,.sv-changeDone-view .sv-card>.icon { width:2.3em; height:2.3em; color:var(--blue); margin:0 auto 1em }
+.sv-changeIntro-view .sv-card,.sv-changeDone-view .sv-card { text-align:left; padding:1.56em; background:#faf8ff }
+.sv-actions { justify-content:flex-end; gap:1.6em; color:var(--blue); font-size:.95em }
+.sv-actions .sv-call { border-radius:3em; margin:0; padding:.65em 1.45em }
 /* Android scales the entry text while keeping room for the toolbar actions. */
 .sv-largeList-view,.sv-sizeSample-view { --entry-scale:1.3; background:#f6f7f9 }
 .sv-sizeSample-view[data-size="small"] { --entry-scale:1 }
@@ -173,12 +223,25 @@
 .sv-settings .sv-row { padding:.94em 0; gap:.74em; font-size:.96em }
 .sv-settings .sv-value { color:#6b7280; font-size:.86em }
 .sv-settings .sv-row .icon:first-child { width:1.44em; height:1.44em; padding:.52em }
-.sv-settings .sv-row :is(.i-type,.i-globe,.i-hidden,.i-fingerprint,.i-key):first-child { color:#1664cb; background:#e3f2fd }
-.sv-settings .sv-row :is(.i-trail,.i-blur,.i-refresh):first-child { color:#7845d2; background:#f1e9fd }
-.sv-settings .sv-row .i-palette:first-child { color:#d04a84; background:#fce4ec }
-.sv-settings .sv-row .i-shield:first-child { color:#dc2626; background:#fee2e2 }
-.sv-settings .sv-row :is(.i-lock,.i-folder,.i-down):first-child { color:#168448; background:#e8f7eb }
-.sv-settings .sv-row .i-verified:first-child { color:#168448; background:#e8f7eb }
+.sv-settings .sv-row :is(.i-timer,.i-globe,.i-hidden):first-child { color:#5f9aff; background:#e3f2fd }
+.sv-settings .sv-row .i-type:first-child { color:#3b82f6; background:#e3f2fd }
+.sv-settings .sv-row .i-fingerprint:first-child { color:#0ea5e9; background:#e0f2fe }
+.sv-settings .sv-row .i-pass:first-child { color:#2196f3; background:#e3f2fd }
+.sv-settings .sv-row .i-trail:first-child { color:#7c3aed; background:#ede9fe }
+.sv-settings .sv-row .i-blur:first-child { color:#8b5cf6; background:#f3e8ff }
+.sv-settings .sv-row .i-refresh:first-child { color:#7c4dff; background:#ede7f6 }
+.sv-settings .sv-row .i-palette:first-child { color:#ff6b9d; background:#fce4ec }
+.sv-settings .sv-row :is(.i-shield,.i-high):first-child { color:#dc2626; background:#fee2e2 }
+.sv-settings .sv-row :is(.i-folderCopy,.i-down):first-child { color:#4caf50; background:#e8f5e9 }
+.sv-settings .sv-row .i-guard:first-child { color:#16a34a; background:#e8f5e9 }
+.sv-settings .sv-row .i-verified:first-child { color:#16a34a; background:#fff3e0 }
+.sv-settings .i-fingerprint~.sv-toggle { --thumb:#0ea5e9 }
+.sv-settings .i-high~.sv-toggle { --thumb:#dc2626 }
+.sv-settings .i-guard~.sv-toggle { --thumb:#16a34a }
+.sv-settings .i-blur~.sv-toggle { --thumb:#8b5cf6 }
+.sv-settings .i-verified~.sv-toggle { --thumb:#ffa726 }
+.sv-settings .sv-toggle { background:#c9dff8; background:color-mix(in srgb,var(--thumb,#5f9aff) 45%,white) }
+.sv-settings .sv-toggle::before { background:var(--thumb,#5f9aff) }
 .sv-settings .sv-toggle.off { background:#dadde2 }
 .sv-settings .sv-toggle.off::before { margin-left:.17em; background:#83888e }
 .sv-timeout { padding:1.2em .45em }
@@ -196,35 +259,34 @@
 .mock .sv-securitySample-view .sv-settings { min-height:0 }
 .mock .sv-securitySample-view .sv-row { padding:.78em 0 }
 .mock .sv-securitySample-view .sv-group { margin:0 .7em }
-.mock .sv-intervals-view .sv-bar,.mock .sv-intervals-view .sv-field,.mock .sv-changeIntro-view>:not(.sv-fade) { display:none }
-.mock .sv-intervals-view { font-size:4.55cqw }
-.mock .sv-intervals-view .sv-section { font-size:1em; margin:1em 1.15em .6em; color:#252f40 }
-.mock .sv-reminder small:first-child { color:#17273f; font-weight:700; font-size:1em }
-.mock .sv-reminder + .sv-reminder { padding-top:.95em; margin-top:.95em }
+.mock .sv-intervals-view :is(.sv-bar,.sv-section,.sv-field:not(:first-of-type),.sv-editor>small,.sv-strength,.sv-edit-name),.mock .sv-changeIntro-view>:not(.sv-fade) { display:none }
+.mock .sv-intervals-view .sv-editor>.sv-field:nth-child(2) { display:flex }
+.mock .sv-intervals-view .sv-group { margin:.6em; font-size:.95em }
+.mock .sv-intervals-view .sv-between { color:var(--blue) }
 .mock .sv-changeIntro-view .sv-fade { background:white }
 .mock .sv-changeIntro-view .sv-card { width:100%; padding:1.3em; box-shadow:none }
 .mock .sv-changeIntro-view .sv-risk { margin:1em 0 }
 .mock .sv-multiple-view .sv-sheet { border-radius:0; padding:1.1em 1.3em }
 .mock .sv-multiple-view .sv-sheet::before,.mock .sv-multiple-view .sv-sheet .sv-section { display:none }
 .mock .sv-multiple-view .sv-between { margin:0 0 .85em }
-.mock .sv-multiple-view .sv-field { margin:.25em 0 .75em }
-.mock .sv-multiple-view .sv-field:last-child { margin-bottom:0 }
+.mock .sv-multiple-view .sv-value-row { font-size:.97em; margin-bottom:.4em }
 .mock .sv-photoSave-view .sv-section,.mock .sv-photoSave-view .sv-group:last-child { display:none }
-.mock .sv-photoSave-view .sv-group { margin-top:.64em; padding-block:.65em }
-.mock .sv-photoSave-view .sv-field { margin:.18em 0 .58em }
-.mock .sv-photoSave-view .sv-field:last-child { margin-bottom:0 }
+.sv-ui .sv-palette { border-radius:0 0 .91em .91em; font-size:.9em; padding-block:.45em .85em }
+.mock .sv-photoSave-view .sv-palette { font-size:.76em }
+.mock .sv-photoSave-view .sv-colors { grid-template-columns:repeat(7,1fr) }
 .mock .sv-photoSave-view .sv-photo-tools { margin-block:.8em }
 .mock .sv-add,.mock .sv-empty,.mock .sv-home-view .sv-item:nth-child(n+5) { display:none }
 .mock .sv-generator-view .sv-sheet { border-radius:0; padding:0 1.2em 1.55em }
 .mock .sv-generator-view .sv-sheet::before { margin-bottom:1em }
-.mock .sv-generator-view .sv-chips { margin-bottom:1.45em }
+.mock .sv-generator-view .sv-chips { margin-bottom:1em }
+.mock .sv-generator-view .sv-sheet .sv-field { margin-block:1.1em }
 .mock .sv-generator-view>:not(.sv-fade),.mock .sv-picker-view>.sv-row:nth-child(3),.mock .sv-picker-view .sv-search,.mock .sv-picker-view .sv-item:last-child { display:none }
 .mock .sv-picker-view .sv-section { margin-block:.65em .25em }
 .mock .sv-picker-view .sv-row { padding-block:.3em }
 .mock .sv-picker-view .sv-item { margin-block:.32em }
 .mock .sv-backup { padding-block:0; font-size:.9em }
 .mock .sv-backup .sv-row { padding-block:.68em }
-.mock .sv-backup .sv-call { margin:.56em 0 }
+.mock .sv-backup-buttons { gap:.7em }
 .mock .sv-backup small { margin-top:.6em }
 .mock .sv-backup small,.mock .sv-backup small+.sv-row { display:none }
 .caption .text-link { margin-top:16px; font-size:.92rem }

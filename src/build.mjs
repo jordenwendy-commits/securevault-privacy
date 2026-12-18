@@ -7,6 +7,7 @@ import { compare } from './compare.mjs';
 import { verification, about } from './stories.mjs';
 import { logoStory } from './logo.mjs';
 import { safeStory } from './safe.mjs';
+import { materialSymbols } from './material.mjs';
 import { models, theoremCount } from './source.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -94,7 +95,7 @@ function pageShell(page, zh, render) {
       </div>
     </div>
   </header>
-  <main id="main">${render({t, lang, zh, section, contact})}</main>
+  <main id="main">${page==='guide'||page==='index'?materialSymbols():''}${render({t, lang, zh, section, contact})}</main>
   <footer>
     <div class="wrap footer-row">
       <a class="brand" href="${section('home')}">${logo}</a>
