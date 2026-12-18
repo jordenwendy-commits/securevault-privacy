@@ -1,4 +1,5 @@
 import { icon } from './icons.mjs';
+import { android, models, theoremCount } from './source.mjs';
 
 export function about({t, contact, section}) {
   return `
@@ -47,29 +48,53 @@ export function verification({t,section}) {
      'BackgroundLock.off_still_locks', t('With idle locking off, 900 seconds away is enough to lock the vault.','關閉閒置鎖定後，離開 900 秒仍會觸發背景鎖定。')],
     ['backup',t('What if a recovery word change is interrupted?','更換復原詞時中斷了怎麼辦？'),
      t('The model breaks the change into steps. It copies and seals the data under the new key, records progress, then replaces the old copies. It considers a stop between any two modeled steps.','模型將更換流程拆成數個步驟，先以新金鑰重新加密並複製資料，記錄進度，再逐一替換舊副本。模型考慮在任兩個步驟之間中斷的情況。'),
-     'Rekey.every_stop_is_recoverable',t('Either one key can open every data store, or unlocking with the new words can finish the change.','所有資料庫都能用同一把金鑰開啟，或可在下次使用新復原詞解鎖時完成更換。')]
+     'Rekey.every_stop_is_recoverable',t('Either one key can open every data store, or unlocking with the new words can finish the change.','所有資料庫都能用同一把金鑰開啟，或可在下次使用新復原詞解鎖時完成更換。')],
+    ['refresh',t('Could a deleted login reappear?','已刪除的帳號會回來嗎？'),
+     t('Imagine you deleted a course login on phone A. Phone B’s backup still contains an older copy and a new shop login. While the deletion record is available, the model gives two different results.',
+       '假設你在手機 A 刪掉課程帳號，手機 B 的備份裡還有較舊的課程帳號，並新增了商店帳號。在刪除紀錄仍保留的前提下，模型會得到兩種結果。'),
+     'SyncDecision.risk_iff_load_differs',t('The model flags exactly the entries whose visible result differs between a full load and a merge. Here, only the course login needs a warning.',
+       '模型列出兩種做法會讓使用者看到不同結果的項目。這個例子裡，只有課程帳號需要警告。')]
   ];
+  const example = `<dl class="sync-outcomes">
+    <div><dt>${t('Merge','逐筆合併')}</dt><dd>${t('Add the shop login. Keep the course login deleted.','加入商店帳號，保留課程帳號的刪除紀錄。')}</dd></div>
+    <div><dt>${t('Load all','整份載入')}</dt><dd>${t('Both logins appear, including the deleted one.','兩筆帳號都會出現，包含已刪除的課程帳號。')}</dd></div>
+  </dl>`;
+  const index = model => `<details class="theorem-list">
+    <summary>${t('Theorem index','定理索引')} · ${models[model].length} ${icon('plus')}</summary>
+    <ul>${models[model].map(name=>`<li><code>${name}</code></li>`).join('')}</ul>
+  </details>`;
   return `
     <div class="proof-head wrap split">
       <div>
         <div class="eyebrow">${t('Formal verification','形式化驗證')}</div>
         <h1>${t('What can<br>we prove?','我們能證明<br>什麼？')}</h1>
-        <p>${t('I use Lean 4, a proof assistant, to describe a few rules of SecureVault precisely and check what follows from them. Here are three questions those models answer.','我用 Lean 4 這套證明輔助工具，精確描述 SecureVault 的部分規則，並檢查從這些規則能推導出什麼。以下是模型可以回答的三個問題。')}</p>
+        <p>${t('I turn a question about the app into a mathematical model. Lean checks that each proof follows from the rules I wrote down. Explore four everyday questions and the theorems behind them.','我把使用 App 時會遇到的問題寫成數學模型，讓 Lean 逐步檢查證明是否符合模型的規則。從下面四個日常情境，可以看到每個證明回答了什麼。')}</p>
+        <div class="proof-count">${t(`${checks.length} models · ${theoremCount} theorems`,`${checks.length} 個模型 · ${theoremCount} 條定理`)} · Lean ${android.lean}</div>
       </div>
       <div class="wave-figure" aria-hidden="true"><span>∀</span><span>λ</span><span>∃</span><b>Lean 4</b></div>
     </div>
-    <div class="wrap proofs">${checks.map(([img,title,text,ref,result])=>`
-      <section>
+    <nav class="wrap proof-jumps" aria-label="${t('Lean models','Lean 模型')}">
+      ${checks.map(([img,,,ref],i)=>`<a href="#${ref.split('.')[0]}">${icon(img)}${[t('Pattern delays','圖形錯誤等待'),t('Background lock','背景鎖定'),t('Recovery words','更換復原詞'),t('Sync decisions','同步決策')][i]}</a>`).join('')}
+    </nav>
+    <div class="wrap proofs">${checks.map(([img,title,text,ref,result])=>{
+      const model = ref.split('.')[0];
+      return `<section id="${model}">
         <div class="proof-icon">${icon(img)}</div>
-        <div><h2>${title}</h2><p>${text}</p></div>
-        <div class="result"><code>${ref}</code><p>${result}</p></div>
-      </section>`).join('')}
+        <div><h2>${title}</h2><p>${text}</p>${model==='SyncDecision'?example:''}</div>
+        <div class="result"><code>${ref}</code><p>${result}</p>${index(model)}</div>
+      </section>`;
+    }).join('')}
     </div>
     <div class="reading limits">
       <h2>${t('What the proofs assume','證明的前提與界限')}</h2>
+      <p>${t('The sync model requires fresh consent for a full load with risks if the session, vault revision, backup or warning list changes. The Android version reviewed here can compare again and still proceed with the earlier choice. This rule remains a specification for the app.',
+        '同步模型要求，整份載入有風險時，如果解鎖工作階段、保管庫版本、備份或警告清單改變，就要重新確認。這次查核的 Android 版本在重新比對後，仍可能沿用先前的選擇。這條規則目前是模型對 App 提出的要求。')}</p>
+      <p>${t('The sync proof compares saved timestamps. It does not check that both phones agree on the time. It covers platform entries and retained deletion records, excluding folder moves and deletion records that have expired.',
+        '同步證明按儲存的時間戳記比較，無法確認兩支手機的時鐘一致。範圍涵蓋平台項目及仍保留的刪除紀錄，資料夾移動和已過期的刪除紀錄都在範圍之外。')}</p>
       <p>${t('The models assume that encryption behaves as specified, saved state survives a restart and completed writes persist. They describe decisions at defined steps. Real hardware can fail during a write, and Android can delay a timer when it suspends an app.','模型假設加密按規格運作、已儲存的狀態在重啟後仍可取得，而且已完成的寫入能持久保存。模型描述的是特定步驟之間的決策。真實硬體可能在寫入途中故障，Android 暫停 App 時，也可能延後計時器執行。')}</p>
       <p>${t('These proofs cover the models. The cryptographic algorithms, the storage format, the device itself and the correspondence between the models and the app code still need separate testing and review. Clipboard and autofill behavior also depend on Android.','這些證明適用於模型。密碼演算法、儲存格式、裝置本身，以及 App 實作是否符合模型，仍需要分別測試與審查。剪貼簿與自動填入的行為也取決於 Android。')}</p>
-      <p>${t('I plan to publish the Lean source and instructions for checking the proofs. The names above identify the theorems in the current models.','我計畫公開 Lean 原始碼與驗證步驟。上方列出的名稱是目前模型中的定理名稱。')}</p>
+      <p><small>${t('The index includes helper theorems and worked examples. Each section names one representative theorem.','索引包含輔助定理和具體範例，每一區各選一條代表定理說明。')}<br>
+        Android ${android.version} · ${t('Source revision','原始碼版本')} <code>${android.commit.slice(0,12)}</code> · ${android.reviewed}</small></p>
       <a class="text-link" href="${section('security')}">${t('Back to security','回到安全設計')} ${icon('arrow')}</a>
     </div>`;
 }

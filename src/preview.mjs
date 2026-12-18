@@ -40,15 +40,26 @@ export const features = [
   { icon:'refresh', name:['Recovery words','更換復原詞'], view:'changeIntro', lesson:'rekey',
     title:['Lost your recovery words?','找不到復原詞了？'],
     text:['If you can still unlock and verify access to the original vault, you can create 24 new words and re-encrypt it on your phone. Make a fresh backup. Earlier backups still need the old words.','只要仍能解鎖原保管庫並再次通過驗證，就能在原手機產生 24 個新詞，重新加密保管庫。完成後請立即做一份新備份。舊備份仍需舊詞才能開啟。'],
-    link:['Practice replacing the 24 words','教學 · 更換 24 個復原詞'] }
+    link:['Practice replacing the 24 words','教學 · 更換 24 個復原詞'] },
+  { icon:'type', name:['Text size','字體大小'], view:'sizeSample', lesson:'size',
+    title:['Make logins easier to read.','帳號看得更清楚。'],
+    text:['Try all three text sizes here. In the app, choose Appearance → Text size. The account gets the full line. A date appears below it only when two entries share both a name and an account.','在這裡試試小、中、大三種字級。App 裡可到「外觀設定」調整。帳號能用整行寬度，只有平台名稱和帳號都相同時，才會在下方顯示建立日期。'],
+    link:['Adjust text size','教學 · 調整字體大小'] },
+  { icon:'shield', name:['Security settings','安全性設定'], view:'securitySample', lesson:'security',
+    title:['A second check before use.','看密碼前，再確認是你。'],
+    text:['High-security mode checks your identity before sensitive actions, even in an unlocked vault. Explore hidden patterns, screen protection and auto-lock in Security.','開啟高安全模式後，即使保管庫已解鎖，顯示或複製密碼前仍會再驗證身分。到「安全性」也能隱藏圖形軌跡、保護螢幕和設定自動鎖定。'],
+    link:['Explore Security','教學 · 安全性設定'] }
 ];
 
 export function featurePanel(t, feature, i, prefix) {
+  const sizes = feature.view==='sizeSample'?`<div class="size-picker" role="group" aria-label="${t('Try a text size in the preview','切換示意圖的字體大小')}" hidden>
+    ${['small','medium','large'].map((size,n)=>`<button type="button" data-size="${size}" aria-pressed="${n===2}">${[t('Small','小'),t('Medium','中'),t('Large','大')][n]}</button>`).join('')}
+  </div>`:'';
   return `<article class="preview" id="${prefix}-${i}" ${i ? 'hidden' : ''}>
     <div class="mock" aria-hidden="true">
       <div class="sv-ui sv-${feature.view}-view">${screen(t,feature.view)}</div>
     </div>
-    <div class="caption"><h3>${t(...feature.title)}</h3><p>${t(...feature.text)}</p>
+    <div class="caption"><h3>${t(...feature.title)}</h3>${sizes}<p>${t(...feature.text)}</p>
       <a class="text-link" href="${t('guide.html','guide.zh-Hant.html')}#${feature.lesson}">${t(...feature.link)} ${icon('arrow')}</a>
     </div>
   </article>`;

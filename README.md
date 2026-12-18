@@ -11,6 +11,31 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 - [About Jordan Lee](about.html) · [關於開發者](about.zh-Hant.html)
 - [Privacy Policy](privacy/en.html) · [Terms of Service](terms/en.html)
 
+## Android source revision
+
+官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），查核日期 2026-12-18。
+App source commit `d2fe01b5a909680f68fff04aa92a213686e6e011`.
+Use this full Git revision to compare updates, since multiple source changes can share one Android version number.
+
+| Area | Website | Android source to review |
+| --- | --- | --- |
+| Platform list and text size | [Preview](index.html#feature-8), [lesson](guide.html#size) | `vault_list_item.dart`, `settings_service.dart`, `main.dart` |
+| Unlock, protection, auto-lock and advanced options | [Preview](index.html#feature-9), [lesson](guide.html#security), [FAQ](index.html#high-security) | `settings_screen.dart`, `sensitive_gate.dart`, `security_defaults.dart`, `dashboard_screen.dart` |
+| Encrypted folder sync | [Comparison](compare.html), [sync model](verification.html#SyncDecision) | `folder_sync_service.dart`, `sync_offer_sheet.dart`, `dashboard_screen.dart` |
+| Lean 4.15.0 | [Theorem index](verification.html#Lockout) | `formal/SecureVaultFormal.lean` and its four imports |
+
+The [source record](src/source.mjs) lists the model declarations in source order. The counts include helper results and examples. The sync consent rule describes the model. Check the Android implementation separately before promising a fresh prompt if inputs change during a full load.
+
+For the next update, use an Android checkout with the reviewed revision in its Git history. Fetch the revision you want to review and use it in place of `HEAD` below if the checkout is on another commit. The optional checker reads files from Git without switching branches. It compares version and theorem names only. Check the Lean build and review behavior changes separately.
+
+```sh
+node src/check-source.mjs ../SecureVault
+base=$(node --input-type=module -e "import {android} from './src/source.mjs'; console.log(android.commit)")
+git -C ../SecureVault diff --stat "$base" HEAD -- pubspec.yaml lib android formal
+```
+
+Update the record and this description together after reviewing the diff. Run the optional checker again against the new revision, then rebuild the site. The date in `src/compare.mjs` tracks the last review of the competitor documentation.
+
 ## Editing and checking the website
 
 Use Node.js 18 or newer. Edit the bilingual templates under `src/` and the CSS and JavaScript files under `assets/`. Regenerate all ten pages and commit the output with the templates.
@@ -20,7 +45,7 @@ node src/build.mjs
 node src/check.mjs
 ```
 
-For local testing, serve this directory with `python3 -m http.server 3000 --bind 127.0.0.1`. Check both language choices, the mobile menu, feature previews, the six tutorials, and the direct policy links.
+For local testing, serve this directory with `python3 -m http.server 3000 --bind 127.0.0.1`. Check both language choices, the mobile menu, feature previews, the eight tutorials, and the direct policy links.
 
 ## Logo and key protection
 
@@ -36,7 +61,7 @@ The comparison pages support `#google`, `#bitwarden`, `#1password`, `#keepassdx`
 
 The home page and tutorials share the HTML illustrations in `src/screens.mjs` and `assets/screens.css`. Keep the sample entries fictional and recovery words masked. The illustrations use no input fields, clipboard, or authentication APIs.
 
-Edit the steps in `src/guide.mjs`. The links `#create`, `#password`, `#autofill`, `#backup`, [#reminders](guide.html#reminders) and [#rekey](guide.html#rekey) open a lesson. Adding a step number, as in [#backup-5](guide.html#backup-5), opens that step in either language. The pages also work as a continuous guide with JavaScript disabled.
+Edit the steps in `src/guide.mjs`. The links `#create`, `#password`, `#autofill`, `#backup`, `#reminders`, `#rekey`, [#size](guide.html#size) and [#security](guide.html#security) open a lesson. Adding a step number, as in [#backup-5](guide.html#backup-5), opens that step in either language. The pages also work as a continuous guide with JavaScript disabled.
 
 The course example starts at [multiple passwords](guide.html#password-7) and [encrypted photos](guide.html#password-12). Keep these links in sync with the homepage and comparison pages. Use low-risk examples. The app compresses photos and leaves gallery and cloud originals in place.
 

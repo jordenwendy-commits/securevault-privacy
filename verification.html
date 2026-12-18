@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Formal verification in Lean 4 – SecureVault | FaradayLab</title>
-  <meta name="description" content="See how Jordan Lee uses Lean 4 to check models of pattern delays, automatic locking, and recovery word changes.">
+  <meta name="description" content="Explore Lean 4 models of pattern delays, background locking, recovery word changes and sync decisions. Browse the theorem index and the limits of each proof.">
   <meta name="theme-color" content="#050a15">
   <link rel="icon" href="assets/orbit.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
@@ -51,35 +51,67 @@
       <div>
         <div class="eyebrow">Formal verification</div>
         <h1>What can<br>we prove?</h1>
-        <p>I use Lean 4, a proof assistant, to describe a few rules of SecureVault precisely and check what follows from them. Here are three questions those models answer.</p>
+        <p>I turn a question about the app into a mathematical model. Lean checks that each proof follows from the rules I wrote down. Explore four everyday questions and the theorems behind them.</p>
+        <div class="proof-count">4 models · 63 theorems · Lean 4.15.0</div>
       </div>
       <div class="wave-figure" aria-hidden="true"><span>∀</span><span>λ</span><span>∃</span><b>Lean 4</b></div>
     </div>
-    <div class="wrap proofs">
-      <section>
+    <nav class="wrap proof-jumps" aria-label="Lean models">
+      <a href="#Lockout"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg>Pattern delays</a><a href="#BackgroundLock"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg>Background lock</a><a href="#Rekey"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg>Recovery words</a><a href="#SyncDecision"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg>Sync decisions</a>
+    </nav>
+    <div class="wrap proofs"><section id="Lockout">
         <div class="proof-icon"><svg class="icon i-key" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="5.2"/><path d="M12 11 21 2m-5 5 3 3m0-6 3 3"/></svg></div>
         <div><h2>What happens after a wrong pattern?</h2><p>In the model, the first four mistakes have no delay. The fifth adds a 30-second wait. The delay doubles for each further mistake until it reaches one hour. Restarting the app preserves the counter. A correct pattern clears it.</p></div>
-        <div class="result"><code>Lockout.wait_monotone</code><p>Another failed attempt can never shorten the wait.</p></div>
-      </section>
-      <section>
+        <div class="result"><code>Lockout.wait_monotone</code><p>Another failed attempt can never shorten the wait.</p><details class="theorem-list">
+    <summary>Theorem index · 15 <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+    <ul><li><code>lockoutFor_def</code></li><li><code>double_succ</code></li><li><code>double_le_max</code></li><li><code>le_double</code></li><li><code>double_le_succ</code></li><li><code>free_tries</code></li><li><code>waits_after_free_tries</code></li><li><code>wait_at_most_an_hour</code></li><li><code>wait_never_shrinks</code></li><li><code>wait_monotone</code></li><li><code>wait_table</code></li><li><code>every_try_counts</code></li><li><code>try_saves_wait</code></li><li><code>clock_back_restarts_wait</code></li><li><code>success_clears</code></li></ul>
+  </details></div>
+      </section><section id="BackgroundLock">
         <div class="proof-icon"><svg class="icon i-lock" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10" width="15" height="11.5" rx="2.2"/><path d="M7.5 10V6.5a4.5 4.5 0 1 1 9 0V10m-4.5 4.4V17"/></svg></div>
         <div><h2>Can a vault stay open in the background?</h2><p>Every setting in the model has a background time limit. Even when the foreground idle timer is off, the background limit is 15 minutes. Once elapsed time reaches the limit, the model stays locked as time advances.</p></div>
-        <div class="result"><code>BackgroundLock.off_still_locks</code><p>With idle locking off, 900 seconds away is enough to lock the vault.</p></div>
-      </section>
-      <section>
+        <div class="result"><code>BackgroundLock.off_still_locks</code><p>With idle locking off, 900 seconds away is enough to lock the vault.</p><details class="theorem-list">
+    <summary>Theorem index · 6 <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+    <ul><li><code>limit_def</code></li><li><code>limit_positive</code></li><li><code>limit_bounded</code></li><li><code>off_still_locks</code></li><li><code>off_short_trip_stays_open</code></li><li><code>stays_locked</code></li></ul>
+  </details></div>
+      </section><section id="Rekey">
         <div class="proof-icon"><svg class="icon i-backup" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4 9a8.6 8.6 0 1 1-.5 5M12 7v5l3 2"/></svg></div>
         <div><h2>What if a recovery word change is interrupted?</h2><p>The model breaks the change into steps. It copies and seals the data under the new key, records progress, then replaces the old copies. It considers a stop between any two modeled steps.</p></div>
-        <div class="result"><code>Rekey.every_stop_is_recoverable</code><p>Either one key can open every data store, or unlocking with the new words can finish the change.</p></div>
+        <div class="result"><code>Rekey.every_stop_is_recoverable</code><p>Either one key can open every data store, or unlocking with the new words can finish the change.</p><details class="theorem-list">
+    <summary>Theorem index · 13 <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+    <ul><li><code>reseal_opens_with_new</code></li><li><code>reseal_old_key_fails</code></li><li><code>reseal_keeps_plain</code></li><li><code>reseal_keeps_empty</code></li><li><code>reseal_keeps_others</code></li><li><code>Each.keeps</code></li><li><code>step_keeps_inv</code></li><li><code>reach_keeps_inv</code></li><li><code>recover_new_finishes</code></li><li><code>recover_old_prepared</code></li><li><code>recover_old_replacing</code></li><li><code>recover_no_record</code></li><li><code>every_stop_is_recoverable</code></li></ul>
+  </details></div>
+      </section><section id="SyncDecision">
+        <div class="proof-icon"><svg class="icon i-refresh" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/></svg></div>
+        <div><h2>Could a deleted login reappear?</h2><p>Imagine you deleted a course login on phone A. Phone B’s backup still contains an older copy and a new shop login. While the deletion record is available, the model gives two different results.</p><dl class="sync-outcomes">
+    <div><dt>Merge</dt><dd>Add the shop login. Keep the course login deleted.</dd></div>
+    <div><dt>Load all</dt><dd>Both logins appear, including the deleted one.</dd></div>
+  </dl></div>
+        <div class="result"><code>SyncDecision.risk_iff_load_differs</code><p>The model flags exactly the entries whose visible result differs between a full load and a merge. Here, only the course login needs a warning.</p><details class="theorem-list">
+    <summary>Theorem index · 29 <svg class="icon i-plus" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+    <ul><li><code>merge_keeps_delete</code></li><li><code>merge_deleted_stays</code></li><li><code>merge_absent</code></li><li><code>risk_iff_load_differs</code></li><li><code>resurrect_is_risk</code></li><li><code>old_risk_le</code></li><li><code>old_risk_misses_only_restores</code></li><li><code>merge_twice</code></li><li><code>risk_not_absent</code></li><li><code>preview_covers_restored</code></li><li><code>mem_preview_iff</code></li><li><code>preview_empty_iff</code></li><li><code>mergeV_keeps_deletes</code></li><li><code>mergeV_twice</code></li><li><code>replace_needs_consent</code></li><li><code>changed_input_invalidates_consent</code></li><li><code>no_consent_no_replace</code></li><li><code>valid_consent_commits</code></li><li><code>no_risk_commits</code></li><li><code>cancel_preserves_vault</code></li><li><code>refused_replace_preserves</code></li><li><code>skip_keeps_vault</code></li><li><code>replaced_matches_preview</code></li><li><code>covers01</code></li><li><code>sync01_merge</code></li><li><code>old_rule_misses_restore</code></li><li><code>sync01_preview</code></li><li><code>sync01_needs_yes</code></li><li><code>sync01_yes_loads</code></li></ul>
+  </details></div>
       </section>
     </div>
     <div class="reading limits">
       <h2>What the proofs assume</h2>
+      <p>The sync model requires fresh consent for a full load with risks if the session, vault revision, backup or warning list changes. The Android version reviewed here can compare again and still proceed with the earlier choice. This rule remains a specification for the app.</p>
+      <p>The sync proof compares saved timestamps. It does not check that both phones agree on the time. It covers platform entries and retained deletion records, excluding folder moves and deletion records that have expired.</p>
       <p>The models assume that encryption behaves as specified, saved state survives a restart and completed writes persist. They describe decisions at defined steps. Real hardware can fail during a write, and Android can delay a timer when it suspends an app.</p>
       <p>These proofs cover the models. The cryptographic algorithms, the storage format, the device itself and the correspondence between the models and the app code still need separate testing and review. Clipboard and autofill behavior also depend on Android.</p>
-      <p>I plan to publish the Lean source and instructions for checking the proofs. The names above identify the theorems in the current models.</p>
+      <p><small>The index includes helper theorems and worked examples. Each section names one representative theorem.<br>
+        Android 1.1.0+4 · Source revision <code>d2fe01b5a909</code> · 2026-12-18</small></p>
       <a class="text-link" href="index.html#security">Back to security <svg class="icon i-arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h17m-7-7 7 7-7 7"/></svg></a>
     </div></main>

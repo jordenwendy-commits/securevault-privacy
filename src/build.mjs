@@ -7,6 +7,7 @@ import { compare } from './compare.mjs';
 import { verification, about } from './stories.mjs';
 import { logoStory } from './logo.mjs';
 import { safeStory } from './safe.mjs';
+import { models, theoremCount } from './source.mjs';
 
 const root = new URL('../', import.meta.url);
 const contact = 'securevault.faradaylab@gmail.com';
@@ -37,9 +38,9 @@ function pageShell(page, zh, render) {
   };
   const description = {
     compare:t('Compare SecureVault with Google Password Manager, Bitwarden, 1Password, KeePassDX and Enpass on Android. See reminders, recovery options, sync and pricing.','比較 SecureVault、Google 密碼管理工具、Bitwarden、1Password、KeePassDX 與 Enpass 在 Android 上的更新提醒、復原方式、同步與收費。'),
-    guide:t('Practice six Android tasks in SecureVault, including setting separate password reminders, changing your recovery phrase and restoring a backup.','透過六堂 Android 互動教學，練習建立保管庫、新增密碼、自動填入、備份與換機、分別設定更新提醒和更換復原詞。'),
+    guide:t('Practice eight Android tasks, including adjusting text size, using Security settings, setting reminders, changing recovery words and restoring a backup.','透過八堂 Android 互動教學，練習建立保管庫、新增密碼、自動填入、備份與換機、定期更新提醒、更換復原詞、調整字體大小和設定安全性。'),
     index:t('SecureVault encrypts passwords, PINs and photos offline on Android. FaradayLab never receives a copy of your vault. You choose where to store encrypted backups.','SecureVault 在 Android 手機上離線加密密碼、PIN 碼與照片。FaradayLab 不會收到你的保管庫副本，加密備份存在哪裡由你決定。'),
-    verification:t('See how Jordan Lee uses Lean 4 to check models of pattern delays, automatic locking, and recovery word changes.','了解 Jordan Lee 如何使用 Lean 4 驗證圖形解鎖等待時間、背景鎖定與更換復原詞的模型。'),
+    verification:t('Explore Lean 4 models of pattern delays, background locking, recovery word changes and sync decisions. Browse the theorem index and the limits of each proof.','探索 Lean 4 如何驗證圖形解鎖等待時間、背景鎖定、更換復原詞與同步決策。查看定理索引及證明範圍。'),
     about:t('Meet Jordan Lee, a wireless engineer in Taiwan, and discover how his interest in quantum information shapes his work on SecureVault.','認識來自臺灣的無線通訊工程師 Jordan Lee，了解他開發 SecureVault 的初衷與量子研究夢想。')
   };
   const pageHref = l => path(page,l);
@@ -137,7 +138,7 @@ function index({t, lang, zh}) {
     ['offline',t('Fully offline','完全離線'),t('No internet permission','無需網路權限')],
     ['lock','AES-256-GCM',t('Authenticated encryption','具完整性驗證的加密')],
     ['user',t('No account','免註冊'),t('No sign-up or tracking','無帳號、無追蹤')],
-    ['proof',t('Lean 4 proofs','Lean 4 證明'),t('Formally verified models','模型形式化驗證')]
+    ['proof',t('Lean 4 proofs','Lean 4 證明'),t(`${Object.keys(models).length} models · ${theoremCount} theorems`,`${Object.keys(models).length} 個模型 · ${theoremCount} 條定理`)]
   ];
   const keyFlow = [
     ['file', t('24 recovery words','24 個復原詞'),
@@ -166,6 +167,16 @@ function index({t, lang, zh}) {
         '上鎖時，SecureVault 會將 DEK 的主要副本覆寫為零，縮短金鑰留在記憶體裡的時間。如果作業系統或 SecureVault 自身的程序遭入侵，記憶體傾印仍可能暴露金鑰或暫存副本。'),
       t('<a href="https://source.android.com/docs/security/app-sandbox" referrerpolicy="no-referrer">How the Android app sandbox works</a>',
         '<a href="https://source.android.com/docs/security/app-sandbox?hl=zh-tw" referrerpolicy="no-referrer">閱讀 Android 官方的應用程式沙箱說明</a>')],
+    ['high-security','shield',t('Why verify again after I unlock?','保管庫已解鎖，為什麼還要驗證？'),
+      t('Imagine handing someone your phone to look at a photo while the vault is open. High-security mode adds a check before sensitive actions such as revealing or copying a password, autofill, opening photos or history and relaxing certain security settings.',
+        '假設你把手機借給朋友看照片，保管庫卻還開著。高安全模式會在顯示或複製密碼、自動填入、查看照片或歷史紀錄，以及調低部分安全設定前，再次確認身分。'),
+      t('New vaults created from scratch start with this mode on. Check your own status under Settings &amp; Backup → Security. You verify with a strong biometric if enabled, otherwise with your vault pattern. A successful check lasts up to 30 seconds. Locking the vault or sending the app to the background ends this period. <a href="guide.html#security">Explore Security settings</a>.',
+        '全新建立的保管庫預設開啟高安全模式。到「設定與備份 → 安全性」查看目前狀態。已啟用生物辨識時使用強式生物辨識，僅用圖形時則畫圖形。通過後 30 秒內免重複驗證。保管庫上鎖或 App 進入背景就會提前結束。<a href="guide.zh-Hant.html#security">練習安全性設定</a>。')],
+    ['fingerprint-change','fingerprint',t('What if I add or remove a fingerprint?','新增或刪除手機指紋會怎樣？'),
+      t('Android may invalidate the biometric key for this vault. Before changing fingerprints, keep a tested encrypted backup and the matching recovery words separately. If the app reports that fingerprints changed, it does not count that as a wrong pattern.',
+        'Android 可能會讓這個保管庫原本的生物辨識金鑰失效。變更指紋前，請先分開保存已測試的加密備份和對應的復原詞。App 顯示指紋設定變更時，不會將這次情況算成圖形錯誤。'),
+      t('If you see this warning while the vault is still open, go to Security → Pattern Lock and set up the pattern again. This also sets up fingerprint protection again. If the vault has locked and its biometric key is invalid, use the recovery phrase to restore access.',
+        '若看到提示時保管庫還開著，請到「安全性 → 圖形鎖」重新設定圖形，指紋保護會一起重新設定。如果保管庫已上鎖且生物辨識金鑰已失效，就需要用復原詞還原。')],
     ['encryption','lock', t('What does encryption protect?','加密能保護哪些資料？'),
       t('SecureVault uses AES-256-GCM for sensitive fields, photos and backup files. It generates a fresh random nonce for each encryption and checks the authentication tag before returning the content. The app has no account server and requests no internet permission in the Android release.','SecureVault 使用 AES-256-GCM 加密敏感欄位、照片與備份檔。每次加密都產生新的隨機初始值，解密時會先檢查驗證標籤。App 沒有帳號伺服器，Android 正式版也不要求網路權限。')],
     ['ecc','shield', t('Could breaking ECC expose my passwords?','如果 ECC 被破解，我的密碼會外洩嗎？'),
@@ -245,7 +256,7 @@ function index({t, lang, zh}) {
     <div class="section-lead">
       <div class="eyebrow">${t('Formal verification','形式化驗證')}</div>
       <h2>${t('What can we prove?','我們能證明什麼？')}</h2>
-      <p>${t('If your phone shuts down while you’re changing recovery words, can you still open your vault? Explore how I model interruptions and check recovery rules in Lean 4.','更換復原詞時，手機突然關機，還能再打開保管庫嗎？了解我如何用 Lean 4 建立模型，檢查中斷後的復原規則。')}</p>
+      <p>${t('Can an older backup bring back a deleted login? What if a recovery phrase change stops halfway? Explore four Lean models of sync, recovery, pattern delays and background locking.','舊備份會讓已刪除的帳號重新出現嗎？更換復原詞時突然關機怎麼辦？透過四個 Lean 模型，了解同步決策、復原詞更換、圖形錯誤等待與背景鎖定的規則。')}</p>
       <a class="text-link" href="${path('verification',zh)}">${t('Explore the proofs','探索形式化證明')} ${icon('arrow')}</a>
     </div>
   </section>

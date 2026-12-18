@@ -61,9 +61,9 @@
 .sv-confirmPattern-view .sv-target { margin:1.5em 0 }
 .sv-restored-view .sv-target { margin:1em }
 .sv-restored-view .sv-target .sv-item { margin:0 }
-.sv-changeSetting-view .sv-target,.sv-settingsSecurity-view .sv-target { margin-block:.45em }
-@media (min-width:721px) and (max-width:1160px) {
-  .guide-head .chapters { display:grid; grid-template-columns:repeat(3,1fr); gap:5px 12px }
+.sv-settings .sv-target { margin-block:.45em }
+@media (min-width:721px) {
+  .guide-head .chapters { display:grid; grid-template-columns:repeat(4,1fr); gap:5px 9px }
   .guide-head .chapters a { justify-content:center; padding:.55em .8em; border:1px solid var(--line) }
   .guide-head .chapters a[aria-current] { border-color:#245383 }
 }
