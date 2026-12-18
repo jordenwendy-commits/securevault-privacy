@@ -1,6 +1,5 @@
 // Inline line icons inherit text color and work even when opened locally.
 const shapes = {
-  verified: '<path d="m12 2 8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="m8 11 3 3 5-6"/>',
   type: '<path d="M3 8V5h11v3M8.5 5v14m-3 0h6m2-6v-2H21v2m-3.8-2v8m-2.2 0h4.4"/>',
   palette: '<path d="M20 14c-1.2 1.5-3.3 1.3-5.4 1.1-2-.2-2.9 1.5-2.1 3.1.9 1.8.4 3.5-2.2 3.3C5 21 2 17.2 2 12a10 10 0 0 1 20 0q-.1 1-2 2Z"/><path d="M6 12h.1M8 8h.1m4-2h.1m4 2h.1" stroke-width="2.6"/>',
   trail: '<path d="m5 8 7 9 7-9"/><circle cx="5" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="6" r="2"/>',

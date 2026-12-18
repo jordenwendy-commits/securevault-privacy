@@ -3,6 +3,8 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { android, models, theoremCount } from './source.mjs';
+import { messages } from './ui-text.mjs';
+import { labels } from './ui-labels.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const html = dir => readdirSync(dir).filter(name => name.endsWith('.html'));
@@ -27,6 +29,17 @@ for (const file of pages) {
     if (hash) assert(readFileSync(destination,'utf8').includes('id="' + hash + '"'), file + ' → ' + target);
   }
 }
+const template = readFileSync(join(root,'src/screens.mjs'),'utf8');
+const keys = [...new Set([...template.matchAll(/\bui\('(\w+)'/g)].map(m=>m[1]))].sort();
+assert.deepEqual(Object.keys(messages),keys,'Regenerate the Android label catalog');
+for (const [key,pair] of Object.entries(messages)) {
+  assert(pair.length===2 && pair.every(s=>typeof s==='string' && s.trim()),'Missing translation for '+key);
+  const slots = s => (s.match(/\{\w+\}/g)||[]).sort();
+  assert.deepEqual(slots(pair[0]),slots(pair[1]),'Mismatched placeholders for '+key);
+}
+for (const weight of ['Regular','Medium','Bold']) {
+  assert(existsSync(join(root,'assets','roboto-'+weight+'.woff')), 'Missing local Roboto '+weight);
+}
 // Check that lesson shortcuts, progress links and phone highlights stay in sync.
 let sharedSteps;
 for (const suffix of ['', '.zh-Hant']) {
@@ -34,6 +47,16 @@ for (const suffix of ['', '.zh-Hant']) {
   const sections = [...guide.matchAll(/<section id="([^"]+)" class="walk[^>]+>([\s\S]*?)<\/section>/g)];
   const ids = sections.map(([,id])=>id);
   const views = new Map(sections.map(([,id,step])=>[id,step]));
+  const ui = labels(suffix?(_,zh)=>zh:en=>en);
+  for (const [step,label,values] of [
+    ['create-5','verificationProgress'], ['create-6','drawPatternFirst',{count:4}],
+    ['password-2','iconFromPhotos'], ['password-9','identityField'], ['password-13','photosTitle'],
+    ['autofill-5','autofill_fill_with_app'], ['backup-2','backupFolderChoose'],
+    ['rekey-3','changeWordsIntro'], ['rekey-8','changeWordsDone'],
+    ['rekey-11','backupFolderChange'], ['rekey-12','backupFolderComplete'],
+    ['security-5','rootBlockSubtitle']
+  ]) assert(views.get(step)?.includes(ui(label,values)),'Check Android '+label+' on '+step);
+  assert.equal((guide.match(/class="hint-toggle" aria-pressed="true" hidden/g)||[]).length,ids.length-1);
   assert(views.get('password-7')?.includes('sv-editCourse-view'), 'Check the multiple-password tutorial link');
   assert(views.get('password-12')?.includes('sv-photoAdd-view'), 'Check the photo tutorial link');
   assert(views.get('password-12').includes('<a href="#autofill">'), 'Keep the optional photo lesson skippable');
@@ -130,5 +153,5 @@ for (const [name,lang] of [['index.html','en'], ['index.zh-Hant.html','zh-Hant']
 }
 console.log('Checked links, anchors and policy text across ' + pages.length + ' pages.');
 const readme = readFileSync(join(root,'README.md'),'utf8');
-assert(readme.includes(android.commit) && readme.includes(android.version), 'Update the source revision in README.md');
+assert([android.commit,android.uiCommit,android.version].every(s=>readme.includes(s)), 'Update the source revisions in README.md');
 console.log('Checked the Android revision and ' + theoremCount + ' theorem names in both languages.');

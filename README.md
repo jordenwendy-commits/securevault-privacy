@@ -14,8 +14,13 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 ## Android source revision
 
 官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），查核日期 2026-12-18。
-App source commit `d2fe01b5a909680f68fff04aa92a213686e6e011`.
-Use this full Git revision to compare updates, since multiple source changes can share one Android version number.
+
+| Scope | SecureVault source commit |
+| --- | --- |
+| Android screen simulations and localized labels (`android.uiCommit`) | `2931b30599a6f59dcb85bdb6940d30776e7f1409` |
+| Product descriptions and Lean index (`android.commit`) | `d2fe01b5a909680f68fff04aa92a213686e6e011` |
+
+Use both full revisions to compare updates. Multiple source changes can share one Android version number.
 
 | Area | Website | Android source to review |
 | --- | --- | --- |
@@ -26,12 +31,14 @@ Use this full Git revision to compare updates, since multiple source changes can
 
 The [source record](src/source.mjs) lists the model declarations in source order. The counts include helper results and examples. The sync consent rule describes the model. Check the Android implementation separately before promising a fresh prompt if inputs change during a full load.
 
-For the next update, use an Android checkout with the reviewed revision in its Git history. Fetch the revision you want to review and use it in place of `HEAD` below if the checkout is on another commit. The optional checker reads files from Git without switching branches. It compares version and theorem names only. Check the Lean build and review behavior changes separately.
+For the next update, use an Android checkout with both revisions in its Git history. Fetch the revision you want to review and use it in place of `HEAD` below if the checkout is on another commit. The optional checker reads files from Git without switching branches. It compares versions, localized labels and theorem names. Check the Lean build and review behavior changes separately.
 
 ```sh
 node src/check-source.mjs ../SecureVault
 base=$(node --input-type=module -e "import {android} from './src/source.mjs'; console.log(android.commit)")
 git -C ../SecureVault diff --stat "$base" HEAD -- pubspec.yaml lib android formal
+ui=$(node --input-type=module -e "import {android} from './src/source.mjs'; console.log(android.uiCommit)")
+git -C ../SecureVault diff --stat "$ui" HEAD -- lib android/app/src/main/res
 ```
 
 Update the record and this description together after reviewing the diff. Run the optional checker again against the new revision, then rebuild the site. The date in `src/compare.mjs` tracks the last review of the competitor documentation.
@@ -61,6 +68,18 @@ The comparison pages support `#google`, `#bitwarden`, `#1password`, `#keepassdx`
 
 The home page and tutorials share the HTML illustrations in `src/screens.mjs` and `assets/screens.css`. Keep the sample entries fictional and recovery words masked. The illustrations use no input fields, clipboard, or authentication APIs.
 
+Turn off **Hints** (操作提示) to compare the phone with the Android UI without the blue highlights. Each step represents a particular scroll position and example state. Android system dialogs, Chrome, the file picker, font fallback and line wrapping vary by device. The backup lesson shows the encrypted `.svbackup` workflow.
+
+To refresh the Android labels, review widget changes and set `android.uiCommit` in [the source record](src/source.mjs). Reference each localized string in `src/screens.mjs` with a literal key such as `ui('backupFolderChange')`. The checker extracts only referenced labels from the English and Chinese ARB resources and Android Autofill XML. Review the generated diff, including placeholders, and compare the rendered controls, layout and states with the app before publishing.
+
+```sh
+node src/check-source.mjs ../SecureVault --write-labels
+git diff -- src/ui-text.mjs
+node src/check-source.mjs ../SecureVault
+node src/build.mjs
+node src/check.mjs
+```
+
 Edit the steps in `src/guide.mjs`. The links `#create`, `#password`, `#autofill`, `#backup`, `#reminders`, `#rekey`, [#size](guide.html#size) and [#security](guide.html#security) open a lesson. Adding a step number, as in [#backup-5](guide.html#backup-5), opens that step in either language. The pages also work as a continuous guide with JavaScript disabled.
 
 The course example starts at [multiple passwords](guide.html#password-7) and [encrypted photos](guide.html#password-12). Keep these links in sync with the homepage and comparison pages. Use low-risk examples. The app compresses photos and leaves gallery and cloud originals in place.
@@ -69,6 +88,14 @@ The course example starts at [multiple passwords](guide.html#password-7) and [en
 
 The original [public root](https://jordenwendy-commits.github.io/securevault-privacy/) includes the full English privacy policy at [#privacy](https://jordenwendy-commits.github.io/securevault-privacy/#privacy). The Traditional Chinese home page includes the corresponding policy. The 13 language files in each of `privacy/` and `terms/` retain their URLs. To update legal copy, refresh those files from the app and run the build command to update both home pages.
 
-Manrope is distributed under the [SIL Open Font License](assets/OFL.txt). The phone illustration uses fictitious sample entries. Service marks belong to their respective owners.
+## Fonts and icons
+
+The simulations use assets from the [Flutter font archive](https://storage.googleapis.com/flutter_infra_release/flutter/fonts/3012db47f3130e62f7cc0beabff968a33cbec8d8/fonts.zip).
+
+- Google Material Icons, [Creative Commons Attribution 4.0](assets/MaterialIcons_LICENSE.txt). Selected Flutter icon glyphs were converted to inline SVG paths in [material.mjs](src/material.mjs).
+- Roboto, copyright 2011 Google Inc. All Rights Reserved. Regular, Medium and Bold were subset for Latin text and converted to WOFF under the [Apache License 2.0](assets/Roboto_LICENSE.txt).
+- Manrope is distributed under the [SIL Open Font License](assets/OFL.txt).
+
+Service marks belong to their respective owners.
 
 Contact [FaradayLab](mailto:securevault.faradaylab@gmail.com).

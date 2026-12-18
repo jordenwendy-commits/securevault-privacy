@@ -54,7 +54,7 @@ function lessons(t) {
         t('An alias and a color can help you tell personal and work accounts apart.',
           '同一個平台有好幾個帳號時，可以加上「個人」或「工作」等別名，再選不同的顏色。')],
       ['dice',t('Find the dice icon','找到密碼欄位旁的骰子'),
-        t('Scroll to <b>Secure fields</b>. Give the password a name. Enter an existing password directly, or tap the dice beside <b>Password Content</b> to generate a new one.',
+        t('Scroll to <b>SECURE FIELDS</b>. Give the password a name. Enter an existing password directly, or tap the dice beside <b>Password Content</b> to generate a new one.',
           '往下滑到「<b>安全欄位</b>」，填入密碼名稱。已有密碼可直接輸入，想產生新密碼就點「<b>密碼內容</b>」右邊的骰子。'),
         t('Generating a password does not change it on the website. For an existing account, also change the password on the service itself.',
           '在保管庫裡產生新密碼不會改到網站的密碼。若要更換現有帳號的密碼，也要到該網站完成變更。')],
@@ -79,13 +79,13 @@ function lessons(t) {
         t('Keep the three credentials in one entry. Give each its own name so you know which to use.',
           '三組密碼可以放在同一筆資料中，依用途分別命名。下次只要搜尋一次平台名稱。')],
       ['moreFields',t('Add a separate field','新增獨立欄位'),
-        t('Scroll to <b>Secure fields</b> and tap <b>Add Field</b>. Leave the existing website password and PIN in place.',
+        t('Scroll to <b>SECURE FIELDS</b> and tap <b>Add Field</b>. Leave the existing website password and PIN in place.',
           '往下滑到「<b>安全欄位</b>」，點「<b>新增欄位</b>」。保留原來的網站登入密碼與練習區 PIN。'),
         t('If you are changing just the website password, edit that field instead.',
           '如果只是更新原本的登入密碼，直接修改該欄位即可。')],
       ['fieldMenu',t('Choose a field type','選擇欄位類型'),
         t('Tap <b>Add Password</b> for the PDF. For a numeric code like the practice PIN, use <b>Add PIN</b>.',
-          '講義 PDF 的密碼請選「<b>新增密碼</b>」。如果要存的是純數字的練習區 PIN，則選「<b>新增 PIN 碼</b>」。'),
+          '講義 PDF 的密碼請選「<b>新增密碼 (Password)</b>」。如果要存的是純數字的練習區 PIN，則選「<b>新增 PIN 碼</b>」。'),
         t('When you set a PIN yourself, the PIN generator lets you choose 4–12 digits. Follow the service’s length requirement.',
           '需要自己設定 PIN 時，PIN 碼產生器可選 4–12 位數字。請依服務規定選擇長度。')],
       ['saveField',t('Name the new password','依用途命名密碼'),
@@ -116,7 +116,7 @@ function lessons(t) {
         t('Autofill needs Android 8 or later. This guide uses a fictional site called Example Shop.',
           '自動填入需要 Android 8 以上版本。以下使用虛構的購物網站 Example Shop 示範。')],
       ['autofill',t('Find Autofill','找到自動填入'),
-        t('Open <b>Security</b>. Under Advanced, tap <b>Autofill</b> to open Android’s service picker.',
+        t('Open <b>SECURITY</b>. Under Advanced, tap <b>Autofill</b> to open Android’s service picker.',
           '進入「<b>安全性</b>」，在「進階」下點「<b>自動填入</b>」，開啟 Android 的服務選擇畫面。'),
         t('If SecureVault is already selected, skip to the browser or sign-in step.',
           '若已設定 SecureVault 為自動填入服務，可直接跳到瀏覽器設定或登入步驟。')],
@@ -155,8 +155,8 @@ function lessons(t) {
       ['backup',t('Back up on your old phone','先在舊手機備份'),
         t('In the vault, tap the gear to open <b>Settings &amp; Backup</b>. Under Data Management, tap <b>Backup folder</b>.',
           '在舊手機的保管庫點右上角齒輪，進入「<b>設定與備份</b>」。在「資料管理」點「<b>備份資料夾</b>」。'),
-        t('You need both the encrypted file and its 24 words. Already have both? <a href="#backup-5">Start on your new phone</a>.',
-          '換機需要加密備份檔和對應的 24 個復原詞。兩者都準備好了，可以直接<a href="#backup-5">從新手機開始</a>。')],
+        t('You need the encrypted .svbackup file and its 24 words. Already have both? <a href="#backup-5">Start on your new phone</a>.',
+          '換機需要 .svbackup 加密備份檔和對應的 24 個復原詞。兩者都準備好了，可以直接<a href="#backup-5">從新手機開始</a>。')],
       ['elsewhere',t('Choose where to save','選擇備份到其他位置'),
         t('For a copy in Google Drive, tap <b>Back up elsewhere</b>. This opens Android’s save screen, even if Drive is missing from the folder list.',
           '想存到 Google 雲端硬碟，請點「<b>備份到其他位置</b>」，開啟 Android 的儲存畫面。即使「選擇資料夾」裡沒有 Drive，也可以走這條路徑。'),
@@ -242,7 +242,7 @@ function lessons(t) {
     ]},
     {id:'rekey', title:t('Change words','更換復原詞'), steps:[
       ['settingsSecurity',t('Lost your 24 words?','找不到 24 個復原詞？'),
-        t('Keep the original phone and its app data. If you can still unlock the original vault, tap the gear and choose <b>Security</b> in Settings &amp; Backup.',
+        t('Keep the original phone and its app data. If you can still unlock the original vault, tap the gear and choose <b>SECURITY</b> in Settings &amp; Backup.',
           '請保留原手機和 App 資料。若仍能解鎖原保管庫，點右上角齒輪，在「設定與備份」中選「<b>安全性</b>」。'),
         t('A phone screen lock alone is insufficient. Do not reset or uninstall the app. New words cannot open an old backup.',
           '只解開手機螢幕鎖還不夠。請勿重設或解除安裝 App。若只剩舊備份，新詞無法開啟它。')],
@@ -297,8 +297,8 @@ function lessons(t) {
         t('Keep a copy away from your phone in case the device is lost or damaged.',
           '請在這支手機以外的地方保留一份備份，以免手機遺失或損壞。')],
       ['backupChecked',t('Check the new copy','確認新備份已完成'),
-        t('Check the backup time and the new <b>.svbackup</b> file in the folder. If it syncs to the cloud, check the upload too. Keep the matching new words offline and separate.',
-          '確認上次備份時間和資料夾裡新增的 <b>.svbackup</b> 檔。若有同步到雲端，也請確認上傳完成。對應的新詞要離線分開保管。'),
+        t('Look for <b>Backup saved and checked</b>. Check the timestamp and the new .svbackup file. If it syncs to the cloud, check the upload too. Keep the matching new words offline and separate.',
+          '看到「<b>備份已儲存並確認無誤</b>」後，檢查上次備份時間和新增的 .svbackup 檔。若有同步到雲端，也請確認上傳完成。對應的新詞要離線分開保管。'),
         t('To test a restore, use a separate device. Keep the original vault intact. <a href="#backup-5">Review the restore steps</a>.',
           '若要測試還原，請用另一台裝置，保留原保管庫。<a href="#backup-5">複習換機還原步驟</a>。')]
     ]},
@@ -308,7 +308,7 @@ function lessons(t) {
           '解鎖保管庫，點搜尋旁的「<b>齒輪</b>」。你可以單獨放大 SecureVault 裡的文字，其他 App 的字級維持原樣。'),
         t('The example starts at Small, the original size.','範例從預設的「小」開始，這是原來的字體大小。')],
       ['sizeSetting',t('Find Text size','找到字體大小'),
-        t('Scroll to <b>Appearance</b>. Tap <b>Text size</b> below Theme. The row shows your current choice.',
+        t('Scroll to <b>APPEARANCE</b>. Tap <b>Text size</b> below Theme. The row shows your current choice.',
           '在「<b>外觀設定</b>」找到「主題」下方的「<b>字體大小</b>」。這一列也會顯示你現在的選擇。'),
         t('The app scales text on top of your phone’s current text size.',
           'SecureVault 會以手機目前的文字大小為基準，再套用你的選擇。')],
@@ -325,7 +325,7 @@ function lessons(t) {
     ]},
     {id:'security',title:t('Security','安全性設定'),steps:[
       ['settingsSecurity',t('Check your security status','先看目前的安全狀態'),
-        t('Tap the gear in the vault. Below Language, open <b>Security</b>. Its subtitle shows your unlock method and whether high-security mode is on.',
+        t('Tap the gear in the vault. Below Language, open <b>SECURITY</b>. Its subtitle shows your unlock method and whether high-security mode is on.',
           '在保管庫點齒輪，捲到「語言」下方的「<b>安全性</b>」。這一列會列出目前的解鎖方式，以及高安全模式是否開啟。'),
         t('The example uses a pattern plus fingerprint. Your options depend on your phone.',
           '範例顯示「圖形＋指紋、高安全模式開」。可用的生物辨識方式依手機而定。')],
@@ -340,8 +340,8 @@ function lessons(t) {
         t('Use your strong biometric if enabled, otherwise your pattern. A successful check lasts up to 30 seconds. Locking the vault or leaving the app ends it early.',
           '已開啟生物辨識時用強式生物辨識，僅用圖形時則畫圖形。通過後 30 秒內免重複驗證。上鎖或切到背景就會提前結束。')],
       ['screenGuard',t('Protect the screen','保護螢幕上的內容'),
-        t('Check <b>Secure Screen</b> to block screenshots and recent app thumbnails. <b>Blur when app not active</b> obscures the vault when you switch away or the app loses focus.',
-          '確認「<b>螢幕安全</b>」已開啟，讓 Android 阻擋截圖與最近使用的 App 縮圖預覽。「<b>背景時模糊畫面</b>」會在切到背景或失去焦點時遮住保管庫內容。'),
+        t('Check <b>Secure Screen (block screenshots)</b> to block screenshots and recent app thumbnails. <b>Blur when app not active</b> obscures the vault when you switch away or the app loses focus.',
+          '確認「<b>螢幕安全 (禁止截圖)</b>」已開啟，讓 Android 阻擋截圖與最近使用的 App 縮圖預覽。「<b>背景時模糊畫面</b>」會在切到背景或失去焦點時遮住保管庫內容。'),
         t('Blurring hides the display. Use Auto-lock to control how long the vault stays unlocked.',
           '模糊畫面只會遮住內容。保管庫何時上鎖，要另外設定「自動鎖定」。')],
       ['rootGuard',t('Read the device check','確認裝置檢查結果'),
@@ -371,7 +371,7 @@ export function guide({t}) {
     ({chapter,i,id:idFor(chapter,i),view,title,body,tip})));
   return `<div class="guide-head wrap">
     <h1>${t('User guide','使用教學')}</h1>
-    <small>${t('Tap the blue outline to practice','點藍框練習，無需輸入資料')}</small>
+    <small>${t('Simulated screens · No typing','畫面模擬，無需輸入資料')}</small>
     <nav class="chapters" aria-label="${t('Tutorials','教學主題')}">
     ${chapters.map((c,i)=>`<a href="#${c.id}"><span>${number(i+1)}</span>${c.title}</a>`).join('')}
     </nav>
@@ -396,12 +396,13 @@ export function guide({t}) {
         <div class="guide-actions">
           <div class="step-count">${t('Step','步驟')} ${number(i+1)} <span>/ ${number(count)}</span>
             <div class="segments">${chapter.steps.map((s,j)=>`<a href="#${idFor(chapter,j)}" ${j===i?'aria-current="step"':''} title="${s[1]}" aria-label="${j+1}. ${s[1]}"></a>`).join('')}</div>
+${last?'':`<button type="button" class="hint-toggle" aria-pressed="true" hidden>${t('Hints','操作提示')}<i aria-hidden="true"></i></button>`}
           </div>
           <div class="ctas">
             <a class="button secondary" href="${n?'#'+steps[n-1].id:t('index.html','index.zh-Hant.html')}">${icon('arrow')} ${previous}</a>
             <a class="button primary" href="#${next.id}">${nextText} ${icon(last?'backup':'arrow')}</a>
           </div>
-          <small>${icon('lock')}${last?t('Practice complete. No data was changed.','示範結束，沒有變更任何資料。'):t('Tap the blue outline to practice. No typing required.','點手機畫面中的藍框練習，無需輸入任何資料。')}</small>
+          <small>${icon('lock')}${last?t('Practice complete. No data was changed.','示範結束，沒有變更任何資料。'):t('Simulated screen. Tap the blue outline to practice. No typing required.','模擬畫面，點藍框或按下一步即可練習，無需輸入任何資料。')}</small>
         </div>
       </section>`;
     }).join('\n')}

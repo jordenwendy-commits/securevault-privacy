@@ -45,6 +45,15 @@
 .sv-target { pointer-events:auto; display:block; position:relative; border-radius:.7em; outline:.17em solid #0674f9; outline-offset:.18em; box-shadow:0 0 0 .19em white,0 0 0 .62em #1286ff23; cursor:pointer; z-index:1 }
 .sv-target::after { content:""; position:absolute; width:.92em; height:.92em; border-radius:50%; top:-.65em; right:-.62em; background:#0083ff; border:.16em solid white; box-shadow:0 0 0 .38em #0083ff45 }
 .sv-target:hover { outline-color:#062c82 }
+.hint-toggle { display:flex; align-items:center; gap:.52em; font-size:.85rem; color:var(--muted); min-height:36px; padding-inline:.5em }
+.hint-toggle i { width:2.3em; height:1.25em; border-radius:2em; padding:.2em; background:#4e5e77 }
+.hint-toggle i::after { content:""; display:block; width:.85em; height:.85em; border-radius:50%; background:white }
+.hint-toggle[aria-pressed=true] { color:var(--sky) }
+.hint-toggle[aria-pressed=true] i { background:var(--sky) }
+.hint-toggle[aria-pressed=true] i::after { margin-left:auto; background:#05294a }
+.hints-off .sv-target { outline:0; box-shadow:none }
+.hints-off .sv-target::after { display:none }
+.hints-off .guide-actions small { visibility:hidden }
 .sv-toolbar .sv-target,.sv-field .sv-target { border-radius:.22em }
 .sv-toolbar .sv-target::before,.sv-field .sv-target::before,.sv-save-view .sv-target::before { content:""; position:absolute; inset:-.62em }
 .sv-card>.sv-target { margin-top:1em }
@@ -52,7 +61,7 @@
 .sv-picker-view .sv-target,.sv-check-view .sv-target,.sv-file-view .sv-target,.sv-chrome-view .sv-target { margin:1em }
 .sv-picker-view .sv-target .sv-item { margin:0 }
 .sv-autofill-view .sv-target,.sv-service-view .sv-target { margin-top:.8em }
-.sv-backup .sv-target { width:fit-content; border-radius:3em; margin-block:1em }
+.sv-backup .sv-target { width:fit-content; border-radius:3em; margin-block:.8em }
 .sv-filename .sv-target { flex:none }
 .sv-prompt-view .sv-target { border-radius:4em }
 .sv-save-view .sv-target { padding-inline:.25em }

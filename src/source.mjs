@@ -2,6 +2,8 @@
 export const android = {
   version: '1.1.0+4',
   commit: 'd2fe01b5a909680f68fff04aa92a213686e6e011',
+  // Android screens and localized text can be checked independently of the formal models.
+  uiCommit: '2931b30599a6f59dcb85bdb6940d30776e7f1409',
   reviewed: '2026-12-18',
   lean: '4.15.0'
 };
