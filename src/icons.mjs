@@ -1,5 +1,12 @@
 // Inline line icons inherit text color and work even when opened locally.
 const shapes = {
+  verified: '<path d="m12 2 8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="m8 11 3 3 5-6"/>',
+  type: '<path d="M3 8V5h11v3M8.5 5v14m-3 0h6m2-6v-2H21v2m-3.8-2v8m-2.2 0h4.4"/>',
+  palette: '<path d="M20 14c-1.2 1.5-3.3 1.3-5.4 1.1-2-.2-2.9 1.5-2.1 3.1.9 1.8.4 3.5-2.2 3.3C5 21 2 17.2 2 12a10 10 0 0 1 20 0q-.1 1-2 2Z"/><path d="M6 12h.1M8 8h.1m4-2h.1m4 2h.1" stroke-width="2.6"/>',
+  trail: '<path d="m5 8 7 9 7-9"/><circle cx="5" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="19" cy="6" r="2"/>',
+  hidden: '<path d="m3 3 18 18M9 5.5a9 9 0 0 1 3-.5c7 0 10 7 10 7s-.9 2-3 4M6.5 6.5C3.5 8.7 2 12 2 12s3 7 10 7a10 10 0 0 0 5.5-1.5M10 10a3 3 0 0 0 4 4"/>',
+  timer: '<circle cx="12" cy="14" r="8"/><path d="M12 10v4m-2-12h4m4 6 2-2"/>',
+  blur: '<path stroke-dasharray=".2 4.8" stroke-width="2.9" d="M7 3h11M2 8h21M2 13h21M2 18h21M7 22h11"/>',
   pause: '<circle cx="12" cy="12" r="9.8"/><path d="M9.5 8v8m5-8v8" stroke-width="2.6"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>',
   refresh: '<path d="M20 5v5h-5M4 19v-5h5M20 10a8.3 8.3 0 0 0-15-3M4 14a8.3 8.3 0 0 0 15 3"/>',

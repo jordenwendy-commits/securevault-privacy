@@ -54,6 +54,24 @@ for (const button of buttons) {
 }
 
 if (document.body.classList.contains('index')) {
+  const picker = document.querySelector('.size-picker');
+  const sample = document.querySelector('.sv-sizeSample-view');
+  picker.hidden = false;
+  for (const option of picker.children) {
+    option.addEventListener('click', () => {
+      sample.dataset.size = option.dataset.size;
+      for (const button of picker.children) button.setAttribute('aria-pressed',String(button===option));
+    });
+  }
+  // Make a specific preview shareable and preserve it when changing languages.
+  function showFeature() {
+    const tab = [...buttons].find(button => '#' + button.getAttribute('aria-controls') === location.hash);
+    if (!tab) return;
+    tab.click();
+    document.getElementById(tab.getAttribute('aria-controls')).scrollIntoView({block:'center',behavior:'instant'});
+  }
+  showFeature();
+  window.addEventListener('hashchange',showFeature);
   const links = [...document.querySelectorAll('.topbar [data-page]')].filter(link => document.getElementById(link.dataset.page));
   const sections = links.map(link => document.getElementById(link.dataset.page));
   let current;

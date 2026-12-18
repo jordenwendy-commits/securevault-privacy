@@ -45,8 +45,9 @@ export function screen(t, name, highlight=false) {
   const secure = t('SECURE FIELDS','安全欄位');
   const mask = '••••••••••••';
   const empty = `<div class="sv-empty">${icon('folder')}${t('Vault is empty<br>Tap + below to add','保管庫是空的<br>點擊右下角 + 新增')}${call(add,'green')}</div>`;
-  const board = (count=3) => `<div class="sv-toolbar">${logo}<b>SecureVault</b>${icon('search')}
-    ${target(icon('gear'),name==='gear')}${icon('more')}</div>
+  const toolbar = `<div class="sv-toolbar">${logo}<b>SecureVault</b>${icon('search')}
+    ${target(icon('gear'),name==='gear' || name==='largeList')}${icon('more')}</div>`;
+  const board = (count=3) => `${toolbar}
     ${count ? repeat(count,i=>target(item(i),name==='restored' && i===0)) : empty}
     <div class="sv-add">${target(call(add),name==='add')}</div>`;
   const card = html => `<div class="sv-onboard"><div class="sv-card">${html}</div></div>`;
@@ -66,11 +67,49 @@ export function screen(t, name, highlight=false) {
   const security = t('Security','安全性');
   const change = t('Change recovery phrase','更換復原詞');
   const changeDescription = t('Get 24 new words and seal the vault again inside the app','產生新的 24 個字，並在 App 內重新加密保管庫');
-  const securityPage = () => bar(security)+
-    group(t('Auto-lock','自動鎖定'),row('backup',t('Auto-lock timeout','自動鎖定時間'),t('1 minute','1 分鐘'),toggle))+
-    group(t('Advanced','進階'),
-      target(row('key',fill,t('Tap to choose an autofill service','點這裡選擇自動填入服務'),icon('chevron')),name==='autofill')+
+  const sizeLabel = t('Text size','字體大小');
+  const sizes = [t('Small','小'),t('Medium','中'),t('Large','大')];
+  const value = label => `<span class="sv-value">${label}</span>${icon('chevron')}`;
+  const option = (img,label,current) => row(img,label,current,value(current));
+  const settingsPage = () => settings+`<div class="sv-settings">
+${name==='backup'?group(t('DATA MANAGEMENT','資料管理'),
+      target(row('folder',folder,t('Encrypted backups to your folder or another place','把加密備份存到你選的資料夾或其他位置'),icon('chevron')))+
+      row('down',t('Import Backup','匯入備份'),t('Load an encrypted .svbackup file','載入 .svbackup 加密備份檔'),icon('chevron'))):''}
+    ${group(t('APPEARANCE','外觀設定'),
+      option('palette',t('Theme','主題'),t('Follow System','跟隨系統'))+
+      target(option('type',sizeLabel,sizes[0]),name==='sizeSetting'))}
+    ${group(t('Language','語言'),option('globe',t('Change Language','變更語言'),t('English','繁體中文')))}
+${name==='backup'?'':group(security,target(row('shield',security,t('Pattern + fingerprint, high-security mode on','圖形＋指紋、高安全模式開'),icon('chevron')),name==='settingsSecurity'))}
+  </div>`;
+  // Each view shows the relevant stretch of the same scrollable Security page.
+  function securityPage() {
+    const unlock = group(t('Unlock','解鎖方式'),
+      row('trail',t('Pattern Lock','圖形鎖'),t('Pattern set','已設定'),value(t('Change','變更')))+
+      row('fingerprint',t('Biometric Unlock','生物辨識解鎖'),t('Use fingerprint/face after pattern','圖形解鎖後使用指紋或臉部辨識'),toggle)+
+      target(row('hidden',t('Hide pattern while unlocking','解鎖時隱藏圖形軌跡'),
+        t('No line or lit dots while you draw. You still feel a light tap for each dot.','畫圖形時不顯示連線，點也不會亮起。每連到一個點仍會輕震一下。'),'<i class="sv-toggle off"></i>'),name==='unlockOptions'));
+    const high = row('shield',t('High-security mode','高安全模式'),
+      t('Verify again for passwords, autofill, history, photos and security settings. No repeat check for 30 seconds.',
+        '顯示或複製密碼、自動填入、歷史紀錄、照片，以及更改安全設定前，會再驗證一次指紋（或圖形）。30 秒內不會再問。'),toggle);
+    const secureScreen = row('lock',t('Secure Screen (block screenshots)','螢幕安全 (禁止截圖)'),
+      t('Block screenshots and recent app previews.','使用系統安全機制禁止截圖與最近任務縮圖預覽'),toggle);
+    const display = secureScreen+row('blur',t('Blur when app not active','背景時模糊畫面'),
+        t('Blur vault content in the background or when the app loses focus.','當應用程式進入背景或失去焦點時自動模糊保管庫內容'),toggle);
+    const root = row('verified',t('Block unlock on rooted devices','root 裝置禁止解鎖'),
+      t('No signs of root found.<br>Block unlock if root is detected.','沒有偵測到 root。<br>偵測到 root 時，保管庫不會解鎖。'),toggle);
+    const protection = group(t('Protection','保護'),
+      target(high,name==='highMode')+target(display,name==='screenGuard')+target(root,name==='rootGuard'));
+    const timeout = group(t('Auto-lock','自動鎖定'),row('timer',t('Auto-lock timeout','自動鎖定時間'),t('1m','1分'),toggle)+
+      target('<div class="sv-timeout"><i></i></div>',name==='timer'));
+    const advanced = group(t('Advanced','進階'),
+      target(row('key',fill,t('Tap to choose SecureVault as the autofill service','點這裡把 SecureVault 設為自動填入服務'),icon('chevron')),name==='autofill')+
       target(row('refresh',change,changeDescription,icon('chevron')),name==='changeSetting'));
+    let view = timeout+advanced;
+    if (name==='unlockOptions') view = unlock+group(t('Protection','保護'),high);
+    if (['highMode','screenGuard','rootGuard'].includes(name)) view = protection;
+    if (name==='securitySample') view = group(t('Protection','保護'),high+secureScreen);
+    return bar(security)+`<div class="sv-settings">${view}</div>`;
+  }
   const google = t('Google Drive','雲端硬碟');
   const files = `${bar('SecureVault Backups',icon('search'))}<div class="sv-path">${google}　›　SecureVault Backups</div>`;
   const chrome = url => `<div class="sv-chrome">${icon('globe')}<span>${url}</span>${icon('more')}</div>`;
@@ -90,6 +129,8 @@ export function screen(t, name, highlight=false) {
 
   switch (name) {
     case 'home': return board(5);
+    case 'sizeSample': return toolbar+item(0)+item(1)+item(3);
+    case 'largeList': return board(4);
     case 'gear': return board();
     case 'add': return board(0);
     case 'welcome':
@@ -184,11 +225,18 @@ export function screen(t, name, highlight=false) {
         (menu?`<div class="sv-field-menu">${[0,3,6,12].map(m=>target(`<div>${interval(m)}</div>`,m===3)).join('')}</div>`:'');
     }
     case 'dueBanner':
-    case 'dueSheet': return `<div class="sv-toolbar">${logo}<b>SecureVault</b>${icon('search')}${icon('gear')}</div>
+    case 'dueSheet': return `${toolbar}
       <div class="sv-due">${target(row('calendar',t('1 field is due for a change','有 1 個欄位該更新了'),'',icon('chevron')),name==='dueBanner')}</div>
       ${item(0,true,[course,'#2563eb'],true)}${item(1)}${item(2)}${item(3)}`+
       (name==='dueSheet'?sheet(`<strong>${t('Fields due for a change','該更新的欄位')}</strong>
         ${target(row('refresh',login,course+' · '+t('due 2026/06/01','2026/06/01 到期'),icon('arrow')))}`):'');
+    case 'unlockOptions':
+    case 'securitySample':
+    case 'highMode':
+    case 'screenGuard':
+    case 'rootGuard':
+    case 'timer':
+    case 'advanced':
     case 'autofill':
     case 'changeSetting': return securityPage();
     case 'changeIntro':
@@ -224,13 +272,13 @@ export function screen(t, name, highlight=false) {
       `<div class="sv-search">${icon('search')}${t('Search platform or account…','搜尋平台或帳號…')}</div>
       <div class="sv-section">${t('Suggested','建議')}</div>${target(item(1,false))}
       <div class="sv-section">${t('All platforms','所有平台')}</div>${item(0,false)}${item(2,false)}`;
+    case 'sizeSetting':
     case 'settingsSecurity':
-    case 'backup': return settings+
-      group(t('DATA MANAGEMENT','資料管理'),
-        target(row('folder',folder,t('Encrypted backups to your folder or another place','把加密備份存到你選的資料夾或其他位置'),icon('chevron')),name==='backup')+
-        row('down',t('Import Backup','匯入備份'),t('Load an encrypted .svbackup file','載入 .svbackup 加密備份檔'),icon('chevron')))+
-      group(security,target(row('shield',security,t('Pattern and fingerprint','圖形＋指紋'),icon('chevron')),name==='settingsSecurity'))+
-      group(t('APPEARANCE','外觀設定'),row('phone',t('Theme','主題'),t('System default','跟隨系統')));
+    case 'backup': return settingsPage();
+    case 'sizeDialog': return settingsPage()+`<div class="sv-fade center"><div class="sv-card sv-sizes">
+      <strong>${sizeLabel}</strong>
+      ${sizes.map((size,i)=>target(`<div class="sv-between">${size}${i===0?icon('check'):''}</div>`,i===2)).join('')}
+      <div class="sv-blue">${t('Cancel','取消')}</div></div></div>`;
     case 'freshBackup':
     case 'backupChecked': return bar(folder)+`<div class="sv-backup">
       ${row('folder','SecureVault Backups')}
@@ -238,7 +286,7 @@ export function screen(t, name, highlight=false) {
       ${call(icon('folder')+t('Choose folder','選擇資料夾'),'pale')}
       ${target(call(icon('backup')+t('Back up now','立即備份'),'pale'),name==='freshBackup')}
       ${call(icon('file')+t('Back up elsewhere','備份到其他位置'),'pale')}
-      ${name==='backupChecked'?row('check',t('Backup complete','備份完成')):''}</div>`;
+      ${name==='backupChecked'?target(row('check',t('Backup complete','備份完成'))):''}</div>`;
     case 'elsewhere': return bar(folder)+`<div class="sv-backup">
       ${t('Backups are encrypted files saved to a folder you choose. SecureVault has no internet access, so it never uploads anything itself.',
         '備份是加密檔案，會存到你選的資料夾。SecureVault 沒有網路權限，自己不會上傳任何東西。')}

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { android, models, theoremCount } from './source.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const html = dir => readdirSync(dir).filter(name => name.endsWith('.html'));
@@ -37,13 +38,32 @@ for (const suffix of ['', '.zh-Hant']) {
   assert(views.get('password-12')?.includes('sv-photoAdd-view'), 'Check the photo tutorial link');
   assert(views.get('password-12').includes('<a href="#autofill">'), 'Keep the optional photo lesson skippable');
   assert(views.get('password-13')?.includes('src="assets/recipe.svg"'), 'Use the local recipe sample');
-  assert.deepEqual(ids.filter(id=>!id.includes('-')), ['create','password','autofill','backup','reminders','rekey']);
+  assert.deepEqual(ids.filter(id=>!id.includes('-')), ['create','password','autofill','backup','reminders','rekey','size','security']);
+  for (const [id,view] of Object.entries({
+    'size-2':'sizeSetting','size-3':'sizeDialog','size-4':'largeList',security:'settingsSecurity',
+    'security-2':'unlockOptions','security-3':'highMode','security-4':'screenGuard',
+    'security-5':'rootGuard','security-6':'timer','security-7':'advanced'
+  })) assert(views.get(id)?.includes('sv-'+view+'-view'), 'Missing '+view+' demonstration');
   assert(views.get('reminders-3')?.includes('sv-intervalMenu-view'));
   assert(views.get('reminders-6')?.includes('sv-dueSheet-view'));
   assert(views.get('rekey-4')?.includes('sv-confirmPattern-view'));
   assert(views.get('rekey-12')?.includes('sv-backupChecked-view'));
   const home = readFileSync(join(root,'index'+suffix+'.html'),'utf8');
-  for (const chapter of ['reminders','rekey']) {
+  assert.equal((home.match(/<button aria-pressed="(?:true|false)" aria-controls="feature-/g)||[]).length,10);
+  assert.equal((home.match(/<button type="button" data-size=/g)||[]).length,3);
+  const entries = [...(home+guide).matchAll(/<div class="sv-item">([\s\S]*?)<\/div><\/div>/g)];
+  assert(entries.length>10 && entries.every(([,body])=>!/<time|\d{4}-\d{2}-\d{2}/.test(body)), 'Unique sample logins should have no creation date');
+  const verification = readFileSync(join(root,'verification'+suffix+'.html'),'utf8');
+  assert(verification.includes(android.commit.slice(0,12)) && verification.includes(android.version));
+  assert.equal((verification.match(/<li><code>/g)||[]).length,theoremCount);
+  for (const [model,names] of Object.entries(models)) {
+    const body = verification.split(`<section id="${model}">`)[1]?.split('</section>')[0];
+    assert(body && verification.includes(`href="#${model}"`), 'Missing Lean model '+model);
+    const representative = body.match(/<code>([^<]+)<\/code>/)?.[1];
+    assert(names.some(name=>model+'.'+name===representative), 'Check featured theorem for '+model);
+    assert.deepEqual([...body.matchAll(/<li><code>([^<]+)<\/code><\/li>/g)].map(m=>m[1]),names);
+  }
+  for (const chapter of ['reminders','rekey','size','security']) {
     assert(home.includes(`href="guide${suffix}.html#${chapter}"`), 'Missing homepage lesson ' + chapter);
   }
   if (sharedSteps) assert.deepEqual(ids, sharedSteps, 'Step URLs differ between languages');
@@ -109,3 +129,6 @@ for (const [name,lang] of [['index.html','en'], ['index.zh-Hant.html','zh-Hant']
   assert.equal((home.match(/href="privacy\//g) || []).length,14);
 }
 console.log('Checked links, anchors and policy text across ' + pages.length + ' pages.');
+const readme = readFileSync(join(root,'README.md'),'utf8');
+assert(readme.includes(android.commit) && readme.includes(android.version), 'Update the source revision in README.md');
+console.log('Checked the Android revision and ' + theoremCount + ' theorem names in both languages.');

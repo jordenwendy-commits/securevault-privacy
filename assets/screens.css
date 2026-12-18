@@ -115,7 +115,7 @@
 .sv-row .i-chevron { transform:rotate(-90deg); color:#828891 }
 .sv-row .icon:first-child { color:var(--blue) }
 .sv-group .sv-row .icon:first-child { box-sizing:content-box; padding:.65em; border-radius:50%; background:#e8f2ff }
-.sv-group .sv-row:nth-child(odd) .icon:first-child { color:#168448; background:#e8f7eb }
+.sv-group .sv-row:where(:nth-child(odd)) .icon:first-child { color:#168448; background:#e8f7eb }
 .sv-radio,.sv-toggle { flex:none; border-radius:2em; border:.135em solid #666; width:1.1em; height:1.1em }
 .sv-radio.on { background:var(--blue); box-shadow:inset 0 0 0 .19em white; border-color:var(--blue) }
 .sv-toggle { background:#92cead; height:1.7em; width:3em; border:0 }
@@ -160,9 +160,42 @@
 .sv-dueSheet-view .sv-sheet strong { margin-bottom:1em }
 .sv-changeIntro-view .sv-risk p,.sv-changeDone-view .sv-risk p { color:#7b4014; margin-top:.9em }
 .sv-changeIntro-view .sv-card>.icon,.sv-changeDone-view .sv-card>.icon { width:2.3em; height:2.3em; color:var(--blue); margin:0 auto 1em }
+/* Android scales the entry text while keeping room for the toolbar actions. */
+.sv-largeList-view,.sv-sizeSample-view { --entry-scale:1.3; background:#f6f7f9 }
+.sv-sizeSample-view[data-size="small"] { --entry-scale:1 }
+.sv-sizeSample-view[data-size="medium"] { --entry-scale:1.15 }
+:is(.sv-sizeSample-view,.sv-largeList-view) .sv-item>div { font-size:calc(1em * var(--entry-scale)) }
+:is(.sv-sizeSample-view,.sv-largeList-view) .sv-toolbar b { font-size:1.38em; letter-spacing:-.035em }
+.sv-settings { display:flow-root; background:#f5f5f5; font-size:.97em }
+.sv-ui:has(>.sv-settings) { background:#f5f5f5 }
+.sv-settings .sv-section { margin:1.2em 1.6em .48em; color:#595d64 }
+.sv-settings .sv-group { padding:.2em .9em }
+.sv-settings .sv-row { padding:.94em 0; gap:.74em; font-size:.96em }
+.sv-settings .sv-value { color:#6b7280; font-size:.86em }
+.sv-settings .sv-row .icon:first-child { width:1.44em; height:1.44em; padding:.52em }
+.sv-settings .sv-row :is(.i-type,.i-globe,.i-hidden,.i-fingerprint,.i-key):first-child { color:#1664cb; background:#e3f2fd }
+.sv-settings .sv-row :is(.i-trail,.i-blur,.i-refresh):first-child { color:#7845d2; background:#f1e9fd }
+.sv-settings .sv-row .i-palette:first-child { color:#d04a84; background:#fce4ec }
+.sv-settings .sv-row .i-shield:first-child { color:#dc2626; background:#fee2e2 }
+.sv-settings .sv-row :is(.i-lock,.i-folder,.i-down):first-child { color:#168448; background:#e8f7eb }
+.sv-settings .sv-row .i-verified:first-child { color:#168448; background:#e8f7eb }
+.sv-settings .sv-toggle.off { background:#dadde2 }
+.sv-settings .sv-toggle.off::before { margin-left:.17em; background:#83888e }
+.sv-timeout { padding:1.2em .45em }
+.sv-timeout i { display:block; height:.24em; background:linear-gradient(90deg,#2884da 8.5%,#c9dff8 8.5%); border-radius:1em }
+.sv-timeout i::after { content:""; display:block; width:1.12em; height:1.12em; margin-left:5%; border-radius:50%; background:#247ae2; transform:translateY(-40%) }
+.sv-sizes { text-align:left; padding:1.45em; width:82% }
+.sv-sizes strong { margin-bottom:.8em }
+.sv-sizes .sv-between { padding:.82em .85em }
+.sv-sizes .i-check { color:var(--blue) }
+.sv-sizes .sv-blue { text-align:right; margin-top:.8em }
 /* Feature cards show a close-up of the same screens as the walkthrough. */
 .mock { width:100%; max-width:340px; margin:auto; height:auto; border-radius:19px; box-shadow:0 18px 34px #0004 }
 .mock .sv-ui { font-size:4.38cqw; height:99cqw; overflow:hidden }
+.mock .sv-sizeSample-view .sv-item { padding:.6em .67em; margin:.65em }
+.mock .sv-securitySample-view .sv-settings { min-height:0 }
+.mock .sv-securitySample-view .sv-row { padding:.78em 0 }
+.mock .sv-securitySample-view .sv-group { margin:0 .7em }
 .mock .sv-intervals-view .sv-bar,.mock .sv-intervals-view .sv-field,.mock .sv-changeIntro-view>:not(.sv-fade) { display:none }
 .mock .sv-intervals-view { font-size:4.55cqw }
 .mock .sv-intervals-view .sv-section { font-size:1em; margin:1em 1.15em .6em; color:#252f40 }

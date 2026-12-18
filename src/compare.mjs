@@ -1,9 +1,10 @@
 import { icon } from './icons.mjs';
+import { android } from './source.mjs';
 
 // Public Android documentation reviewed on the date shown below.
 // Keep the labels, both translations and the sources together when updating.
 const reviewed = '2026-12-18';
-const version = '1.1.0';
+const version = android.version.split('+')[0];
 
 function products(t) {
   const googleLang = t('en', 'zh-Hant');
@@ -231,8 +232,8 @@ export function compare({ t, section }) {
       t('Save and edit entries on your phone offline. No SecureVault account or internet permission required.',
         '密碼存在手機上，可離線新增、修改。App 不要求網路權限，也不用註冊 SecureVault 帳號。')],
     ['sync','backup',t('Device sync','跨裝置同步'),
-      t('No built-in sync. You can back up to a folder automatically. A separate cloud app can upload those files.',
-        '沒有內建跨裝置同步。可自動備份到指定資料夾，上傳由你選用的雲端 App 負責。')],
+      t('Merge or load a newer backup of the same vault from a shared folder. Your cloud app transfers the files.',
+        '兩支手機共用同一保管庫的備份資料夾時，可逐筆合併或整份載入較新的備份。雲端傳輸由你選用的 App 負責。')],
     ['move','phone',t('New phone','換手機'),
       t('Restore the key with your 24 recovery words, then import the matching .svbackup file. You need both.',
         '先用 24 個復原詞還原金鑰，再匯入對應的 .svbackup 加密檔。兩者缺一不可。')],

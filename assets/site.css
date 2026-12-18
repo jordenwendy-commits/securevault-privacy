@@ -112,7 +112,12 @@ em { color:var(--sky); font-style:normal; background:linear-gradient(100deg,#60e
 .features-heading .text-link { margin-top:0 }
 .showcase { display:grid; grid-template-columns:34% 1fr; gap:6%; margin-top:52px; align-items:center }
 .switches { display:grid; gap:7px }
-.switches button { display:flex; padding:20px; align-items:center; gap:16px; font-size:1.08rem; font-weight:610; border-radius:15px; border:1px solid transparent; color:var(--muted); text-align:left }
+.switches button { display:flex; padding:14px 18px; align-items:center; gap:16px; font-size:1.08rem; font-weight:610; border-radius:15px; border:1px solid transparent; color:var(--muted); text-align:left }
+.size-picker { display:flex; gap:3px; padding:3px; border:1px solid #264566; background:#060e1d; margin-top:18px; border-radius:14px }
+.size-picker button { color:var(--muted); flex:1; font-size:.83rem; font-weight:700; padding:10px 3px; border-radius:10px; min-height:42px }
+.size-picker button:hover { color:#fff }
+.size-picker button[aria-pressed=true] { color:#04182d; background:#72d3ff }
+@media print { .size-picker { display:none } }
 .switches button:hover { background:#0a1628; color:white }
 .switches .i-arrow { margin-left:auto; opacity:0 }
 .switches button[aria-pressed=true] { border-color:#234773; color:#70dcff; background:linear-gradient(110deg,#103052,#081527) }
@@ -201,6 +206,27 @@ footer small,.reading small { color:var(--dim) }
 .result p { margin-top:10px }
 .limits { padding-top:70px }
 .proofs { border-bottom:1px solid var(--line) }
+.proof-count { color:var(--sky); font-size:.97rem; font-weight:650; margin-top:1.3em }
+.proof-jumps { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding-bottom:28px }
+.proof-jumps a { display:flex; align-items:center; gap:10px; color:#c9ddfc; padding:14px 16px; border:1px solid #223854; border-radius:14px; font-size:.94rem; font-weight:620 }
+.proof-jumps a:hover { background:#0e2642; border-color:var(--sky) }
+.proof-jumps .icon { color:var(--sky); width:1.25em }
+.proofs section { scroll-margin-top:16px }
+.proofs section>div { min-width:0 }
+.theorem-list { margin-top:20px; border-top:1px solid #25374c }
+.theorem-list summary { display:flex; align-items:center; justify-content:space-between; padding:16px 6px 0 0; font-size:.93rem; color:#cbe1ff }
+.theorem-list summary:hover,.theorem-list[open] summary { color:var(--sky) }
+.theorem-list[open] .icon { transform:rotate(45deg) }
+.theorem-list ul { margin:14px 0 0; list-style:none; padding:0 }
+.theorem-list li { padding:.36em 0; line-height:1.35 }
+.theorem-list code { color:#b8d5f3; font-size:.86rem }
+.sync-outcomes { margin:20px 0 0; border-left:2px solid var(--sky); padding-left:18px; font-size:.96rem; line-height:1.7 }
+.sync-outcomes dt { color:var(--sky); font-weight:650 }
+.sync-outcomes dd { color:var(--muted); margin:2px 0 12px }
+@media (max-width:950px) {
+  .proof-jumps { grid-template-columns:repeat(2,1fr); gap:7px }
+  .proof-jumps a { padding:12px 10px; font-size:.86rem; gap:8px }
+}
 
 @media (min-width:1750px) {
   .hero::before { background-size:1750px 100%; mask-image:linear-gradient(transparent,#000 10%,#000 86%,transparent),linear-gradient(to right,transparent calc(50% - 875px),#000 calc(50% - 715px),#000 calc(50% + 715px),transparent calc(50% + 875px)); mask-composite:intersect }
