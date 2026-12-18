@@ -134,15 +134,15 @@ function products(t) {
     },
     {
       id:'keepassdx', name:'KeePassDX',
-      benefit:t('Keep five recent backups','自動留存最近五份備份'),
-      reason:t('Set up automatic backups in the app. Keep the five most recent encrypted copies in a folder you choose.',
-        '在 App 內就能設定自動備份，指定資料夾會保留最近五份自動產生的加密副本。'),
+      benefit:t('Automatic folder backups','自動備份到指定資料夾'),
+      reason:t('Choose a folder and enable automatic backups. SecureVault aims to keep the five most recent automatic copies that it saved there. Manual backups are separate.',
+        '選定資料夾並開啟自動備份後，App 會嘗試保留在該資料夾成功建立的最近五份自動備份，手動備份另計。'),
       alternative:t('Keep using your existing KeePass database with other compatible apps.',
         '可直接沿用現有的 KeePass 資料庫，也能用其他相容工具開啟。'),
       demo:['backup-2',t('See how folder backups work','看如何設定備份資料夾')],
       question:t('Both work offline. How do I keep a backup current?', '兩款都能離線用，怎麼避免忘記備份？'),
-      answer:t('With automatic backups enabled, editing a login triggers a backup in SecureVault. KeePassDX users can copy the database manually or automate it with a separate tool. With either app, keep a backup off your phone in case you lose it.',
-        '在 SecureVault 開啟自動備份後，改完帳密就會觸發備份。使用 KeePassDX 時，你可以手動複製資料庫，或搭配其他工具自動備份。為防手機遺失，兩款都建議在手機以外的地方另存一份。'),
+      answer:t('SecureVault schedules backups after edits. Keep the vault unlocked until the write finishes. Check cloud upload separately with your provider. KeePassDX users can copy the database or use a separate automation tool. Test recovery before deleting originals.',
+        '開啟自動備份後，SecureVault 會在修改後安排備份。請保持保管庫解鎖直到寫入完成，另向雲端服務確認上傳狀態。KeePassDX 使用者可複製資料庫或搭配其他工具自動備份。刪除原檔前先測試還原。'),
       fields:t('KeePassDX templates support named protected fields that mask values like a password.',
         '可在 KeePassDX 範本中設定具名的受保護欄位，像密碼一樣遮蔽內容。'),
       reminders:t('Set an expiry date for an entry. The project lists relative intervals and expiry reminders as feature requests.',
@@ -247,7 +247,7 @@ export function compare({ t, section }) {
     ['passkeys','key',t('Passkeys','通行金鑰（Passkey）'),
       t('SecureVault cannot save or use passkeys yet.', '尚未支援通行金鑰。')],
     ['plan','tag',t('Pricing model','收費方式'),
-      t('One-time purchase on Google Play. No subscription.', 'Google Play 一次買斷，免訂閱。')]
+      t('One-time purchase on Google Play. Check your local price at checkout.', 'Google Play 一次買斷，價格以結帳畫面為準。')]
   ];
   const guide = t('guide.html','guide.zh-Hant.html');
   const comparisonTitle = t('Android password managers','Android 密碼管理工具比較');
@@ -307,7 +307,7 @@ ${peers.map((p,i)=>`
           ${p.sources.map(([label,url])=>`<a href="${url}" referrerpolicy="no-referrer">${label}${icon('arrow')}</a>`).join('\n          ')}
         </div>
         <p class="review-date">SecureVault ${version} · ${t('Personal use on Android · Checked','Android 個人使用情境 · 資料查核日期')} <time datetime="${reviewed}">${reviewed}</time><br>
-          ${t('Features depend on your plan, device and Android version.', '實際功能依方案、裝置與 Android 版本而異。')}</p>
+          ${t('Features can vary by plan and version. A feature missing from the linked documentation may still be available.', '實際功能可能因方案、裝置或版本而異。官方文件未列出的功能仍可能提供。')}</p>
       </article>`).join('')}
       <section class="before-switch">
         <div>
