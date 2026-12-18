@@ -115,21 +115,25 @@ console.log('Checked ' + sharedSteps.length + ' tutorial steps in both languages
 
 for (const suffix of ['', '.zh-Hant']) {
   const page = readFileSync(join(root,'compare'+suffix+'.html'),'utf8');
-  const peers = [...page.matchAll(/<article class="comparison" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
-  assert.deepEqual(peers.map(match=>match[1]), ['google','bitwarden','1password','keepassdx','enpass']);
-  for (const [,id,body] of peers) {
+  assert(page.includes('aria-labelledby="compare-prompt"'));
+  assert.doesNotMatch(page, /<a\s[^>]*href="(?:https?:)?\/\//i, 'Keep comparison links on site');
+  const options = [...page.matchAll(/<article class="comparison" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.deepEqual(options.map(match=>match[1]), ['browser','cloud','family','file','own-cloud']);
+  for (const [,id,body] of options) {
     assert(page.includes(`href="#${id}" aria-controls="${id}"`), 'Missing selector for ' + id);
     assert(body.includes(`href="guide${suffix}.html#`), 'Missing tutorial for ' + id);
     const strengths = body.match(/<tbody>\s*<tr class="advantages">([\s\S]*?)<\/tr>/)?.[1];
     assert(strengths, 'Lead with strengths for ' + id);
-    assert.equal((strengths.match(/<td>[^<]+<\/td>/g)||[]).length,2, 'Explain both products’ strengths for ' + id);
+    assert.equal((strengths.match(/<td>[^<]+<\/td>/g)||[]).length,2, 'Explain both use cases for ' + id);
     assert.equal((body.match(/scope="row"/g)||[]).length,11, 'Missing comparison criteria for ' + id);
     assert.equal((body.match(/<td>/g)||[]).length,22, 'Incomplete columns for ' + id);
     for (const chapter of ['reminders','rekey']) {
       assert(body.includes(`class="row-lesson" href="guide${suffix}.html#${chapter}"`), 'Missing row link for ' + id);
     }
-    const citations = body.match(/href="https:\/\/[^"]+"/g) || [];
-    assert(citations.length >= 2, 'Check sources for ' + id);
+    for (const answer of ['vault-key','backup-check']) {
+      assert(body.includes(`href="index${suffix}.html#${answer}"`), 'Missing explanation for ' + id);
+    }
+    assert(body.includes(`href="guide${suffix}.html#backup"`), 'Missing restore lesson for ' + id);
     assert(!body.includes('undefined'), 'Missing translated value for ' + id);
   }
 }
