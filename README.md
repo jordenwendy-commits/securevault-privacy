@@ -17,10 +17,15 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 
 | Scope | SecureVault source commit |
 | --- | --- |
+| [Animated logo and Android unlock order](index.html#logo) (`android.logoCommit`) | `500b3c0b32a54c97cdbc9d810c725fe4faf59f43` |
 | Android screen simulations and localized labels (`android.uiCommit`) | `2931b30599a6f59dcb85bdb6940d30776e7f1409` |
 | Product descriptions and Lean index (`android.commit`) | `d2fe01b5a909680f68fff04aa92a213686e6e011` |
 
-Use both full revisions to compare updates. Multiple source changes can share one Android version number.
+Use each area's full revision to compare updates. Multiple source changes can share one Android version number.
+
+The [four-step animation](index.zh-Hant.html#logo) illustrates everyday unlock with strong biometrics enabled. The green, red and blue paths follow the Android launcher art. The gold chip represents the 256-bit data encryption key (DEK). It is a symbol, not a claim that the DEK stays inside secure hardware.
+
+When reviewing this sequence, check `pattern_lock_service.dart` and `storage_service.dart` for the order of operations. The pattern is entered first. Strong biometrics authorize the outer hardware-backed AES operation in `KeyProtectionBridge.kt`. Only then can `PatternKdf.open` use the pattern to unwrap the DEK. Pattern-only mode skips biometric authorization and that outer wrap. In either mode, v3 uses a separate device HMAC key (`PatternDeviceKey.kt`). Older formats and v2 on devices without that support do not. The four steps represent user input, authorization, outer decryption and inner decryption.
 
 | Area | Website | Android source to review |
 | --- | --- | --- |
@@ -31,7 +36,7 @@ Use both full revisions to compare updates. Multiple source changes can share on
 
 The [source record](src/source.mjs) lists the model declarations in source order. The counts include helper results and examples. The sync consent rule describes the model. Check the Android implementation separately before promising a fresh prompt if inputs change during a full load.
 
-For the next update, use an Android checkout with both revisions in its Git history. Fetch the revision you want to review and use it in place of `HEAD` below if the checkout is on another commit. The optional checker reads files from Git without switching branches. It compares versions, localized labels and theorem names. Check the Lean build and review behavior changes separately.
+For the next update, use an Android checkout with all recorded revisions in its Git history. Fetch the revision you want to review and use it in place of `HEAD` below if the checkout is on another commit. The optional checker reads files from Git without switching branches. It compares versions, launcher artwork, localized labels and theorem names. Check the Lean build and review behavior changes separately.
 
 ```sh
 node src/check-source.mjs ../SecureVault
@@ -39,6 +44,8 @@ base=$(node --input-type=module -e "import {android} from './src/source.mjs'; co
 git -C ../SecureVault diff --stat "$base" HEAD -- pubspec.yaml lib android formal
 ui=$(node --input-type=module -e "import {android} from './src/source.mjs'; console.log(android.uiCommit)")
 git -C ../SecureVault diff --stat "$ui" HEAD -- lib android/app/src/main/res
+logo=$(node --input-type=module -e "import {android} from './src/source.mjs'; console.log(android.logoCommit)")
+git -C ../SecureVault diff --stat "$logo" HEAD -- lib/core lib/services android/app/src/main
 ```
 
 Update the record and this description together after reviewing the diff. Run the optional checker again against the new revision, then rebuild the site. The date in `src/compare.mjs` tracks the last review of the competitor documentation.

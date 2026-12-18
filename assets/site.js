@@ -53,6 +53,7 @@ for (const button of buttons) {
   });
 }
 
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 if (document.body.classList.contains('index')) {
   const picker = document.querySelector('.size-picker');
   const sample = document.querySelector('.sv-sizeSample-view');
@@ -92,20 +93,71 @@ if (document.body.classList.contains('index')) {
   document.addEventListener('scroll', highlight, { passive: true });
   window.addEventListener('resize', highlight);
 
-  const toggle = document.querySelector('.logo-toggle');
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      const assembled = document.getElementById('logo-art').classList.toggle('assembled');
-      toggle.querySelector('.assemble').hidden = assembled;
-      toggle.querySelector('.separate').hidden = !assembled;
+  const controls = document.querySelector('.logo-controls');
+  if (controls) {
+    const art = document.getElementById('logo-art');
+    const toggle = controls.querySelector('.logo-toggle');
+    const play = controls.querySelector('.logo-play');
+    const steps = [...document.querySelectorAll('.logo-layers li')];
+    // The SVG paints the bottom first. Use the reading order of the text.
+    const layers = [...art.querySelectorAll('.layer')].reverse();
+    let timer;
+    let seen = false;
+    function assemble(value) {
+      art.classList.toggle('assembled', value);
+      toggle.querySelector('.assemble').hidden = value;
+      toggle.querySelector('.separate').hidden = !value;
+    }
+    function showStep(index) {
+      steps.forEach((step, i) => {
+        step.classList.toggle('active', i === index);
+        layers[i].classList.toggle('active', i === index);
+      });
+      if (index < steps.length) timer = setTimeout(() => showStep(index + 1), 1750);
+      else art.classList.remove('playing');
+    }
+    function stop() {
+      clearTimeout(timer);
+      showStep(steps.length);
+    }
+    function start() {
+      seen = true;
+      const unfolding = art.classList.contains('assembled');
+      assemble(false);
+      art.classList.add('playing');
+      timer = setTimeout(() => showStep(0), unfolding ? 850 : 0);
+    }
+    controls.hidden = false;
+    play.addEventListener('click', () => {
+      clearTimeout(timer);
+      if (art.classList.contains('playing')) stop();
+      else start();
     });
+    toggle.addEventListener('click', () => {
+      seen = true;
+      stop();
+      assemble(!art.classList.contains('assembled'));
+    });
+    still.addEventListener('change', () => {
+      stop();
+      if (still.matches) assemble(false);
+    });
+    if ('IntersectionObserver' in window && !still.matches) {
+      assemble(true);
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.intersectionRatio >= .55 && !seen && !still.matches) {
+          seen = true;
+          timer = setTimeout(start, 850);
+        }
+        if (!entry.isIntersecting && seen) stop();
+      }, {threshold:[0,.55]});
+      observer.observe(art);
+    }
   }
 }
 
 // One short wave-packet animation when the closing quote scrolls into view.
 const ending = document.querySelector('.farewell');
-const still = matchMedia('(prefers-reduced-motion: reduce)');
 if (ending && !still.matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     if (!entries[0].isIntersecting) return;

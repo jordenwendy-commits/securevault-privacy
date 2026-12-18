@@ -4,6 +4,8 @@ export const android = {
   commit: 'd2fe01b5a909680f68fff04aa92a213686e6e011',
   // Android screens and localized text can be checked independently of the formal models.
   uiCommit: '2931b30599a6f59dcb85bdb6940d30776e7f1409',
+  // The launcher icon and Android unlock flow have a separate review baseline.
+  logoCommit: '500b3c0b32a54c97cdbc9d810c725fe4faf59f43',
   reviewed: '2026-12-18',
   lean: '4.15.0'
 };

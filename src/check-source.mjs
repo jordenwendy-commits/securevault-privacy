@@ -8,10 +8,16 @@ const repository = process.argv[2];
 assert(repository, 'Usage: node src/check-source.mjs /path/to/android/repository');
 assert.match(android.commit, /^[a-f0-9]{40}$/);
 assert.match(android.uiCommit, /^[a-f0-9]{40}$/);
+assert.match(android.logoCommit, /^[a-f0-9]{40}$/);
 const read = (path, revision=android.commit) =>
   execFileSync('git', ['-C', repository, 'show', revision+':'+path], {encoding:'utf8'});
 assert.equal(read('pubspec.yaml').match(/^version:\s*(\S+)/m)?.[1], android.version);
 assert.equal(read('pubspec.yaml',android.uiCommit).match(/^version:\s*(\S+)/m)?.[1], android.version);
+assert.equal(read('pubspec.yaml',android.logoCommit).match(/^version:\s*(\S+)/m)?.[1], android.version);
+const launcher = execFileSync('git', ['-C', repository, 'show',
+  android.logoCommit + ':android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png']);
+assert(launcher.equals(readFileSync(new URL('../assets/securevault.png', import.meta.url))),
+  'Android launcher artwork changed. Review the animated logo against the new icon.');
 // Publish only the strings referenced by the HTML mockups. Dynamic sample
 // values, Android system dialogs and the demo website remain separate.
 const template = readFileSync(new URL('./screens.mjs',import.meta.url),'utf8');
