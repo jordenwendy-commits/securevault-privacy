@@ -142,8 +142,14 @@ for (const [name,lang] of [['index.html','en'], ['index.zh-Hant.html','zh-Hant']
   }), [3,4], 'Keep the backup and daily access steps readable without JavaScript');
   assert(!/<(form|input|textarea|video|iframe)\b|contenteditable/i.test(story), 'Keep the animation input-free');
   assert(hero.includes('href="#logo"'), 'Missing link to the logo story in ' + name);
-  assert.equal((home.match(/class="layer (gate|shield|core)"/g) || []).length, 3);
-  assert(home.includes('aria-controls="logo-art"') && home.includes('id="logo-art"'));
+  const logo = home.match(/<section id="logo"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  const steps = ['pattern','biometric','hardware','dek'];
+  assert.deepEqual([...logo.matchAll(/<li class="(\w+)">/g)].map(m=>m[1]), steps);
+  assert.deepEqual([...logo.matchAll(/class="layer (\w+)"/g)].map(m=>m[1]).reverse(), steps);
+  assert(logo.includes('>DEK</text>') && logo.includes('>AES-256</text>'));
+  assert(logo.includes('class="logo-note"') && logo.includes('id="logo-art"'));
+  assert.equal((logo.match(/aria-controls="logo-art"/g)||[]).length, 2);
+  assert(!/<(form|input|textarea|video|iframe)\b|contenteditable/i.test(logo));
   assert.equal((home.match(/data-page="privacy" href="#privacy"/g) || []).length, 1);
   const policy = readFileSync(join(root,'privacy',lang + '.html'), 'utf8');
   const paragraphs = [...policy.matchAll(/<p>.*?<\/p>/g)].map(m => m[0]).filter(p => !p.includes('../terms/'));
@@ -153,5 +159,5 @@ for (const [name,lang] of [['index.html','en'], ['index.zh-Hant.html','zh-Hant']
 }
 console.log('Checked links, anchors and policy text across ' + pages.length + ' pages.');
 const readme = readFileSync(join(root,'README.md'),'utf8');
-assert([android.commit,android.uiCommit,android.version].every(s=>readme.includes(s)), 'Update the source revisions in README.md');
+assert([android.commit,android.uiCommit,android.logoCommit,android.version].every(s=>readme.includes(s)), 'Update the source revisions in README.md');
 console.log('Checked the Android revision and ' + theoremCount + ' theorem names in both languages.');
