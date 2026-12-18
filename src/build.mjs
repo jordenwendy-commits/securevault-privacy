@@ -40,7 +40,7 @@ function pageShell(page, zh, render) {
   const description = {
     compare:t('Compare SecureVault with Google Password Manager, Bitwarden, 1Password, KeePassDX and Enpass on Android. See reminders, recovery options, sync and pricing.','比較 SecureVault、Google 密碼管理工具、Bitwarden、1Password、KeePassDX 與 Enpass 在 Android 上的更新提醒、復原方式、同步與收費。'),
     guide:t('Practice eight Android tasks, including adjusting text size, using Security settings, setting reminders, changing recovery words and restoring a backup.','透過八堂 Android 互動教學，練習建立保管庫、新增密碼、自動填入、備份與換機、定期更新提醒、更換復原詞、調整字體大小和設定安全性。'),
-    index:t('SecureVault encrypts passwords, PINs and photos offline on Android. FaradayLab never receives a copy of your vault. You choose where to store encrypted backups.','SecureVault 在 Android 手機上離線加密密碼、PIN 碼與照片。FaradayLab 不會收到你的保管庫副本，加密備份存在哪裡由你決定。'),
+    index:t('SecureVault encrypts passwords, PINs and photos offline on Android. The app does not send your vault to FaradayLab. You choose where to store encrypted backups.','SecureVault 在 Android 手機上離線加密密碼、PIN 碼與照片。App 不會把保管庫傳給 FaradayLab，加密備份存在哪裡由你決定。'),
     verification:t('Explore Lean 4 models of pattern delays, background locking, recovery word changes and sync decisions. Browse the theorem index and the limits of each proof.','探索 Lean 4 如何驗證圖形解鎖等待時間、背景鎖定、更換復原詞與同步決策。查看定理索引及證明範圍。'),
     about:t('Meet Jordan Lee, a wireless engineer in Taiwan, and discover how his interest in quantum information shapes his work on SecureVault.','認識來自臺灣的無線通訊工程師 Jordan Lee，了解他開發 SecureVault 的初衷與量子研究夢想。')
   };
@@ -136,9 +136,9 @@ function policy(lang,t) {
 function index({t, lang, zh}) {
   const slogan = '<span>We can’t lose</span> what we <em>never hold.</em>';
   const facts = [
-    ['offline',t('Fully offline','完全離線'),t('No internet permission','無需網路權限')],
-    ['lock','AES-256-GCM',t('Authenticated encryption','具完整性驗證的加密')],
-    ['user',t('No account','免註冊'),t('No sign-up or tracking','無帳號、無追蹤')],
+    ['offline',t('Works offline','離線管理'),t('No internet permission','正式版無網路權限')],
+    ['lock','AES-256-GCM',t('Passwords and photos','密碼與照片加密')],
+    ['user',t('No sign-up','免註冊'),t('No SecureVault account','免建 SecureVault 帳號')],
     ['proof',t('Lean 4 proofs','Lean 4 證明'),t(`${Object.keys(models).length} models · ${theoremCount} theorems`,`${Object.keys(models).length} 個模型 · ${theoremCount} 條定理`)]
   ];
   const keyFlow = [
@@ -193,6 +193,12 @@ function index({t, lang, zh}) {
         '只解開手機螢幕鎖還不夠。更換前的備份仍須使用舊詞。如果只剩舊備份且遺失了對應的詞，新詞也無法開啟它。<a href="guide.zh-Hant.html#rekey">練習更換復原詞</a>。')],
     ['recovery','backup',t('What if I lose my phone?','手機遺失時怎麼辦？'),
       t('Keep a tested encrypted backup away from your phone and the matching recovery words in a separate, offline location. The words recover the key. The file holds the data. FaradayLab can’t recover either for you. If you select a cloud folder, its provider handles uploads under its own policy.','請在手機以外的地方保存一份已測試的加密備份，並另外離線保管對應的復原詞。復原詞用來還原金鑰，檔案則保存資料。FaradayLab 無法代為取回兩者。若選擇雲端資料夾，上傳由該服務商依自己的政策處理。')],
+    ['backup-check','backup',t('Is my backup already in the cloud?','看到備份完成，代表雲端也同步了嗎？'),
+      t('SecureVault can check the file written to your chosen backup folder. Only the cloud provider can report whether it finished uploading. Check the timestamp there and test recovery before wiping your old phone.',
+        '使用資料夾備份時，SecureVault 會讀回剛寫入的檔案核對內容。雲端上傳進度請到儲存服務查看。清除舊手機前，先核對備份時間並實際測試還原。')],
+    ['support-data','phone',t('What can I send to support?','聯絡客服時要提供什麼？'),
+      t('Include your app version and a description of what happened. We receive your email address and message. Never send passwords, recovery words, an unlock pattern or a backup. Crop or redact any screenshots before sending.',
+        '請提供 App 版本、問題和重現步驟。我們會收到你的電子郵件地址和信件內容。請勿寄送密碼、復原詞、解鎖圖形或備份檔。若需附上截圖，請先遮蔽所有個資。')],
     ['sensitive-data','phone',t('What should I keep out of my vault?','哪些資料不適合存放？'),
       t('Use SecureVault for low-risk information. Keep banking credentials, identity documents and crypto wallet secrets out of the vault. A compromised or unlocked phone can expose data on screen or on the clipboard. Removing an entry may leave copies in older backups.','請只存放低風險資料。銀行憑證、身分證件及加密貨幣錢包的機密資料請另行保管。裝置若遭入侵或處於解鎖狀態，畫面和剪貼簿可能暴露內容。刪除項目後，舊備份仍可能保有副本。')]
   ];
@@ -203,10 +209,14 @@ function index({t, lang, zh}) {
         <a class="product" href="#logo" aria-label="${t('SecureVault logo story','SecureVault 標誌的故事')}"><img src="assets/securevault.png" alt="" width="44" height="44">SecureVault ${icon('chevron')}</a>
         ${zh ? `<h1>你的密碼，<br><em>由你保管。</em></h1>
         <div class="brand-line" lang="en">${slogan}</div>` : `<h1>${slogan}</h1>`}
-        <p>${t('SecureVault encrypts passwords, PINs and photos offline on your Android phone. We never receive a copy of your vault. Pay once, no subscription.','SecureVault 在 Android 手機上離線加密多組密碼、PIN 碼與照片。我們不會收到你的保管庫副本。一次買斷，免訂閱。')}</p>
+        <p>${t('SecureVault encrypts passwords, PINs and photos offline on your Android phone. The app does not send your vault to FaradayLab. Pay once, no subscription.','SecureVault 在 Android 手機上離線加密多組密碼、PIN 碼與照片。App 不會把保管庫傳給 FaradayLab。一次買斷，免訂閱。')}</p>
         <div class="ctas">
           <a class="button primary" href="#features">${t('Explore features','探索功能')} ${icon('down')}</a>
           <a class="button secondary" href="${path('guide',zh)}">${icon('play')} ${t('User guide','使用教學')}</a>
+        </div>
+        <div class="purchase-info">
+          <a href="#sensitive-data">${t('Low-risk data only','僅建議存放低風險資料')}</a>
+          <a href="terms/${lang}.html#refunds">${t('Purchases and refunds','購買與退款')}</a>
         </div>
       </div>
       <div class="hero-art">${phone(t)}</div>

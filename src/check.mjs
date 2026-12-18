@@ -17,6 +17,16 @@ for (const section of ['privacy', 'terms']) {
   assert.equal(files.length, 13, 'Check the supported legal languages');
   pages.push(...files.map(file => join(dir,file)));
 }
+for (const name of html(join(root,'terms'))) {
+  const terms = readFileSync(join(root,'terms',name),'utf8');
+  const policy = readFileSync(join(root,'privacy',name),'utf8');
+  assert(terms.includes('id="refunds"') && terms.includes('https://support.google.com/googleplay/answer/2479637'),name);
+  assert(policy.includes(android.legalVersion), 'Check the app policy date in '+name);
+  for (const page of [policy,terms]) {
+    assert(page.includes(android.webNotice) && page.includes('mailto:securevault.faradaylab@gmail.com'),name);
+    assert.equal((page.match(/aria-current="page"/g)||[]).length,1);
+  }
+}
 for (const file of pages) {
   const content = readFileSync(file, 'utf8');
   const ids = [...content.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
@@ -128,6 +138,8 @@ for (const [name,lang] of [['index.html','en'], ['index.zh-Hant.html','zh-Hant']
   const home = readFileSync(join(root,name), 'utf8');
   const hero = home.match(/<section class="hero"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert(hero?.replace(/<[^>]*>/g,'').includes('We can’t lose what we never hold.'), 'Missing brand line in ' + name);
+  assert(hero.includes('href="terms/'+lang+'.html#refunds"') && hero.includes('href="#sensitive-data"'));
+  assert(home.includes('<details id="backup-check"') && home.includes('<details id="support-data"'));
   assert(home.includes('<details id="vault-storage"'), 'Missing vault storage explanation in ' + name);
   const key = home.match(/<details id="vault-key"[^>]*>([\s\S]*?)<\/details>/)?.[1];
   for (const term of ['UID','Linux','SELinux','source.android.com/docs/security/app-sandbox']) {
@@ -159,5 +171,5 @@ for (const [name,lang] of [['index.html','en'], ['index.zh-Hant.html','zh-Hant']
 }
 console.log('Checked links, anchors and policy text across ' + pages.length + ' pages.');
 const readme = readFileSync(join(root,'README.md'),'utf8');
-assert([android.commit,android.uiCommit,android.logoCommit,android.version].every(s=>readme.includes(s)), 'Update the source revisions in README.md');
+assert([android.commit,android.uiCommit,android.logoCommit,android.legalCommit,android.legalVersion,android.webNotice,android.version].every(s=>readme.includes(s)), 'Update the source revisions in README.md');
 console.log('Checked the Android revision and ' + theoremCount + ' theorem names in both languages.');

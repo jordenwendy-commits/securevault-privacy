@@ -1,0 +1,45 @@
+/* Standalone legal pages share the product palette and work offline. */
+:root {
+  color-scheme:light dark;
+  --paper:#fafcff;
+  --ink:#132641;
+  --muted:#425773;
+  --accent:#005c86;
+  --line:#cfdeeb;
+  --notice:#eaf5fc;
+  font:100%/1.75 system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  scroll-padding-top:1.4rem;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --paper:#070f1d;
+    --ink:#ebf2fe;
+    --muted:#b5c5dd;
+    --accent:#77deff;
+    --line:#27405c;
+    --notice:#0e243b;
+  }
+}
+body { max-width:47rem; margin:auto; padding:1.5rem clamp(17px,5vw,48px) 4rem; overflow-wrap:anywhere }
+nav { display:flex; gap:.15rem 1.1rem; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:.9rem }
+a { color:var(--accent); text-underline-offset:.22em; text-decoration-thickness:1px }
+nav a { display:inline-flex; align-items:center; min-height:2.1rem; font-size:.92rem; color:var(--muted); text-decoration:none }
+a:hover,nav a[aria-current] { text-decoration:underline; color:var(--accent) }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:4px }
+h1 { font-size:clamp(1.65rem,4.6vw,2.3rem); letter-spacing:-.025em; line-height:1.25; margin:2rem 0 1.25rem }
+h2 { font-size:1.26rem; line-height:1.45; margin:1.85rem 0 .4rem }
+h2:target { color:var(--accent); border-inline-start:3px solid; padding-inline-start:.65rem }
+p { margin:.45rem 0 .85rem }
+.web-notice { font-size:.94rem; color:var(--muted); background:var(--notice); padding:.85rem 1rem; border-inline-start:3px solid var(--accent) }
+.refund-link { display:inline-block; font-weight:600; padding:.35rem 0 }
+body > p:last-child { border-top:1px solid var(--line); margin-top:2.3rem; padding-top:1.1rem }
+@media print {
+  :root { color-scheme:light; --paper:white; --ink:black; --muted:#222; --accent:#18364c }
+  nav { display:none }
+  body { max-width:none; padding:0; font-size:10.5pt }
+  h2 { break-after:avoid }
+  p { widows:3; orphans:3 }
+  .refund-link::after { content:" (" attr(href) ")"; font-size:9pt }
+}

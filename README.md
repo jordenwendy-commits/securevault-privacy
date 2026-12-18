@@ -17,6 +17,7 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 
 | Scope | SecureVault source commit |
 | --- | --- |
+| Consumer notices and privacy details (`android.legalCommit`) | `500b3c0b32a54c97cdbc9d810c725fe4faf59f43` |
 | [Animated logo and Android unlock order](index.html#logo) (`android.logoCommit`) | `500b3c0b32a54c97cdbc9d810c725fe4faf59f43` |
 | Android screen simulations and localized labels (`android.uiCommit`) | `2931b30599a6f59dcb85bdb6940d30776e7f1409` |
 | Product descriptions and Lean index (`android.commit`) | `d2fe01b5a909680f68fff04aa92a213686e6e011` |
@@ -93,7 +94,11 @@ The course example starts at [multiple passwords](guide.html#password-7) and [en
 
 ## Legal URLs
 
-The original [public root](https://jordenwendy-commits.github.io/securevault-privacy/) includes the full English privacy policy at [#privacy](https://jordenwendy-commits.github.io/securevault-privacy/#privacy). The Traditional Chinese home page includes the corresponding policy. The 13 language files in each of `privacy/` and `terms/` retain their URLs. To update legal copy, refresh those files from the app and run the build command to update both home pages.
+The original [public root](https://jordenwendy-commits.github.io/securevault-privacy/) includes the full English privacy policy at [#privacy](https://jordenwendy-commits.github.io/securevault-privacy/#privacy). The Traditional Chinese home page includes the corresponding policy. The 13 language files in each of `privacy/` and `terms/` retain their URLs. The website clarification dated **2026-12-18** accompanies the **2026-12-17** in-app texts. It does not rewrite an earlier acceptance or establish consent at checkout. Check the [refund notice](terms/zh-Hant.html#refunds) and [privacy notice](privacy/zh-Hant.html) separately from the app archive.
+
+To update these pages, compare all 13 pairs with the app’s dated archive and review any differences, including support email, Autofill, purchase information and local rights. Keep the web notice date distinct from the in-app version. Do not overwrite web clarifications with an older app export. Run the source checker against a checkout containing the recorded revisions, then rebuild both home pages and run the site checker. The source check verifies the archive against Android resources. It does not establish legal compliance or check Google Play checkout.
+
+For each comparison claim, keep the plan, platform, date and source in the review record. Recheck sources when products change. Leave the last checked date unchanged until the relevant material has actually been reviewed.
 
 ## Fonts and icons
 

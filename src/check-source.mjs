@@ -1,7 +1,7 @@
 // Optional maintainer check. Reads the recorded revision without touching the app checkout.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { android, models, theoremCount } from './source.mjs';
 
 const repository = process.argv[2];
@@ -18,6 +18,25 @@ const launcher = execFileSync('git', ['-C', repository, 'show',
   android.logoCommit + ':android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png']);
 assert(launcher.equals(readFileSync(new URL('../assets/securevault.png', import.meta.url))),
   'Android launcher artwork changed. Review the animated logo against the new icon.');
+assert.match(android.legalCommit, /^[a-f0-9]{40}$/);
+const consent = read('lib/services/terms_consent.dart',android.legalCommit);
+assert.equal(consent.match(/static const currentVersion = '([^']+)'/)?.[1], android.legalVersion,
+  'Review the consent version and all localized legal pages');
+const backupService = read('lib/services/folder_backup_service.dart', android.legalCommit);
+assert.match(backupService, /static const keepAutomatic = 5;/,
+  'Review automatic backup retention on the comparison and privacy pages');
+const legalRoot = 'docs/legal/' + android.legalVersion + '/';
+const localesOnWeb = readdirSync(new URL('../terms/',import.meta.url)).filter(name=>name.endsWith('.html'));
+for (const page of localesOnWeb) {
+  const tag = page.slice(0,-5);
+  const locale = ({'zh-Hant':'zh','zh-Hans':'zh_Hans'})[tag] || tag;
+  const strings = JSON.parse(read('lib/l10n/app_' + locale + '.arb', android.legalCommit));
+  for (const type of ['terms','privacy']) {
+    const archive = read(legalRoot+type+'_'+locale+'.md',android.legalCommit).trim();
+    assert.equal(strings[type+'Content'].trim(), archive, 'Archived Android text differs for '+page);
+  }
+}
+console.log('Checked the in-app consent version and '+localesOnWeb.length+' archived locale pairs.');
 // Publish only the strings referenced by the HTML mockups. Dynamic sample
 // values, Android system dialogs and the demo website remain separate.
 const template = readFileSync(new URL('./screens.mjs',import.meta.url),'utf8');
