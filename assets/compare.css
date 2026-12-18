@@ -4,7 +4,7 @@
 .compare-intro h1 { font-size:clamp(2.25rem,4.3vw,4.3rem) }
 .compare-intro p { margin-top:20px; max-width:43em; font-size:1.1rem; line-height:1.8 }
 .compare-intro p:lang(zh-Hant) { max-width:35em }
-.product-choices { position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:12px }
+.product-choices { position:relative; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px }
 .product-choices a { display:flex; flex-direction:column; justify-content:space-between; gap:6px; padding:16px 18px; border-radius:15px; color:var(--ink); background:#0b1629; border:1px solid #293952; line-height:1.45 }
 .product-choices span { font-size:.84rem; font-weight:550; color:var(--muted) }
 .product-choices strong { font-weight:700; font-size:clamp(.92rem,1.25vw,1.1rem); text-wrap:balance }
@@ -30,6 +30,9 @@
 .comparison tbody th { font-size:.95rem }
 .comparison td { font-size:.96rem; color:#c4d1e4 }
 .comparison td:nth-child(2) { background:#0a2039; color:#e9f3ff }
+.row-lesson { display:flex; width:fit-content; align-items:center; gap:.35em; margin-top:.6em; color:var(--sky); font-size:.91em; font-weight:650 }
+.row-lesson .icon { width:1em }
+.row-lesson:hover { text-decoration:underline; text-underline-offset:3px }
 .comparison .advantages td { font-weight:630; color:var(--ink) }
 .comparison .advantages td:nth-child(2) { color:#a3ecff; background:#0c2946 }
 .compare-sources { display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px; margin-top:24px; font-size:.88rem }
@@ -45,15 +48,14 @@
   .product-choices a { padding:12px }
   .comparison thead th:first-child { width:24% }
   .comparison th .icon { margin-right:6px }
-}
-@media (max-width:820px) {
   .buyer-question,.before-switch { grid-template-columns:1fr; gap:14px }
   .compare-intro { padding-block:38px 25px }
   .compare-intro p { font-size:1rem }
   .product-choices { grid-template-columns:1fr 1fr; gap:8px }
+  .product-choices a:last-child { grid-column:1/-1; flex-direction:row; align-items:center }
   .product-choices a { gap:4px; padding:10px 12px; border-radius:12px }
   .product-choices span { font-size:.79rem }
-  .comparison { scroll-margin-top:14rem }
+  .comparison { scroll-margin-top:17rem }
   .before-switch { padding-top:34px; margin-top:40px; gap:28px }
   .before-switch .text-link { margin-top:14px }
   .comparison thead th { font-size:1rem }
@@ -90,7 +92,7 @@
 @media print {
   @page { size:A4; margin:11mm 12mm }
   :root { color-scheme:light; background:white; --sky:#09649d }
-  .skip,.compare-intro,.product-choices,.before-switch,.buyer-question .text-link,footer { display:none }
+  .skip,.compare-intro,.product-choices,.before-switch,.buyer-question .text-link,.row-lesson,footer { display:none }
   .comparisons { width:100% }
   .comparison[hidden],.comparison { display:block !important; break-inside:avoid }
   .comparison:not([hidden]) + .comparison,.comparison + .comparison { margin:0; break-before:page }
@@ -100,6 +102,8 @@
   .buyer-question p { margin-top:10px; font-size:10.5pt; line-height:1.46 }
   .comparison table { border-radius:12px; border-color:#aabccc; background:white; print-color-adjust:exact }
   .comparison th,.comparison td,.comparison td:nth-child(2) { color:#1a2c43; padding:7px 9px; font-size:9.5pt; line-height:1.42 }
+  .comparison:lang(en) :is(th,td,td:nth-child(2)) { padding:5px 7px; line-height:1.28 }
+  .comparison:lang(en) .buyer-question p { margin-top:6px; font-size:10pt; line-height:1.36 }
   .comparison thead th,.comparison thead th:first-child,.comparison thead th:nth-child(2) { color:#143450; position:static; font-size:10.5pt; background:#e6eef5; box-shadow:none }
   .comparison thead th:nth-child(2) { color:#084575; background:#d2edfd }
   .comparison td:nth-child(2) { background:#f0f9ff }
@@ -112,4 +116,5 @@
   .compare-sources { margin-top:10px; font-size:9pt; gap:2px 12px }
   .compare-sources a { padding-block:1px; text-decoration:underline; text-underline-offset:3px }
   .review-date { margin-top:7px; color:#4b5f72; font-size:9pt; line-height:1.55 }
+  .review-date br { display:none }
 }

@@ -62,8 +62,8 @@ export function logoStory(t) {
       t('For everyday access, draw your pattern. On supported phones you can also require a strong biometric check each time you unlock.',
         '平常用你設定的圖形解鎖。在支援的手機上，你也可以設定每次解鎖都要再通過 Android 的強式生物辨識。')],
     ['shield', t('Shield · Protecting the key', '中層 · 保護金鑰'),
-      t('Your phone derives a key from your pattern to encrypt the vault key. With biometrics enabled, a hardware-backed Android Keystore key adds a second layer of encryption.',
-        '手機從圖形衍生出一把金鑰，用來加密保管庫金鑰。開啟生物辨識後，Android Keystore 會用硬體保護的金鑰再加密一層。')],
+      t('Your phone derives a key from your pattern and, where supported, a hardware-backed device key. It uses this key to encrypt the vault key. With biometrics enabled, a separate Android Keystore key adds a second layer of encryption.',
+        '手機從圖形衍生出一把金鑰，用來加密保管庫金鑰。支援的手機會在衍生時加入受硬體保護的裝置金鑰。開啟生物辨識後，Android Keystore 會用另一把金鑰再加密一層。')],
     ['core', t('Core · Encrypting your data', '內核 · 加密資料'),
       t('The vault key encrypts passwords, photos and backups with AES-256-GCM. When the vault locks, SecureVault overwrites its main copy of the key in memory.',
         'SecureVault 用保管庫金鑰以 AES-256-GCM 加密密碼、照片和備份。上鎖時，App 會將記憶體中這把金鑰的主要副本覆寫為零。')]

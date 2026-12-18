@@ -6,6 +6,7 @@ import { guide } from './guide.mjs';
 import { compare } from './compare.mjs';
 import { verification, about } from './stories.mjs';
 import { logoStory } from './logo.mjs';
+import { safeStory } from './safe.mjs';
 
 const root = new URL('../', import.meta.url);
 const contact = 'securevault.faradaylab@gmail.com';
@@ -35,15 +36,16 @@ function pageShell(page, zh, render) {
     about:t('Jordan Lee – The story behind SecureVault','Jordan Lee｜SecureVault 背後的故事')
   };
   const description = {
-    compare:t('Compare SecureVault with Google Password Manager, Bitwarden, 1Password and KeePassDX for Android. Check sync, offline access, phone changes, passkeys and pricing.','比較 SecureVault、Google 密碼管理工具、Bitwarden、1Password 與 KeePassDX 在 Android 上的離線操作、同步、換機、通行金鑰和收費方式。'),
-    guide:t('Follow four interactive Android tutorials. Create a SecureVault vault, save passwords, set up Autofill, and restore a Google Drive backup on a new phone.','透過四堂 Android 互動教學，學習建立 SecureVault 保管庫、新增密碼、設定自動填入，以及用 Google 雲端硬碟備份與換機還原。'),
+    compare:t('Compare SecureVault with Google Password Manager, Bitwarden, 1Password, KeePassDX and Enpass on Android. See reminders, recovery options, sync and pricing.','比較 SecureVault、Google 密碼管理工具、Bitwarden、1Password、KeePassDX 與 Enpass 在 Android 上的更新提醒、復原方式、同步與收費。'),
+    guide:t('Practice six Android tasks in SecureVault, including setting separate password reminders, changing your recovery phrase and restoring a backup.','透過六堂 Android 互動教學，練習建立保管庫、新增密碼、自動填入、備份與換機、分別設定更新提醒和更換復原詞。'),
     index:t('SecureVault encrypts passwords, PINs and photos offline on Android. FaradayLab never receives a copy of your vault. You choose where to store encrypted backups.','SecureVault 在 Android 手機上離線加密密碼、PIN 碼與照片。FaradayLab 不會收到你的保管庫副本，加密備份存在哪裡由你決定。'),
     verification:t('See how Jordan Lee uses Lean 4 to check models of pattern delays, automatic locking, and recovery word changes.','了解 Jordan Lee 如何使用 Lean 4 驗證圖形解鎖等待時間、背景鎖定與更換復原詞的模型。'),
     about:t('Meet Jordan Lee, a wireless engineer in Taiwan, and discover how his interest in quantum information shapes his work on SecureVault.','認識來自臺灣的無線通訊工程師 Jordan Lee，了解他開發 SecureVault 的初衷與量子研究夢想。')
   };
   const pageHref = l => path(page,l);
   const resources = ['<link rel="stylesheet" href="assets/site.css">'];
-  if (page === 'index') resources.push('<link rel="stylesheet" href="assets/logo.css">');
+  if (page === 'index') resources.push('<link rel="stylesheet" href="assets/logo.css">',
+    '<link rel="stylesheet" href="assets/safe.css">', '<script defer src="assets/safe.js"></script>');
   if (page === 'index' || page === 'guide') {
     resources.push('<link rel="stylesheet" href="assets/screens.css">');
   }
@@ -152,12 +154,18 @@ function index({t, lang, zh}) {
       t('You choose where to save encrypted backups. If you pick a cloud folder, your cloud storage app handles the upload. To restore on a new phone, you need the backup file and its 24 recovery words. Keep them separate.',
         '加密備份存在哪裡，由你決定。如果選擇雲端資料夾，上傳由你的雲端儲存 App 處理。換機時需要備份檔和對應的 24 個復原詞，請將兩者分開保管。')],
     ['vault-key','key', t('How does my phone protect the vault key?','手機如何保護保管庫金鑰？'),
-      t('Your vault key is the data encryption key (DEK). When you set a new pattern, SecureVault combines it with a random salt and runs 600,000 rounds of PBKDF2-HMAC-SHA256. This produces a key encryption key (KEK) that protects the stored DEK. Choose a pattern that’s hard to guess.',
-        '保管庫金鑰負責加密資料，稱為資料加密金鑰（DEK）。設定新圖形時，SecureVault 會加入隨機鹽值，透過 PBKDF2-HMAC-SHA256 運算 60 萬次，衍生出另一把專門加密 DEK 的金鑰（KEK）。請選擇難以猜測的圖形。'),
-      t('If you enable biometrics, a hardware-backed Android Keystore key encrypts the result again. Android requires strong biometric authentication each time it uses that key. SecureVault tries StrongBox when creating a new key on supported phones. Other hardware-backed Keystore implementations can also provide this protection.',
-        '開啟生物辨識後，Android Keystore 會用硬體保護的金鑰再加密一層。每次使用這把金鑰都需要通過強式生物辨識。建立新金鑰時，支援的手機會優先嘗試 StrongBox，也可以使用其他由硬體保護的 Keystore 金鑰。'),
-      t('While the vault is open, the app keeps the DEK in memory. Locking overwrites its main copy with zeros. Other temporary copies may still exist, so this cannot guarantee protection against memory dumps.',
-        '保管庫開啟時，App 會把 DEK 暫存在記憶體裡。上鎖時，App 會將主要副本覆寫為零。其他暫存副本仍可能存在，因此無法保證記憶體傾印不會洩露金鑰。')],
+      t('Your vault key encrypts your data. While the vault is open, SecureVault keeps this data encryption key (DEK) in its own process memory.',
+        '保管庫金鑰負責加密你的資料，也稱為資料加密金鑰（DEK）。保管庫開啟時，SecureVault 會將 DEK 暫存在自己的程序記憶體中。'),
+      t('<strong>On a normally functioning Android device, other ordinary apps cannot read this key directly.</strong> Android assigns each app a separate user ID (UID) by default. The Linux kernel isolates processes, and SELinux restricts access. Each process has its own virtual address space. Even if another app knows the address of the DEK, using that address in its own process cannot read SecureVault’s memory.',
+        '<strong>在正常運作的 Android 手機上，其他一般 App 無法直接讀取這把金鑰。</strong>Android 預設為每個 App 分配獨立的使用者識別碼（UID）。Linux 核心負責隔離程序，SELinux 進一步限制存取權限。每個程序都有自己的虛擬位址空間，所以其他 App 即使知道 DEK 的位址，也無法在自己的程序裡用同一個位址讀到它。'),
+      t('When you set a new pattern, SecureVault derives a key encryption key (KEK) to encrypt the DEK for storage. It uses your pattern, a random salt and 600,000 rounds of PBKDF2-HMAC-SHA256. On supported phones, a hardware-backed device key also contributes to the derivation. Choose a hard-to-guess pattern.',
+        '設定新圖形時，SecureVault 會從圖形衍生出另一把金鑰（KEK），用來加密儲存在手機上的 DEK。衍生時會加入隨機鹽值，透過 PBKDF2-HMAC-SHA256 運算 60 萬次。支援的手機還會結合受硬體保護的裝置金鑰。請選擇難以猜測的圖形。'),
+      t('If you enable biometrics, a separate hardware-backed Android Keystore key adds another layer of encryption. Each use of that key requires strong biometric authentication. SecureVault tries StrongBox first when creating it on supported phones. It can also use other hardware-backed Keystore implementations.',
+        '開啟生物辨識後，Android Keystore 會用另一把受硬體保護的金鑰再加密一層。每次使用這把金鑰都需要通過強式生物辨識。建立這把金鑰時，支援的手機會優先嘗試 StrongBox，也可以使用其他受硬體保護的 Keystore 金鑰。'),
+      t('Locking the vault overwrites the main copy of the DEK with zeros. This limits how long the key stays in memory. If the operating system or SecureVault’s own process is compromised, a memory dump could still expose the key or a temporary copy.',
+        '上鎖時，SecureVault 會將 DEK 的主要副本覆寫為零，縮短金鑰留在記憶體裡的時間。如果作業系統或 SecureVault 自身的程序遭入侵，記憶體傾印仍可能暴露金鑰或暫存副本。'),
+      t('<a href="https://source.android.com/docs/security/app-sandbox" referrerpolicy="no-referrer">How the Android app sandbox works</a>',
+        '<a href="https://source.android.com/docs/security/app-sandbox?hl=zh-tw" referrerpolicy="no-referrer">閱讀 Android 官方的應用程式沙箱說明</a>')],
     ['encryption','lock', t('What does encryption protect?','加密能保護哪些資料？'),
       t('SecureVault uses AES-256-GCM for sensitive fields, photos and backup files. It generates a fresh random nonce for each encryption and checks the authentication tag before returning the content. The app has no account server and requests no internet permission in the Android release.','SecureVault 使用 AES-256-GCM 加密敏感欄位、照片與備份檔。每次加密都產生新的隨機初始值，解密時會先檢查驗證標籤。App 沒有帳號伺服器，Android 正式版也不要求網路權限。')],
     ['ecc','shield', t('Could breaking ECC expose my passwords?','如果 ECC 被破解，我的密碼會外洩嗎？'),
@@ -166,6 +174,11 @@ function index({t, lang, zh}) {
     ['quantum','atom', t('What about quantum computers?','量子電腦會影響保管庫的安全嗎？'),
       t('A sufficiently powerful quantum computer could use Shor’s algorithm to break ECC and RSA. That method does not apply to AES-256. Quantum search could still speed up attempts to guess an AES key.','足夠強大的量子電腦可以用 Shor 演算法破解 ECC 和 RSA。這種方法不適用於 AES-256，但量子搜尋仍可能加快嘗試不同 AES 金鑰的速度。'),
       t('This distinction applies to the encryption of your saved data. We make no claim that the entire app or your phone is quantum-resistant.','這項分析只涵蓋已儲存資料的加密方式。單憑這點，無法保證整個 App 或手機都能抵抗量子攻擊。')],
+    ['lost-words','key',t('I lost my recovery words. Can I still make a new backup?','復原詞遺失了，還能重新備份嗎？'),
+      t('If you can still unlock the original vault and verify your pattern again, you can replace the 24 words on that phone. Complete any required biometric checks. Record the new words offline, lock and reopen the vault, then make and verify a fresh encrypted backup.',
+        '如果你仍能在原手機解鎖保管庫、再次驗證圖形，並通過已啟用的生物辨識，就能更換 24 個復原詞。請離線記好新詞，依提示上鎖並重新解鎖，再建立並確認一份新的加密備份。'),
+      t('Unlocking the phone alone is not enough. Earlier backups still need the old words. If all you have is an old backup without its words, a new phrase cannot open it. <a href="guide.html#rekey">Practice changing your recovery phrase</a>.',
+        '只解開手機螢幕鎖還不夠。更換前的備份仍須使用舊詞。如果只剩舊備份且遺失了對應的詞，新詞也無法開啟它。<a href="guide.zh-Hant.html#rekey">練習更換復原詞</a>。')],
     ['recovery','backup',t('What if I lose my phone?','手機遺失時怎麼辦？'),
       t('Keep a tested encrypted backup away from your phone and the matching recovery words in a separate, offline location. The words recover the key. The file holds the data. FaradayLab can’t recover either for you. If you select a cloud folder, its provider handles uploads under its own policy.','請在手機以外的地方保存一份已測試的加密備份，並另外離線保管對應的復原詞。復原詞用來還原金鑰，檔案則保存資料。FaradayLab 無法代為取回兩者。若選擇雲端資料夾，上傳由該服務商依自己的政策處理。')],
     ['sensitive-data','phone',t('What should I keep out of my vault?','哪些資料不適合存放？'),
@@ -191,6 +204,7 @@ function index({t, lang, zh}) {
     <li>${icon(img)}<div><strong>${title}</strong><span>${desc}</span></div></li>`).join('')}
   </ul>
   <section id="features" class="block wrap">
+    ${safeStory(t)}
     <div class="eyebrow">${t('Features','功能介紹')}</div>
     <div class="features-heading">
       <h2>${t('Inside SecureVault','探索 SecureVault')}</h2>

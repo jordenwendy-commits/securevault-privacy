@@ -11,10 +11,10 @@ const repeat = (n, draw) => Array.from({length:n}, (_,i)=>draw(i)).join('');
 const logo = `<svg class="icon sv-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
   <path d="M12 1 3 5v6q0 8 9 12 9-4 9-12V5z"/><path d="m7 11 3.4 3.5L17 8" fill="none" stroke="white" stroke-width="1.6"/></svg>`;
 
-function item(i, drag=true, entry=entries[i]) {
+function item(i, drag=true, entry=entries[i], due=false) {
   const [name,color] = entry;
   return `<div class="sv-item">${drag?'<i class="sv-grip"></i>':''}<b style="background:${color}">${name[0]}</b>
-    <div><strong>${name}</strong><small>${sample}</small></div><time>2026-05-18</time></div>`;
+    <div><strong>${due?icon('backup'):''}${name}</strong><small>${sample}</small></div></div>`;
 }
 const group = (title,body) => `<div class="sv-section">${title}</div><div class="sv-group">${body}</div>`;
 const sheet = body => `<div class="sv-fade"><div class="sv-sheet">${body}</div></div>`;
@@ -47,7 +47,7 @@ export function screen(t, name, highlight=false) {
   const empty = `<div class="sv-empty">${icon('folder')}${t('Vault is empty<br>Tap + below to add','保管庫是空的<br>點擊右下角 + 新增')}${call(add,'green')}</div>`;
   const board = (count=3) => `<div class="sv-toolbar">${logo}<b>SecureVault</b>${icon('search')}
     ${target(icon('gear'),name==='gear')}${icon('more')}</div>
-    ${count ? repeat(count,i=>item(i)) : empty}
+    ${count ? repeat(count,i=>target(item(i),name==='restored' && i===0)) : empty}
     <div class="sv-add">${target(call(add),name==='add')}</div>`;
   const card = html => `<div class="sv-onboard"><div class="sv-card">${html}</div></div>`;
   const seed = `${keyHead(create,words)}${warn(noShot)}`;
@@ -63,6 +63,14 @@ export function screen(t, name, highlight=false) {
     ${photoTools()}
     <div class="sv-section">${secure}</div>`;
   const settings = bar(t('Settings &amp; Backup','設定與備份'));
+  const security = t('Security','安全性');
+  const change = t('Change recovery phrase','更換復原詞');
+  const changeDescription = t('Get 24 new words and seal the vault again inside the app','產生新的 24 個字，並在 App 內重新加密保管庫');
+  const securityPage = () => bar(security)+
+    group(t('Auto-lock','自動鎖定'),row('backup',t('Auto-lock timeout','自動鎖定時間'),t('1 minute','1 分鐘'),toggle))+
+    group(t('Advanced','進階'),
+      target(row('key',fill,t('Tap to choose an autofill service','點這裡選擇自動填入服務'),icon('chevron')),name==='autofill')+
+      target(row('refresh',change,changeDescription,icon('chevron')),name==='changeSetting'));
   const google = t('Google Drive','雲端硬碟');
   const files = `${bar('SecureVault Backups',icon('search'))}<div class="sv-path">${google}　›　SecureVault Backups</div>`;
   const chrome = url => `<div class="sv-chrome">${icon('globe')}<span>${url}</span>${icon('more')}</div>`;
@@ -71,6 +79,12 @@ export function screen(t, name, highlight=false) {
   const login = t('Website login','網站登入');
   const pin = t('Practice PIN','練習區 PIN');
   const pdf = t('Handout PDF','講義 PDF');
+  const interval = months => months ? t(`Every ${months} months`,`每 ${months} 個月`) : t('No reminder','不提醒');
+  const reminderField = (label,months) =>
+    `<div class="sv-reminder">${field(label,label===pin?'••••••':mask,'lock')}
+      <small>${t('Remind me to change it','定期更新提醒')}</small>
+      ${target(`<div class="sv-between">${icon('calendar')}<b>${interval(months)}</b>${icon('chevron')}</div>`,name==='setInterval' && label===login)}
+      ${months?`<small>${t('Last changed','上次更新')} 2026/03/01</small>`:''}</div>`;
   const photoTools = () => `<div class="sv-between sv-photo-tools"><span>${t('Encrypted photos','加密照片')}</span>
     ${icon('camera')}${target(icon('photo'),name==='photoAdd')}</div>`;
 
@@ -86,7 +100,8 @@ export function screen(t, name, highlight=false) {
         ${t('Use only for low-risk data. Keep banking credentials, identity documents and crypto wallet secrets out of your vault. Keep a separate, tested backup.',
         '建議僅保存即使遺失或外洩，也不致造成財務或隱私損害的低風險資料。請勿存放銀行憑證、身分證件或加密貨幣私鑰。請另行保留並測試備份。')}</div>
       ${target(call(create),name==='welcome')}${target(call(restore,'pale'),name==='recover')}`);
-    case 'generate': return card(`${seed}<div class="sv-ghost">${logo}</div>
+    case 'generate':
+    case 'newPhrase': return card(`${name==='generate'?seed:keyHead(change,words)+warn(noShot)}<div class="sv-ghost">${logo}</div>
       ${target(call(t('Generate 24-Word Recovery Phrase','產生 24 個字的復原詞')))}`);
     case 'words': return card(list);
     case 'rules': return card(list) + `<div class="sv-fade center"><div class="sv-card">
@@ -158,13 +173,39 @@ export function screen(t, name, highlight=false) {
           <div>${t('Add PIN','新增 PIN 碼')}</div><div>${t('Add Note','新增備註 (Note)')}</div>
           <small>•••</small></div>`:'');
     }
-    case 'autofill': return settings+group(t('SECURITY','安全性'),
-      row('lock',t('Pattern Lock','圖形鎖'),t('Pattern set','已設定'))+
-      row('fingerprint',t('Biometric Unlock','生物辨識解鎖'),'',toggle)+
-      row('shield',t('Screen security','螢幕安全（禁止截圖）'),'',toggle)+
-      row('phone',t('Blur in recent apps','背景時模糊畫面'),'',toggle)+
-      row('backup',t('Auto-lock timeout','自動鎖定時間'),t('1 minute','1 分鐘'),toggle)+
-      target(row('key',fill,t('Tap to choose SecureVault as the autofill service','點這裡把 SecureVault 設為自動填入服務'),icon('chevron'))));
+    case 'setInterval':
+    case 'intervalMenu':
+    case 'intervals':
+    case 'updateLogin': {
+      const menu = name==='intervalMenu';
+      const saveNow = name==='intervals' || name==='updateLogin';
+      return bar(edit,target(`<b>${save}</b>`,saveNow))+
+        group(course,reminderField(login,saveNow?3:0)+reminderField(pin,6))+
+        (menu?`<div class="sv-field-menu">${[0,3,6,12].map(m=>target(`<div>${interval(m)}</div>`,m===3)).join('')}</div>`:'');
+    }
+    case 'dueBanner':
+    case 'dueSheet': return `<div class="sv-toolbar">${logo}<b>SecureVault</b>${icon('search')}${icon('gear')}</div>
+      <div class="sv-due">${target(row('calendar',t('1 field is due for a change','有 1 個欄位該更新了'),'',icon('chevron')),name==='dueBanner')}</div>
+      ${item(0,true,[course,'#2563eb'],true)}${item(1)}${item(2)}${item(3)}`+
+      (name==='dueSheet'?sheet(`<strong>${t('Fields due for a change','該更新的欄位')}</strong>
+        ${target(row('refresh',login,course+' · '+t('due 2026/06/01','2026/06/01 到期'),icon('arrow')))}`):'');
+    case 'autofill':
+    case 'changeSetting': return securityPage();
+    case 'changeIntro':
+    case 'changeDone': {
+      const done = name==='changeDone';
+      return securityPage()+`<div class="sv-fade center"><div class="sv-card">
+        ${icon(done?'check':'refresh')}
+        <strong>${done?t('Recovery phrase changed','已更換復原詞'):change}</strong>
+        <div class="sv-risk">${done?t('Lock the vault and unlock it to finish. Make a new encrypted backup.','上鎖後重新解鎖以完成更換，並建立新的加密備份。'):changeDescription}
+          <p>${t('Earlier backups still require the old words.','更換前的備份仍需要舊的復原詞。')}</p>
+        </div>
+        ${target(call(done?t('Lock and finish','上鎖並完成'):t('Continue','繼續')))}
+      </div></div>`;
+    }
+    case 'confirmPattern': return securityPage()+sheet(`<strong>${change}</strong>
+      <small>${t('Confirm your pattern','確認你的解鎖圖形')}</small>
+      ${target(`<div class="sv-dots">${repeat(9,()=>'<i></i>')}</div>`)}`);
     case 'service': return bar(t('Autofill service','自動填入服務'))+
       group(t('Choose a service for apps and websites','選擇要在 App 和網站上自動填入帳號密碼的服務'),
         row('close',t('None','無'),'',radio(false))+row('globe','Google','',radio(false))+target(row('shield','SecureVault','',radio(true))));
@@ -183,12 +224,21 @@ export function screen(t, name, highlight=false) {
       `<div class="sv-search">${icon('search')}${t('Search platform or account…','搜尋平台或帳號…')}</div>
       <div class="sv-section">${t('Suggested','建議')}</div>${target(item(1,false))}
       <div class="sv-section">${t('All platforms','所有平台')}</div>${item(0,false)}${item(2,false)}`;
-    case 'backup': return settings+`<div class="sv-pro">☆　Premium Member</div>`+
+    case 'settingsSecurity':
+    case 'backup': return settings+
       group(t('DATA MANAGEMENT','資料管理'),
-        target(row('folder',folder,t('Encrypted backups to your folder or another place','把加密備份存到你選的資料夾或其他位置'),icon('chevron')))+
-        row('down',t('Import Backup','匯入備份'),t('Load an encrypted .svbackup file','載入 .svbackup 加密備份檔'),icon('chevron'))+
-        row('backup',t('Change recovery phrase','更換復原詞'),'',icon('chevron')))+
+        target(row('folder',folder,t('Encrypted backups to your folder or another place','把加密備份存到你選的資料夾或其他位置'),icon('chevron')),name==='backup')+
+        row('down',t('Import Backup','匯入備份'),t('Load an encrypted .svbackup file','載入 .svbackup 加密備份檔'),icon('chevron')))+
+      group(security,target(row('shield',security,t('Pattern and fingerprint','圖形＋指紋'),icon('chevron')),name==='settingsSecurity'))+
       group(t('APPEARANCE','外觀設定'),row('phone',t('Theme','主題'),t('System default','跟隨系統')));
+    case 'freshBackup':
+    case 'backupChecked': return bar(folder)+`<div class="sv-backup">
+      ${row('folder','SecureVault Backups')}
+      ${row('backup',t('Last backup','上次備份')+' · '+(name==='freshBackup'?'2026/05/18':'2026/06/01 09:41'))}
+      ${call(icon('folder')+t('Choose folder','選擇資料夾'),'pale')}
+      ${target(call(icon('backup')+t('Back up now','立即備份'),'pale'),name==='freshBackup')}
+      ${call(icon('file')+t('Back up elsewhere','備份到其他位置'),'pale')}
+      ${name==='backupChecked'?row('check',t('Backup complete','備份完成')):''}</div>`;
     case 'elsewhere': return bar(folder)+`<div class="sv-backup">
       ${t('Backups are encrypted files saved to a folder you choose. SecureVault has no internet access, so it never uploads anything itself.',
         '備份是加密檔案，會存到你選的資料夾。SecureVault 沒有網路權限，自己不會上傳任何東西。')}

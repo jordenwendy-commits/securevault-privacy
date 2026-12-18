@@ -37,7 +37,15 @@ for (const suffix of ['', '.zh-Hant']) {
   assert(views.get('password-12')?.includes('sv-photoAdd-view'), 'Check the photo tutorial link');
   assert(views.get('password-12').includes('<a href="#autofill">'), 'Keep the optional photo lesson skippable');
   assert(views.get('password-13')?.includes('src="assets/recipe.svg"'), 'Use the local recipe sample');
-  assert.deepEqual(ids.filter(id=>!id.includes('-')), ['create','password','autofill','backup']);
+  assert.deepEqual(ids.filter(id=>!id.includes('-')), ['create','password','autofill','backup','reminders','rekey']);
+  assert(views.get('reminders-3')?.includes('sv-intervalMenu-view'));
+  assert(views.get('reminders-6')?.includes('sv-dueSheet-view'));
+  assert(views.get('rekey-4')?.includes('sv-confirmPattern-view'));
+  assert(views.get('rekey-12')?.includes('sv-backupChecked-view'));
+  const home = readFileSync(join(root,'index'+suffix+'.html'),'utf8');
+  for (const chapter of ['reminders','rekey']) {
+    assert(home.includes(`href="guide${suffix}.html#${chapter}"`), 'Missing homepage lesson ' + chapter);
+  }
   if (sharedSteps) assert.deepEqual(ids, sharedSteps, 'Step URLs differ between languages');
   sharedSteps = ids;
   assert(!/<(form|input|textarea|video|iframe)\b|contenteditable/i.test(guide), 'Keep demos input-free');
@@ -55,15 +63,18 @@ console.log('Checked ' + sharedSteps.length + ' tutorial steps in both languages
 for (const suffix of ['', '.zh-Hant']) {
   const page = readFileSync(join(root,'compare'+suffix+'.html'),'utf8');
   const peers = [...page.matchAll(/<article class="comparison" id="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
-  assert.deepEqual(peers.map(match=>match[1]), ['google','bitwarden','1password','keepassdx']);
+  assert.deepEqual(peers.map(match=>match[1]), ['google','bitwarden','1password','keepassdx','enpass']);
   for (const [,id,body] of peers) {
     assert(page.includes(`href="#${id}" aria-controls="${id}"`), 'Missing selector for ' + id);
     assert(body.includes(`href="guide${suffix}.html#`), 'Missing tutorial for ' + id);
     const strengths = body.match(/<tbody>\s*<tr class="advantages">([\s\S]*?)<\/tr>/)?.[1];
     assert(strengths, 'Lead with strengths for ' + id);
     assert.equal((strengths.match(/<td>[^<]+<\/td>/g)||[]).length,2, 'Explain both products’ strengths for ' + id);
-    assert.equal((body.match(/scope="row"/g)||[]).length,9, 'Missing comparison criteria for ' + id);
-    assert.equal((body.match(/<td>/g)||[]).length,18, 'Incomplete columns for ' + id);
+    assert.equal((body.match(/scope="row"/g)||[]).length,11, 'Missing comparison criteria for ' + id);
+    assert.equal((body.match(/<td>/g)||[]).length,22, 'Incomplete columns for ' + id);
+    for (const chapter of ['reminders','rekey']) {
+      assert(body.includes(`class="row-lesson" href="guide${suffix}.html#${chapter}"`), 'Missing row link for ' + id);
+    }
     const citations = body.match(/href="https:\/\/[^"]+"/g) || [];
     assert(citations.length >= 2, 'Check sources for ' + id);
     assert(!body.includes('undefined'), 'Missing translated value for ' + id);
@@ -75,6 +86,18 @@ for (const [name,lang] of [['index.html','en'], ['index.zh-Hant.html','zh-Hant']
   const hero = home.match(/<section class="hero"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert(hero?.replace(/<[^>]*>/g,'').includes('We can’t lose what we never hold.'), 'Missing brand line in ' + name);
   assert(home.includes('<details id="vault-storage"'), 'Missing vault storage explanation in ' + name);
+  const key = home.match(/<details id="vault-key"[^>]*>([\s\S]*?)<\/details>/)?.[1];
+  for (const term of ['UID','Linux','SELinux','source.android.com/docs/security/app-sandbox']) {
+    assert(key?.includes(term), 'Missing ' + term + ' in the Android isolation explanation in ' + name);
+  }
+  const story = home.match(/<section id="safe"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert(story && home.includes('assets/safe.js') && home.includes('assets/safe.css'), 'Missing vault animation in ' + name);
+  const panels = [...story.matchAll(/<div id="(safe-part-\d+)">([\s\S]*?)<\/div>/g)];
+  assert.deepEqual(panels.map(([,id,body])=>{
+    assert(story.includes(`aria-controls="${id}"`) && body.includes('<h3>'), 'Missing animation heading or control for ' + id);
+    return (body.match(/<li><strong>[^<]+<\/strong><p>[^<]+<\/p><\/li>/g) || []).length;
+  }), [3,4], 'Keep the backup and daily access steps readable without JavaScript');
+  assert(!/<(form|input|textarea|video|iframe)\b|contenteditable/i.test(story), 'Keep the animation input-free');
   assert(hero.includes('href="#logo"'), 'Missing link to the logo story in ' + name);
   assert.equal((home.match(/class="layer (gate|shield|core)"/g) || []).length, 3);
   assert(home.includes('aria-controls="logo-art"') && home.includes('id="logo-art"'));

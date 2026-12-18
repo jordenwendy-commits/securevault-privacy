@@ -4,8 +4,8 @@
 .guide-head { justify-content:space-between; padding:22px 0; gap:2em; border-bottom:1px solid var(--line) }
 .guide-head small { display:none }
 .guide-head h1 { font-size:clamp(1.35rem,2.1vw,2rem); white-space:nowrap }
-.chapters { gap:6px }
-.chapters a { color:var(--muted); font-weight:630; font-size:clamp(.82rem,1.03vw,1rem); gap:.6em; padding:.78em 1.23em; border:1px solid transparent; border-radius:50px; white-space:nowrap }
+.chapters { gap:4px; flex-wrap:wrap }
+.chapters a { color:var(--muted); font-weight:630; font-size:clamp(.82rem,1.03vw,1rem); gap:.5em; padding:.78em .92em; border:1px solid transparent; border-radius:50px; white-space:nowrap }
 .chapters span { font-size:.81em; font-variant-numeric:tabular-nums; color:var(--dim) }
 .chapters a:hover,.chapters a[aria-current] { background:#0b233c; color:var(--sky); border-color:#245383 }
 .chapters [aria-current] span { color:inherit }
@@ -58,6 +58,15 @@
 .sv-save-view .sv-target { padding-inline:.25em }
 .sv-pattern-view .sv-target,.sv-unlock-view .sv-target { margin:1.5em 0 }
 .sv-target .sv-dots { margin:0 auto; padding:6% }
+.sv-confirmPattern-view .sv-target { margin:1.5em 0 }
+.sv-restored-view .sv-target { margin:1em }
+.sv-restored-view .sv-target .sv-item { margin:0 }
+.sv-changeSetting-view .sv-target,.sv-settingsSecurity-view .sv-target { margin-block:.45em }
+@media (min-width:721px) and (max-width:1160px) {
+  .guide-head .chapters { display:grid; grid-template-columns:repeat(3,1fr); gap:5px 12px }
+  .guide-head .chapters a { justify-content:center; padding:.55em .8em; border:1px solid var(--line) }
+  .guide-head .chapters a[aria-current] { border-color:#245383 }
+}
 @media (max-width:1080px) {
   .guide-head { gap:12px }
   .chapters a { padding:10px; font-size:.83rem }
