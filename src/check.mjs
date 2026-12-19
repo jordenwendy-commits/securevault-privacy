@@ -66,6 +66,17 @@ for (const suffix of ['', '.zh-Hant']) {
     ['rekey-11','backupFolderChange'], ['rekey-12','backupFolderComplete'],
     ['security-5','rootBlockSubtitle']
   ]) assert(views.get(step)?.includes(ui(label,values)),'Check Android '+label+' on '+step);
+  // Check the written instructions independently of labels in the simulated phone.
+  const instructions = id => views.get(id).split('<div class="demo">')[0];
+  const picker = instructions('autofill-7');
+  assert(picker.includes(ui('autofillNewPassword')) && picker.includes('shop.example.com'));
+  assert(picker.includes(suffix ? '可能會隱藏' : 'may hide'), 'Explain the conditional password action');
+  const elsewhere = instructions('backup-4');
+  assert(elsewhere.includes(ui('backupFolderBackUpElsewhere')) && elsewhere.includes('Drive'));
+  assert(elsewhere.includes(suffix ? '沒有讀回' : 'does not read the file back'));
+  assert(!elsewhere.includes(ui('backupFolderComplete')), 'A system save is not a checked folder backup');
+  const checked = instructions('rekey-12');
+  assert(checked.includes(ui('backupFolderComplete')) && checked.includes(suffix ? '確認上傳' : 'confirm the upload'));
   assert.equal((guide.match(/class="hint-toggle" aria-pressed="true" hidden/g)||[]).length,ids.length-1);
   assert(views.get('password-7')?.includes('sv-editCourse-view'), 'Check the multiple-password tutorial link');
   assert(views.get('password-12')?.includes('sv-photoAdd-view'), 'Check the photo tutorial link');
