@@ -16,6 +16,19 @@ for (const section of ['privacy', 'terms']) {
   const files = html(dir);
   assert.equal(files.length, 13, 'Check the supported legal languages');
   pages.push(...files.map(file => join(dir,file)));
+  const prior = join(root,'archive','2026-12-18',section);
+  assert.deepEqual(html(prior).sort(), files.sort());
+  for (const file of files) {
+    pages.push(join(prior,file));
+    const body = readFileSync(join(dir,file), 'utf8');
+    assert(body.includes('../archive/2026-12-18/'+section+'/'+file));
+    assert(body.includes('<article data-app-version="'+android.legalVersion+'">'));
+    const notes = body.split('</details>').at(-1);
+    if (section === 'privacy') {
+      assert(notes.includes('30') && notes.includes('5'), 'Check Autofill and backup retention in '+file);
+      assert(!notes.includes('2026-12-17'));
+    }
+  }
 }
 for (const name of html(join(root,'terms'))) {
   const terms = readFileSync(join(root,'terms',name),'utf8');
@@ -68,6 +81,10 @@ for (const suffix of ['', '.zh-Hant']) {
   ]) assert(views.get(step)?.includes(ui(label,values)),'Check Android '+label+' on '+step);
   // Check the written instructions independently of labels in the simulated phone.
   const instructions = id => views.get(id).split('<div class="demo">')[0];
+  assert(instructions('autofill-5').includes('href="#password-6"') && views.get('password-6').includes('sv-copy-view'));
+  for (const [id,key] of [['autofill-2','security'], ['security-4','screenGuardSecureTitle'], ['security-6','autoLockTimeout']]) {
+    assert(instructions(id).includes(ui(key)), 'Check the instruction label on '+id);
+  }
   const picker = instructions('autofill-7');
   assert(picker.includes(ui('autofillNewPassword')) && picker.includes('shop.example.com'));
   assert(picker.includes(suffix ? '可能會隱藏' : 'may hide'), 'Explain the conditional password action');

@@ -119,6 +119,7 @@ function policy(lang,t) {
   const body = source.match(/<body>([\s\S]*?)<\/body>/)[1];
   const nav = body.match(/<nav>(.*?)<\/nav>/)[1];
   const text = body.slice(body.indexOf('<h1>')).replaceAll('../terms/','terms/')
+    .replaceAll('../archive/','archive/')
     .replace('>Terms of Service</a>', t('>Terms of Service</a>', '>服務條款</a>'))
     .replaceAll('h2>','h3>').replaceAll('h1>','h2>');
   return `<section id="privacy" class="policy">

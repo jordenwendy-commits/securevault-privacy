@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { renderAppText } from './legal.mjs';
 import { android, models, theoremCount } from './source.mjs';
 
 const repository = process.argv[2];
@@ -34,6 +35,17 @@ for (const page of localesOnWeb) {
   for (const type of ['terms','privacy']) {
     const archive = read(legalRoot+type+'_'+locale+'.md',android.legalCommit).trim();
     assert.equal(strings[type+'Content'].trim(), archive, 'Archived Android text differs for '+page);
+    const web = readFileSync(new URL('../'+type+'/'+page, import.meta.url), 'utf8');
+    const copy = web.match(/<article data-app-version="([^"]+)">\n([\s\S]*?)\n<\/article>/);
+    assert.equal(copy?.[1], android.legalVersion, 'Wrong version in '+type+'/'+page);
+    assert.equal(copy[2], renderAppText(archive), 'App text differs in '+type+'/'+page);
+    if (type === 'privacy') {
+      const notes = web.split('</details>').at(-1);
+      for (const n of [2,5,8]) {
+        const paragraph = archive.split('## ')[n].split('\n\n')[1];
+        assert(notes.includes(renderAppText(paragraph).slice(0,-4)), 'Review privacy details in '+page);
+      }
+    }
   }
 }
 console.log('Checked the in-app consent version and '+localesOnWeb.length+' archived locale pairs.');
