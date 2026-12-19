@@ -43,3 +43,9 @@ body > p:last-child { border-top:1px solid var(--line); margin-top:2.3rem; paddi
   p { widows:3; orphans:3 }
   .refund-link::after { content:" (" attr(href) ")"; font-size:9pt }
 }
+
+.app-text { margin:1rem 0 .4rem; padding:.25rem 1rem; border:1px solid var(--line); border-radius:.6rem }
+.app-text summary { cursor:pointer; color:var(--accent); font-weight:650; padding:.6rem 0 }
+.app-text summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+.app-text article { border-top:1px solid var(--line); padding-bottom:1rem }
+.prior-notice { font-size:.92rem; display:inline-block; padding:.55rem 0 }

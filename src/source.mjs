@@ -3,13 +3,13 @@ export const android = {
   version: '1.1.0+4',
   commit: 'd2fe01b5a909680f68fff04aa92a213686e6e011',
   // Android screens and localized text can be checked independently of the formal models.
-  uiCommit: '2931b30599a6f59dcb85bdb6940d30776e7f1409',
+  uiCommit: 'ca089b8f66a59f41c13ded8d5f69fec23219bbad',
   // The launcher icon and Android unlock flow have a separate review baseline.
   logoCommit: '500b3c0b32a54c97cdbc9d810c725fe4faf59f43',
   // The web clarification does not change the in-app consent version.
-  legalCommit: '500b3c0b32a54c97cdbc9d810c725fe4faf59f43',
-  legalVersion: '2026-12-17',
-  webNotice: '2026-12-18',
+  legalCommit: 'ca089b8f66a59f41c13ded8d5f69fec23219bbad',
+  legalVersion: '2026-12-19',
+  webNotice: '2026-12-19',
   reviewed: '2026-12-18',
   lean: '4.15.0'
 };
