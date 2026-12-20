@@ -121,8 +121,10 @@
 .sv-ui:has(.sv-editor) { background:#f6f7f9 }
 .sv-edit-name,.sv-icon-setting,.sv-value-row,.sv-edit,.sv-actions { display:flex; align-items:center; gap:.7em }
 .sv-edit-name,.sv-icon-setting { color:#535963; font-size:.84em }
-.sv-icon-setting { padding:.45em 0 }
-.sv-icon-setting.sv-blue { color:var(--blue); margin-bottom:.85em }
+.sv-icon-setting { padding:.32em 0 }
+.sv-icon-setting.sv-blue { color:var(--blue) }
+.sv-icon-setting.sv-blue + .sv-icon-setting.sv-blue { margin-bottom:.48em }
+.sv-app-grid { flex:none; width:1.35em; height:1.35em; background:radial-gradient(circle, currentColor 33%, transparent 37%) 0 0 / calc(100% / 3) calc(100% / 3) }
 .sv-edit-name .i-handle { margin-left:auto }
 .sv-edit-name .i-minus { color:#b2b8c0 }
 .sv-editor .sv-field { gap:.55em; margin:.42em 0 .8em; min-height:2.8em }
@@ -172,7 +174,8 @@
 .sv-shop strong::before { content:""; display:inline-block; width:.93em; height:.84em; background:#e87908; margin-right:.42em; border-radius:.12em .12em .3em .3em }
 .sv-shop small { margin-top:2em }
 .sv-input,.sv-search { padding:.64em .74em; border:1px solid #74787c; margin:.3em 0 .6em; font-size:.92em; min-height:3em; border-radius:.3em }
-.sv-suggest { background:white; box-shadow:0 .16em .6em #0003; padding:.8em; font-size:.9em }
+.sv-suggest { display:flex; align-items:center; gap:.5em; min-height:3em; padding:.5em .75em; background:white; box-shadow:0 .16em .6em #0003; font-size:.9em }
+.sv-suggest img { flex:none; width:1.5em; height:1.5em }
 .sv-call.orange { background:#ce6103; margin-top:1.2em }
 .sv-search { margin:.25em 1em; font-size:.89em }
 .sv-picker-view .sv-row { padding:.75em 1em }

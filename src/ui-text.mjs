@@ -69,6 +69,7 @@ export const messages = {
   highSecuritySubtitle: ["Asks for your fingerprint (or pattern) again before showing or copying passwords, autofill, history, photos and changes to security settings. Not asked again for 30 seconds.","顯示或複製密碼、自動填入、歷史紀錄、照片，以及更改安全設定前，會再驗證一次指紋（或圖形）。30 秒內不會再問。"],
   highSecurityTitle: ["High-security mode","高安全模式"],
   iConfirmBackup: ["I confirm I have written down all 24 words","我確認已抄寫復原詞的全部 24 個字"],
+  iconFromInstalledApp: ["Choose from apps on this phone","從手機上的 App 選擇"],
   iconFromPhotos: ["Choose from photos","從相簿選擇"],
   iconNone: ["Shows the first letter","顯示第一個字"],
   iconTitle: ["Icon","圖示"],

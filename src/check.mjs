@@ -73,7 +73,7 @@ for (const suffix of ['', '.zh-Hant']) {
   const ui = labels(suffix?(_,zh)=>zh:en=>en);
   for (const [step,label,values] of [
     ['create-5','verificationProgress'], ['create-6','drawPatternFirst',{count:4}],
-    ['password-2','iconFromPhotos'], ['password-9','identityField'], ['password-13','photosTitle'],
+    ['password-2','iconFromPhotos'], ['password-2','iconFromInstalledApp'], ['password-9','identityField'], ['password-13','photosTitle'],
     ['autofill-5','autofill_fill_with_app'], ['backup-2','backupFolderChoose'],
     ['rekey-3','changeWordsIntro'], ['rekey-8','changeWordsDone'],
     ['rekey-11','backupFolderChange'], ['rekey-12','backupFolderComplete'],
@@ -85,6 +85,10 @@ for (const suffix of ['', '.zh-Hant']) {
   for (const [id,key] of [['autofill-2','security'], ['security-4','screenGuardSecureTitle'], ['security-6','autoLockTimeout']]) {
     assert(instructions(id).includes(ui(key)), 'Check the instruction label on '+id);
   }
+  assert(instructions('password-2').includes(ui('iconFromInstalledApp')), 'Check the app picker label');
+  const suggestion = views.get('autofill-5').match(/<div class="sv-suggest">([\s\S]*?)<\/div>/)?.[1];
+  assert(suggestion?.includes('src="assets/securevault.png"') && suggestion.includes('alt=""') &&
+    suggestion.includes(ui('autofill_fill_with_app')), 'Keep the local decorative logo and fill label together');
   const picker = instructions('autofill-7');
   assert(picker.includes(ui('autofillNewPassword')) && picker.includes('shop.example.com'));
   assert(picker.includes(suffix ? '可能會隱藏' : 'may hide'), 'Explain the conditional password action');
