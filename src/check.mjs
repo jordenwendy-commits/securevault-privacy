@@ -86,6 +86,15 @@ for (const suffix of ['', '.zh-Hant']) {
     assert(instructions(id).includes(ui(key)), 'Check the instruction label on '+id);
   }
   assert(instructions('password-2').includes(ui('iconFromInstalledApp')), 'Check the app picker label');
+  const personal = instructions('autofill-5').match(/<details class="personal-info">([\s\S]*?)<\/details>/)?.[1];
+  assert.equal(personal?.match(/<li>/g)?.length,3,'Keep the optional personal info steps separate from sign-in');
+  for (const phrase of suffix
+    ? ['新增欄位','個人資料','用 SecureVault 填入個人資料','填入']
+    : ['Add Field','Personal info','Fill personal info with SecureVault','Fill']) {
+    assert(personal.includes('<b>'+phrase+'</b>'),'Check the personal info label '+phrase);
+  }
+  assert(personal.includes(suffix?'只會填這一格':'only that box') && personal.includes(suffix?'取消':'cancel'),
+    'Confirm the destination and explain single-field filling');
   const suggestion = views.get('autofill-5').match(/<div class="sv-suggest">([\s\S]*?)<\/div>/)?.[1];
   assert(suggestion?.includes('src="assets/securevault.png"') && suggestion.includes('alt=""') &&
     suggestion.includes(ui('autofill_fill_with_app')), 'Keep the local decorative logo and fill label together');

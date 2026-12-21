@@ -363,6 +363,24 @@ function lessons(t) {
   ];
 }
 
+// Optional form flow, separate from the sign-in demo. Labels checked against
+// SecureVault 28b376c717de30d744d25116b3975c91e419bad3 (app_en/zh.arb and the Android autofill menu).
+function personalInfo(t) {
+  return `<details class="personal-info">
+    <summary>${t('Fill in a form for yourself or a family member','如何替自己或家人填表？')}${icon('chevron')}</summary>
+    <ol>
+      <li>${t('Create a separate vault entry for each person. Ask permission before saving a family member’s details. Choose <b>Add Field</b> → <b>Personal info</b>. Name the field (for example, “Family name”), enter its value and save. Tags are optional.',
+        '每人各存一筆。替家人儲存前，請先取得同意。選「<b>新增欄位</b>」→「<b>個人資料</b>」，自行取名（例如「英文姓」），輸入內容後儲存。標籤可留空。')}</li>
+      <li>${t('Tap a text field and choose <b>Fill personal info with SecureVault</b>. Unlock if prompted. Search by person, field name or tag.',
+        '點選表單的文字欄位，選「<b>用 SecureVault 填入個人資料</b>」。依提示解鎖後，可用人名、欄位名稱或標籤搜尋。')}</li>
+      <li>${t('Select a result. Check the person, field and destination app or website. If anything looks wrong, cancel. Tap <b>Fill</b> to fill only that box.',
+        '選取後，核對人名、欄位名稱和接收資料的 App 或網站。有疑慮就取消。按「<b>填入</b>」只會填這一格。')}</li>
+    </ol>
+    <p>${t('If the form gives Android too little information, the option may be missing. Use the form’s picker for dates and times.',
+      '若表單提供給 Android 的資訊不足，選單可能不會出現。日期和時間請用表單的選擇器填寫。')}</p>
+  </details>`;
+}
+
 const number = n => String(n).padStart(2,'0');
 const idFor = (lesson,i) => lesson.id+(i?'-'+(i+1):'');
 export function guide({t}) {
@@ -388,7 +406,7 @@ export function guide({t}) {
           <div class="sv-kicker">${icon('android')} SecureVault <span>·</span> ${chapter.title}</div>
           <h2 id="title-${id}" tabindex="-1">${title}</h2>
           <p>${body}</p>
-          <aside>${icon('info')}<div>${tip}</div></aside>
+          <aside>${icon('info')}<div>${tip}</div></aside>${id==='autofill-5'?personalInfo(t):''}
         </div>
         <div class="demo">${last?'':`<a class="demo-next" href="#${next.id}" aria-label="${nextText} · ${next.title}">`}
           <div class="device" aria-hidden="true">${device(t,view,!last)}</div>${last?'':'</a>'}
