@@ -16,13 +16,20 @@ for (const section of ['privacy', 'terms']) {
   const files = html(dir);
   assert.equal(files.length, 13, 'Check the supported legal languages');
   pages.push(...files.map(file => join(dir,file)));
-  const prior = join(root,'archive','2026-12-18',section);
+  const prior = join(root,'archive','2026-12-19',section);
+  const older = join(root,'archive','2026-12-18',section);
+  assert.deepEqual(html(older).sort(), files.sort());
   assert.deepEqual(html(prior).sort(), files.sort());
   for (const file of files) {
-    pages.push(join(prior,file));
+    pages.push(join(prior,file), join(older,file));
+    const archived = readFileSync(join(prior,file),'utf8');
+    assert(archived.includes('../../2026-12-18/'+section+'/'+file));
+    assert(archived.includes('<article data-app-version="2026-12-19">'));
     const body = readFileSync(join(dir,file), 'utf8');
-    assert(body.includes('../archive/2026-12-18/'+section+'/'+file));
+    assert(body.includes('../archive/2026-12-19/'+section+'/'+file));
     assert(body.includes('<article data-app-version="'+android.legalVersion+'">'));
+    const article = page => page.match(/<article [^>]+>([\s\S]*?)<\/article>/)[1];
+    if (section === 'terms') assert.equal(article(body),article(archived),'Terms text must stay unchanged in '+file);
     const notes = body.split('</details>').at(-1);
     if (section === 'privacy') {
       assert(notes.includes('30') && notes.includes('5'), 'Check Autofill and backup retention in '+file);
