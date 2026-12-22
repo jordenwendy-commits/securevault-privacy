@@ -101,10 +101,11 @@ ${name==='backup'?'':group(security,target(row('shield',security,ui('securitySta
       ui('screenGuardSecureSubtitle'),toggle);
     const display = secureScreen+row('blur',ui('screenGuardBlurTitle'),
         ui('screenGuardBlurSubtitle'),toggle);
+    const clipboard = row('copy',ui('clipboardAutoClearTitle'),ui('clipboardAutoClearSubtitle'),toggle);
     const root = row('verified',ui('rootBlockTitle'),
       ui('rootStatusClean')+'<br>'+ui('rootBlockSubtitle'),toggle);
     const protection = group(ui('securityGroupProtection'),
-      target(high,name==='highMode')+target(display,name==='screenGuard')+target(root,name==='rootGuard'));
+      target(high,name==='highMode')+target(display,name==='screenGuard')+clipboard+target(root,name==='rootGuard'));
     const timeout = group(ui('securityGroupAutoLock'),row('timer',ui('autoLockTimeout'),'1'+ui('minutesAbbr'),toggle)+
       target('<div class="sv-timeout"><i></i></div>',name==='timer'));
     const advanced = group(ui('securityGroupAdvanced'),
@@ -226,7 +227,8 @@ ${empty?'':'<div class="sv-strength"></div>'}
           ${target(`<div>${ui('newPassword')}</div>`)}
           <div>${ui('newPin')}</div><div>${ui('newNote')}</div>
           <div>${ui('fieldTypeCryptoPhrase')}</div><div>${ui('fieldTypeCryptoAddress')}</div>
-          <div>${ui('fieldTypeApiKey')}</div><div>${ui('identityField')}</div></div>`:'');
+          <div>${ui('fieldTypeApiKey')}</div><div>${ui('identityField')}</div>
+          <div>${ui('personalInfoField')}</div></div>`:'');
     }
     case 'setInterval':
     case 'intervalMenu':

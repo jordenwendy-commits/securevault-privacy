@@ -13,14 +13,14 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 
 ## Android source revision
 
-官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），介面查核日期 2026-12-21，政策查核日期 2026-12-21。
+官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），介面查核日期 2026-12-22，政策查核日期 2026-12-21。
 
 | Scope | SecureVault source commit |
 | --- | --- |
 | Consumer notices and privacy details (`android.legalCommit`) | `1634b2e54583617f8d35a21fc9386f908952746d` |
 | [Animated logo and Android unlock order](index.html#logo) (`android.logoCommit`) | `500b3c0b32a54c97cdbc9d810c725fe4faf59f43` |
-| Android screen simulations and localized labels (`android.uiCommit`) | `bf50e59665b141b6b5505e839ce32e26f6bb513d` |
-| Product descriptions and Lean index (`android.commit`) | `d2fe01b5a909680f68fff04aa92a213686e6e011` |
+| Android screen simulations and localized labels (`android.uiCommit`) | `5fc66da68b165495628786c8c0a9d1646ce31183` |
+| Product descriptions and Lean index (`android.commit`) | `5fc66da68b165495628786c8c0a9d1646ce31183` |
 
 Use each area's full revision to compare updates. Multiple source changes can share one Android version number.
 
@@ -33,7 +33,7 @@ When reviewing this sequence, check `pattern_lock_service.dart` and `storage_ser
 | Platform list and text size | [Preview](index.html#feature-8), [lesson](guide.html#size) | `vault_list_item.dart`, `settings_service.dart`, `main.dart` |
 | Unlock, protection, auto-lock and advanced options | [Preview](index.html#feature-9), [lesson](guide.html#security), [FAQ](index.html#high-security) | `settings_screen.dart`, `sensitive_gate.dart`, `security_defaults.dart`, `dashboard_screen.dart` |
 | Encrypted folder sync | [Comparison](compare.html), [sync model](verification.html#SyncDecision) | `folder_sync_service.dart`, `sync_offer_sheet.dart`, `dashboard_screen.dart` |
-| Lean 4.15.0 | [Theorem index](verification.html#Lockout) | `formal/SecureVaultFormal.lean` and its four imports |
+| Lean 4.15.0 | [Theorem index](verification.html#Lockout) | `formal/SecureVaultFormal.lean` and its nine imports. Four examples are explained in detail. The index lists 154 declarations, including helpers, at the source revision above. |
 
 The [source record](src/source.mjs) lists the model declarations in source order. The counts include helper results and examples. The sync consent rule describes the model. Check the Android implementation separately before promising a fresh prompt if inputs change during a full load.
 

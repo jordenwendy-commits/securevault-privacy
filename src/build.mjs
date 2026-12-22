@@ -268,7 +268,7 @@ function index({t, lang, zh}) {
     <div class="section-lead">
       <div class="eyebrow">${t('Formal verification','形式化驗證')}</div>
       <h2>${t('What can we prove?','我們能證明什麼？')}</h2>
-      <p>${t('Can an older backup bring back a deleted login? What if a recovery phrase change stops halfway? Explore four Lean models of sync, recovery, pattern delays and background locking.','舊備份會讓已刪除的帳號重新出現嗎？更換復原詞時突然關機怎麼辦？透過四個 Lean 模型，了解同步決策、復原詞更換、圖形錯誤等待與背景鎖定的規則。')}</p>
+      <p>${t('Can an older backup bring back a deleted login? What if a recovery phrase change stops halfway? Explore four examples from the nine Lean models in the index.','舊備份會讓已刪除的帳號重新出現嗎？更換復原詞時突然關機怎麼辦？從九個 Lean 模型中選出四個例子，帶你了解同步、復原詞更換、圖形錯誤等待與背景鎖定。')}</p>
       <a class="text-link" href="${path('verification',zh)}">${t('Explore the proofs','探索形式化證明')} ${icon('arrow')}</a>
     </div>
   </section>

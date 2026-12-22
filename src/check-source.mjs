@@ -77,7 +77,7 @@ const imports = [...read('formal/SecureVaultFormal.lean').matchAll(/^import Secu
 assert.deepEqual(imports.map(m=>m[1]), Object.keys(models), 'Review the list of imported models');
 for (const [model,expected] of Object.entries(models)) {
   const source = read(`formal/SecureVaultFormal/${model}.lean`);
-  const declarations = [...source.matchAll(/^theorem (\S+)/gm)].map(m=>m[1]);
+  const declarations = [...source.matchAll(/^(?:theorem|lemma) (\S+)/gm)].map(m=>m[1]);
   assert.deepEqual(declarations, expected, 'Review theorem names in '+model);
 }
 console.log(`Android ${android.version} (${android.commit.slice(0,12)}), Lean ${android.lean}, ${imports.length} models, ${theoremCount} theorem names match.`);

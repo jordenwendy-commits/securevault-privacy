@@ -32,6 +32,8 @@ for (const section of ['privacy', 'terms']) {
     if (section === 'terms') assert.equal(article(body),article(archived),'Terms text must stay unchanged in '+file);
     const notes = body.split('</details>').at(-1);
     if (section === 'privacy') {
+      assert(notes.lastIndexOf('class="prior-notice"') > notes.lastIndexOf('</p>'),
+        'Keep the archive link after the current notice in '+file);
       assert(notes.includes('30') && notes.includes('5'), 'Check Autofill and backup retention in '+file);
       assert(!notes.includes('2026-12-17'));
     }
@@ -108,6 +110,15 @@ for (const suffix of ['', '.zh-Hant']) {
   const suggestion = views.get('autofill-5').match(/<div class="sv-suggest">([\s\S]*?)<\/div>/)?.[1];
   assert(suggestion?.includes('src="assets/securevault.png"') && suggestion.includes('alt=""') &&
     suggestion.includes(ui('autofill_fill_with_app')), 'Keep the local decorative logo and fill label together');
+  const fields = views.get('password-9').split('class="sv-field-menu"')[1];
+  assert(fields?.includes(ui('identityField')) &&
+    fields.indexOf(ui('personalInfoField')) > fields.indexOf(ui('identityField')));
+  for (const id of ['security-3','security-4','security-5']) {
+    const screen = views.get(id).split('class="demo"')[1];
+    const names = ['screenGuardBlurTitle','clipboardAutoClearTitle','clipboardAutoClearSubtitle','rootBlockTitle'];
+    const positions = names.map(key => screen.indexOf(ui(key)));
+    assert(positions.every((at,i) => at >= 0 && (!i || at > positions[i-1])), 'Wrong protection order on '+id);
+  }
   const picker = instructions('autofill-7');
   assert(picker.includes(ui('autofillNewPassword')) && picker.includes('shop.example.com'));
   assert(picker.includes(suffix ? '可能會隱藏' : 'may hide'), 'Explain the conditional password action');
@@ -141,7 +152,13 @@ for (const suffix of ['', '.zh-Hant']) {
   assert(verification.includes(android.commit.slice(0,12)) && verification.includes(android.version));
   assert.equal((verification.match(/<li><code>/g)||[]).length,theoremCount);
   for (const [model,names] of Object.entries(models)) {
-    const body = verification.split(`<section id="${model}">`)[1]?.split('</section>')[0];
+    const example = verification.split(`<section id="${model}">`)[1]?.split('</section>')[0];
+    const body = example ?? verification.split(`<details class="theorem-list" id="${model}">`)[1]?.split('</details>')[0];
+    if (!example) {
+      assert(body?.includes('<summary>'), 'Missing index for '+model);
+      assert.deepEqual([...body.matchAll(/<li><code>([^<]+)<\/code><\/li>/g)].map(m=>m[1]),names);
+      continue;
+    }
     assert(body && verification.includes(`href="#${model}"`), 'Missing Lean model '+model);
     const representative = body.match(/<code>([^<]+)<\/code>/)?.[1];
     assert(names.some(name=>model+'.'+name===representative), 'Check featured theorem for '+model);

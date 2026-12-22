@@ -59,6 +59,13 @@ export function verification({t,section}) {
     <div><dt>${t('Merge','逐筆合併')}</dt><dd>${t('Add the shop login. Keep the course login deleted.','加入商店帳號，保留課程帳號的刪除紀錄。')}</dd></div>
     <div><dt>${t('Load all','整份載入')}</dt><dd>${t('Both logins appear, including the deleted one.','兩筆帳號都會出現，包含已刪除的課程帳號。')}</dd></div>
   </dl>`;
+  const more = {
+    SyncCommit: t('Sync interruptions','同步中斷'),
+    FolderDiff: t('Folder changes','資料夾差異'),
+    SessionGate: t('Session checks','工作階段確認'),
+    RestoreFlow: t('Vault recovery','保管庫還原'),
+    AutofillFlow: t('Autofill','自動填入')
+  };
   const index = model => `<details class="theorem-list">
     <summary>${t('Theorem index','定理索引')} · ${models[model].length} ${icon('plus')}</summary>
     <ul>${models[model].map(name=>`<li><code>${name}</code></li>`).join('')}</ul>
@@ -69,7 +76,7 @@ export function verification({t,section}) {
         <div class="eyebrow">${t('Formal verification','形式化驗證')}</div>
         <h1>${t('What can<br>we prove?','我們能證明<br>什麼？')}</h1>
         <p>${t('I turn a question about the app into a mathematical model. Lean checks that each proof follows from the rules I wrote down. Explore four everyday questions and the theorems behind them.','我把使用 App 時會遇到的問題寫成數學模型，讓 Lean 逐步檢查證明是否符合模型的規則。從下面四個日常情境，可以看到每個證明回答了什麼。')}</p>
-        <div class="proof-count">${t(`${checks.length} models · ${theoremCount} theorems`,`${checks.length} 個模型 · ${theoremCount} 條定理`)} · Lean ${android.lean}</div>
+        <div class="proof-count">${t(`${Object.keys(models).length} models · ${theoremCount} theorems`,`${Object.keys(models).length} 個模型 · ${theoremCount} 條定理`)} · Lean ${android.lean}</div>
       </div>
       <div class="wave-figure" aria-hidden="true"><span>∀</span><span>λ</span><span>∃</span><b>Lean 4</b></div>
     </div>
@@ -86,14 +93,23 @@ export function verification({t,section}) {
     }).join('')}
     </div>
     <div class="reading limits">
+      <h2>${t('Five more models in the index','索引中的其他五個模型')}</h2>
+      ${Object.entries(more).map(([name,label])=>`<details class="theorem-list" id="${name}">
+        <summary>${label} · ${models[name].length} ${icon('plus')}</summary>
+        <ul>${models[name].map(item=>`<li><code>${item}</code></li>`).join('')}</ul>
+      </details>`).join('')}
+    </div>
+    <div class="reading limits">
       <h2>${t('What the proofs assume','證明的前提與界限')}</h2>
-      <p>${t('The sync model requires fresh consent for a full load with risks if the session, vault revision, backup or warning list changes. The Android version reviewed here can compare again and still proceed with the earlier choice. This rule remains a specification for the app.',
-        '同步模型要求，整份載入有風險時，如果解鎖工作階段、保管庫版本、備份或警告清單改變，就要重新確認。這次查核的 Android 版本在重新比對後，仍可能沿用先前的選擇。這條規則目前是模型對 App 提出的要求。')}</p>
+      <p>${t('Before loading a whole backup, Android compares it with the vault again. If loading would undo a change the warning did not list, SecureVault stops the load and asks again at the next check.',
+        '整份載入備份前，Android 版會再比對一次。如果載入會撤銷警告中沒列出的變更，SecureVault 就會停止載入，等下次檢查時再詢問。')}</p>
+      <p>${t('For a full load with risks, the model requires fresh confirmation if the unlock session, vault revision, backup or warning list changes. We verified the check for additional losses in the app. The other conditions still need separate tests.',
+        '整份載入有風險時，模型要求在解鎖工作階段、保管庫版本、備份或警告清單改變後重新確認。我們已核對 App 對新增損失的檢查，其餘條件仍需另行測試。')}</p>
       <p>${t('The sync proof compares saved timestamps. It does not check that both phones agree on the time. It covers platform entries and retained deletion records, excluding folder moves and deletion records that have expired.',
         '同步證明按儲存的時間戳記比較，無法確認兩支手機的時鐘一致。範圍涵蓋平台項目及仍保留的刪除紀錄，資料夾移動和已過期的刪除紀錄都在範圍之外。')}</p>
       <p>${t('The models assume that encryption behaves as specified, saved state survives a restart and completed writes persist. They describe decisions at defined steps. Real hardware can fail during a write, and Android can delay a timer when it suspends an app.','模型假設加密按規格運作、已儲存的狀態在重啟後仍可取得，而且已完成的寫入能持久保存。模型描述的是特定步驟之間的決策。真實硬體可能在寫入途中故障，Android 暫停 App 時，也可能延後計時器執行。')}</p>
       <p>${t('These proofs cover the models. The cryptographic algorithms, the storage format, the device itself and the correspondence between the models and the app code still need separate testing and review. Clipboard and autofill behavior also depend on Android.','這些證明適用於模型。密碼演算法、儲存格式、裝置本身，以及 App 實作是否符合模型，仍需要分別測試與審查。剪貼簿與自動填入的行為也取決於 Android。')}</p>
-      <p><small>${t('The index includes helper theorems and worked examples. Each section names one representative theorem.','索引包含輔助定理和具體範例，每一區各選一條代表定理說明。')}<br>
+      <p><small>${t('The index includes helper theorems and worked examples. Each of the four examples highlights one theorem.','索引包含輔助定理和具體範例，四個範例各選一條代表定理說明。')}<br>
         Android ${android.version} · ${t('Source revision','原始碼版本')} <code>${android.commit.slice(0,12)}</code> · ${android.reviewed}</small></p>
       <a class="text-link" href="${section('security')}">${t('Back to security','回到安全設計')} ${icon('arrow')}</a>
     </div>`;

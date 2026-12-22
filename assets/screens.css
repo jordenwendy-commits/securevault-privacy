@@ -224,6 +224,9 @@
 .sv-settings .sv-section { margin:1.2em 1.6em .48em; color:#595d64 }
 .sv-settings .sv-group { padding:.2em .9em }
 .sv-settings .sv-row { padding:.94em 0; gap:.74em; font-size:.96em }
+/* Five protection switches share a phone viewport in the guide. */
+:is(.sv-highMode-view,.sv-screenGuard-view,.sv-rootGuard-view) .sv-settings .sv-group { margin-inline:.55em; padding-inline:.65em }
+:is(.sv-highMode-view,.sv-screenGuard-view,.sv-rootGuard-view) .sv-settings .sv-row { gap:.58em; padding:.53em 0; font-size:.92em }
 .sv-settings .sv-value { color:#6b7280; font-size:.86em }
 .sv-settings .sv-row .icon:first-child { width:1.44em; height:1.44em; padding:.52em }
 .sv-settings .sv-row :is(.i-timer,.i-globe,.i-hidden):first-child { color:#5f9aff; background:#e3f2fd }
