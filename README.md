@@ -17,7 +17,7 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 
 | Scope | SecureVault source commit |
 | --- | --- |
-| Consumer notices and privacy details (`android.legalCommit`) | `3876db7a5aab0924c912bd032342afa5555f724e` |
+| Consumer notices and privacy details (`android.legalCommit`) | `d2761b6e808ea35d494c94c4754afffa3bf91557` |
 | [Animated logo and Android unlock order](index.html#logo) (`android.logoCommit`) | `500b3c0b32a54c97cdbc9d810c725fe4faf59f43` |
 | Android screen simulations and localized labels (`android.uiCommit`) | `5fc66da68b165495628786c8c0a9d1646ce31183` |
 | Product descriptions and Lean index (`android.commit`) | `5fc66da68b165495628786c8c0a9d1646ce31183` |
