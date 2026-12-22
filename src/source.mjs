@@ -3,7 +3,7 @@ export const android = {
   version: '1.1.0+4',
   commit: 'd2fe01b5a909680f68fff04aa92a213686e6e011',
   // Android screens and localized text can be checked independently of the formal models.
-  uiCommit: 'ca089b8f66a59f41c13ded8d5f69fec23219bbad',
+  uiCommit: 'bf50e59665b141b6b5505e839ce32e26f6bb513d',
   // The launcher icon and Android unlock flow have a separate review baseline.
   logoCommit: '500b3c0b32a54c97cdbc9d810c725fe4faf59f43',
   // The consent revision covers the updated Autofill disclosure. The terms text is unchanged.

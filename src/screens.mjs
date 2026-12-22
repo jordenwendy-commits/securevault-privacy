@@ -67,7 +67,8 @@ export function screen(t, name, highlight=false) {
     target(field(account,sample,'user'),name==='details')+
     field(ui('aliasesLabel'),ui('aliasesHint'),'label')+
     `<small>${ui('iconTitle')}</small><div class="sv-icon-setting">${icon('image')}${ui('iconNone')}</div>
-      <div class="sv-icon-setting sv-blue">${icon('photo')}${ui('iconFromPhotos')}</div>`+
+      <div class="sv-icon-setting sv-blue">${icon('photo')}${ui('iconFromPhotos')}</div>
+      <div class="sv-icon-setting sv-blue"><span class="sv-app-grid" aria-hidden="true"></span>${ui('iconFromInstalledApp')}</div>`+
     colors('Gmail'))}`;
   const settings = bar(ui('settings'));
   const security = ui('security');
@@ -274,7 +275,7 @@ ${empty?'':'<div class="sv-strength"></div>'}
     case 'signin':
     case 'filled': return chrome('shop.example.com')+`<div class="sv-shop"><strong>Example Shop</strong>
       <div>${t('Sign in to your account','登入你的帳戶')}</div>
-      <small>${t('Email','電子郵件')}</small><div class="sv-input">${name==='signin'?'':sample}</div>${name==='signin'?target(`<div class="sv-suggest">${ui('autofill_fill_with_app')}</div>`):''}
+      <small>${t('Email','電子郵件')}</small><div class="sv-input">${name==='signin'?'':sample}</div>${name==='signin'?target(`<div class="sv-suggest"><img src="assets/securevault.png" width="24" height="24" alt="">${ui('autofill_fill_with_app')}</div>`):''}
       <small>${secret}</small><div class="sv-input">${name==='signin'?'':mask}</div>
       ${target(call(t('Sign in','登入'),'orange'),name==='filled')}</div>`;
     case 'picker': return bar(fill,'','close')+row('login',ui('autofillFillInto',{target:'shop.example.com'}),

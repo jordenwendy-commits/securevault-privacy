@@ -51,8 +51,8 @@ function lessons(t) {
       ['details',t('Name the platform','填入平台名稱與帳號'),
         t('In <b>Add Platform</b>, enter the service name and the username or email you use to sign in. Here the example is Gmail.',
           '在「<b>新增平台</b>」畫面輸入平台名稱，例如 Gmail，再填寫登入用的帳號或 Email。'),
-        t('An alias and a color can help you tell personal and work accounts apart.',
-          '同一個平台有好幾個帳號時，可以加上「個人」或「工作」等別名，再選不同的顏色。')],
+        t('Use an alias or color to tell accounts apart. To use an app’s icon, tap <b>Choose from apps on this phone</b> and select the app. This only changes the icon.',
+          '可用別名或顏色區分帳號。想沿用手機上的 App 圖示，請點「<b>從手機上的 App 選擇</b>」，再選取 App。這只會更換圖示。')],
       ['dice',t('Find the dice icon','找到密碼欄位旁的骰子'),
         t('Scroll to <b>SECURE FIELDS</b>. Give the password a name. Enter an existing password directly, or tap the dice beside <b>Password Content</b> to generate a new one.',
           '往下滑到「<b>安全欄位</b>」，填入密碼名稱。已有密碼可直接輸入，想產生新密碼就點「<b>密碼內容</b>」右邊的骰子。'),
@@ -71,8 +71,8 @@ function lessons(t) {
       ['copy',t('Open a saved password','查看與複製密碼'),
         t('Tap Gmail in the vault to open its details. If you need to paste a password, check the destination first, then tap the <b>copy icon</b> next to the masked value.',
           '在清單中點 Gmail，就會從下方展開詳細資料。先確認要貼上的地方正確，再點密碼旁的「<b>複製圖示</b>」。'),
-        t('SecureVault tries to clear the copy after 20 seconds. Use Autofill when possible to avoid the clipboard.',
-          'App 會在約 20 秒後嘗試清除複製的內容。若網站支援自動填入，建議優先使用，減少密碼留在剪貼簿的機會。')],
+        t('Use Autofill when possible. With automatic clearing on, SecureVault tries to clear the clipboard after about 20 seconds. This can also erase anything you copy in the meantime. If it’s off, clear the clipboard yourself after pasting. Check your keyboard’s clipboard history separately and delete any saved password.',
+          '建議優先使用自動填入。開啟自動清除時，SecureVault 會在複製約 20 秒後嘗試清除剪貼簿，期間複製的其他內容也可能被清除。若已關閉，貼上後請手動清除剪貼簿。鍵盤可能另存一份密碼，請檢查剪貼簿紀錄並刪除留存的密碼。')],
       ['editCourse',t('One account, several passwords','一個帳號，多組密碼'),
         t('Try a course account that already has a website password and a practice PIN. Your teacher sends a password for a PDF. Open <b>Star Class</b> and tap <b>Edit Platform</b>.',
           '換個例子。「星光學苑」已經存了網站登入密碼和練習區 PIN。現在老師又寄來講義 PDF 的密碼。打開「<b>星光學苑</b>」，點「<b>編輯平台</b>」。'),
@@ -143,8 +143,8 @@ function lessons(t) {
       ['picker',t('Check the destination','核對網址與帳號'),
         t('Check the domain under <b>Fill into</b>. For shop.example.com, choose Example Shop under <b>Suggested</b> or search for it. If asked to confirm, check again. Cancel if the domain is unfamiliar or the app signature has changed.',
           '先核對「<b>填入到</b>」的網域。範例是 shop.example.com，請從「<b>建議</b>」選 Example Shop，或搜尋已存的帳號。若出現確認視窗，請再次核對。遇到陌生網域或 App 簽章變更警告，請取消填入。'),
-        t('Use a saved login to sign in. If Android sends only part of a form and the new password field is unclear, SecureVault may hide <b>Create a new password</b> to avoid filling the wrong field.',
-          '登入時請選已存的帳號。Android 有時只會提供部分表單。如果無法辨識新密碼欄位，SecureVault 可能會隱藏「<b>建立新密碼</b>」，以免填錯欄位。')],
+        t('Use saved passwords only for sign-in or a current password field. To set a new password, choose <b>Create a new password</b>. SecureVault may hide this option if Android sends an incomplete form. If the option is missing or the prompt looks wrong, cancel and type the new password yourself.',
+          '只有登入或填寫「目前密碼」時才選用已存密碼。設定新密碼時，請選「<b>建立新密碼</b>」。若 Android 提供的表單不完整，SecureVault 可能會隱藏此選項。若選項未出現或提示與欄位用途不符，請取消填入，手動輸入新密碼。')],
       ['filled',t('Review and sign in','確認填入結果再登入'),
         t('After you return to the sign-in screen, check the account and masked password. Tap <b>Sign in</b> on the website or in the app.',
           '回到登入畫面後，確認帳號正確，密碼欄也已填入，再點網站或 App 的「<b>登入</b>」。'),
@@ -363,6 +363,26 @@ function lessons(t) {
   ];
 }
 
+// Optional form flow, separate from the sign-in demo. Labels checked against
+// SecureVault ca631353145690c600eda4502bc59b3dbb49e7be (app_en/zh.arb and the Android autofill menu).
+function personalInfo(t) {
+  return `<details class="personal-info">
+    <summary>${t('Fill in a form for yourself or a family member','如何替自己或家人填表？')}${icon('chevron')}</summary>
+    <ol>
+      <li>${t('Create a separate vault entry for each person. Ask permission before saving a family member’s details. Choose <b>Add Field</b> → <b>Personal info</b>. Name the field (for example, “Family name”), enter its value and save. Tags are optional.',
+        '每人各存一筆。替家人儲存前，請先取得同意。選「<b>新增欄位</b>」→「<b>個人資料</b>」，自行取名（例如「英文姓」），輸入內容後儲存。標籤可留空。')}</li>
+      <li>${t('Tap a text field and choose <b>Fill personal info with SecureVault</b>. Unlock if prompted. Search by person, field name or tag, then select a result.',
+        '點選表單的文字欄位，選「<b>用 SecureVault 填入個人資料</b>」。依提示解鎖後，可用人名、欄位名稱或標籤搜尋，再選取結果。')}</li>
+      <li>${t('Missing a field? If you see <b>Add personal info</b>, choose it. Select a person or <b>New entry</b>. Check the suggested field name, enter the value and tap <b>Save and fill</b>. This saves the field before you confirm the fill.',
+        '找不到欄位時，可點「<b>新增個人資料</b>」（若有此選項），選擇要存入的項目或「<b>新增一筆</b>」。核對欄位名稱、輸入內容，按「<b>儲存並填入</b>」。這一步會先儲存，再請你確認是否填入。')}</li>
+      <li>${t('Check the person, field and destination app or website. Tap <b>Fill</b> to fill only that box. If anything looks wrong, cancel. Canceling here leaves a newly saved field in your vault.',
+        '核對人名、欄位名稱和接收資料的 App 或網站。按「<b>填入</b>」只會填這一格。有疑慮就取消。這時取消填入，剛儲存的欄位仍會留在保管庫。')}</li>
+    </ol>
+    <p>${t('If the form gives Android too little information, the option may be missing. Use the form’s picker for dates and times.',
+      '若表單提供給 Android 的資訊不足，選單可能不會出現。日期和時間請用表單的選擇器填寫。')}</p>
+  </details>`;
+}
+
 const number = n => String(n).padStart(2,'0');
 const idFor = (lesson,i) => lesson.id+(i?'-'+(i+1):'');
 export function guide({t}) {
@@ -388,7 +408,7 @@ export function guide({t}) {
           <div class="sv-kicker">${icon('android')} SecureVault <span>·</span> ${chapter.title}</div>
           <h2 id="title-${id}" tabindex="-1">${title}</h2>
           <p>${body}</p>
-          <aside>${icon('info')}<div>${tip}</div></aside>
+          <aside>${icon('info')}<div>${tip}</div></aside>${id==='autofill-5'?personalInfo(t):''}
         </div>
         <div class="demo">${last?'':`<a class="demo-next" href="#${next.id}" aria-label="${nextText} · ${next.title}">`}
           <div class="device" aria-hidden="true">${device(t,view,!last)}</div>${last?'':'</a>'}

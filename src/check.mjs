@@ -80,7 +80,7 @@ for (const suffix of ['', '.zh-Hant']) {
   const ui = labels(suffix?(_,zh)=>zh:en=>en);
   for (const [step,label,values] of [
     ['create-5','verificationProgress'], ['create-6','drawPatternFirst',{count:4}],
-    ['password-2','iconFromPhotos'], ['password-9','identityField'], ['password-13','photosTitle'],
+    ['password-2','iconFromPhotos'], ['password-2','iconFromInstalledApp'], ['password-9','identityField'], ['password-13','photosTitle'],
     ['autofill-5','autofill_fill_with_app'], ['backup-2','backupFolderChoose'],
     ['rekey-3','changeWordsIntro'], ['rekey-8','changeWordsDone'],
     ['rekey-11','backupFolderChange'], ['rekey-12','backupFolderComplete'],
@@ -92,6 +92,22 @@ for (const suffix of ['', '.zh-Hant']) {
   for (const [id,key] of [['autofill-2','security'], ['security-4','screenGuardSecureTitle'], ['security-6','autoLockTimeout']]) {
     assert(instructions(id).includes(ui(key)), 'Check the instruction label on '+id);
   }
+  assert(instructions('password-2').includes(ui('iconFromInstalledApp')), 'Check the app picker label');
+  const personal = instructions('autofill-5').match(/<details class="personal-info">([\s\S]*?)<\/details>/)?.[1];
+  assert.equal(personal?.match(/<li>/g)?.length,4,'Keep the optional personal info steps separate from sign-in');
+  for (const phrase of suffix
+    ? ['新增欄位','個人資料','用 SecureVault 填入個人資料','新增個人資料','新增一筆','儲存並填入','填入']
+    : ['Add Field','Personal info','Fill personal info with SecureVault','Add personal info','New entry','Save and fill','Fill']) {
+    assert(personal.includes('<b>'+phrase+'</b>'),'Check the personal info label '+phrase);
+  }
+  assert(personal.includes(suffix?'只會填這一格':'only that box') && personal.includes(suffix?'取消':'cancel'),
+    'Confirm the destination and explain single-field filling');
+  assert(personal.includes(suffix?'先儲存':'saves the field before') &&
+    personal.includes(suffix?'取消填入，剛儲存的欄位仍會留在保管庫':'Canceling here leaves a newly saved field in your vault'),
+    'Explain the effect of canceling after saving a new field');
+  const suggestion = views.get('autofill-5').match(/<div class="sv-suggest">([\s\S]*?)<\/div>/)?.[1];
+  assert(suggestion?.includes('src="assets/securevault.png"') && suggestion.includes('alt=""') &&
+    suggestion.includes(ui('autofill_fill_with_app')), 'Keep the local decorative logo and fill label together');
   const picker = instructions('autofill-7');
   assert(picker.includes(ui('autofillNewPassword')) && picker.includes('shop.example.com'));
   assert(picker.includes(suffix ? '可能會隱藏' : 'may hide'), 'Explain the conditional password action');

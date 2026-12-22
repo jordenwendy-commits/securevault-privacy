@@ -22,6 +22,15 @@
 .directions aside { align-items:flex-start; gap:.75em; font-size:.95rem; color:var(--muted); line-height:1.76; max-width:34em }
 .directions aside .icon { margin-top:.19em; color:var(--sky) }
 .directions aside a { color:var(--sky); text-decoration:underline; text-underline-offset:4px }
+.personal-info { margin-top:1.2em; border-block:1px solid var(--line); font-size:.96rem; line-height:1.65; color:#c2cfe3 }
+.personal-info[open] { padding-inline:.9em; background:rgba(5,12,24,.93) }
+.personal-info summary { justify-content:space-between; gap:1em; min-height:48px; padding-block:.75em; color:var(--sky); font-weight:650 }
+.personal-info summary:hover { color:white }
+.personal-info[open] .i-chevron { transform:rotate(180deg) }
+.personal-info ol { padding-inline-start:1.55em; margin:0 }
+.personal-info li::marker { color:var(--sky); font-weight:650 }
+.personal-info li+li { margin-top:.65em }
+.directions .personal-info p { font-size:.92rem; color:var(--muted); line-height:1.65; margin:.9em 0 1em }
 .guide-actions { align-self:start; margin-top:clamp(20px,4.7vh,52px) }
 .step-count { font-size:.87rem; font-weight:670; font-variant-numeric:tabular-nums; color:var(--sky); gap:.55em; white-space:nowrap }
 .step-count span { color:var(--dim) }

@@ -13,13 +13,13 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 
 ## Android source revision
 
-官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），政策查核日期 2026-12-21。介面版本見下表。
+官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），介面查核日期 2026-12-21，政策查核日期 2026-12-21。
 
 | Scope | SecureVault source commit |
 | --- | --- |
 | Consumer notices and privacy details (`android.legalCommit`) | `1634b2e54583617f8d35a21fc9386f908952746d` |
 | [Animated logo and Android unlock order](index.html#logo) (`android.logoCommit`) | `500b3c0b32a54c97cdbc9d810c725fe4faf59f43` |
-| Android screen simulations and localized labels (`android.uiCommit`) | `ca089b8f66a59f41c13ded8d5f69fec23219bbad` |
+| Android screen simulations and localized labels (`android.uiCommit`) | `bf50e59665b141b6b5505e839ce32e26f6bb513d` |
 | Product descriptions and Lean index (`android.commit`) | `d2fe01b5a909680f68fff04aa92a213686e6e011` |
 
 Use each area's full revision to compare updates. Multiple source changes can share one Android version number.
