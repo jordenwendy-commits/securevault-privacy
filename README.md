@@ -13,7 +13,7 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 
 ## Android source revision
 
-官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），介面查核日期 2026-12-21，政策查核日期 2026-12-19。
+官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），介面查核日期 2026-12-21，政策查核日期 2026-12-21。
 
 | Scope | SecureVault source commit |
 | --- | --- |
