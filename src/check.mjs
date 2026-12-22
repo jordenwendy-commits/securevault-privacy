@@ -16,18 +16,25 @@ for (const section of ['privacy', 'terms']) {
   const files = html(dir);
   assert.equal(files.length, 13, 'Check the supported legal languages');
   pages.push(...files.map(file => join(dir,file)));
+  const last = join(root,'archive','2026-12-21',section);
+  assert.deepEqual(html(last).sort(), files.sort());
   const prior = join(root,'archive','2026-12-19',section);
   const older = join(root,'archive','2026-12-18',section);
   assert.deepEqual(html(older).sort(), files.sort());
   assert.deepEqual(html(prior).sort(), files.sort());
   for (const file of files) {
-    pages.push(join(prior,file), join(older,file));
+    pages.push(join(last,file), join(prior,file), join(older,file));
+    const previous = readFileSync(join(last,file),'utf8');
+    assert(previous.includes('../../2026-12-19/'+section+'/'+file));
+    assert(previous.includes('<article data-app-version="2026-12-21">'));
     const archived = readFileSync(join(prior,file),'utf8');
     assert(archived.includes('../../2026-12-18/'+section+'/'+file));
     assert(archived.includes('<article data-app-version="2026-12-19">'));
     const body = readFileSync(join(dir,file), 'utf8');
-    assert(body.includes('../archive/2026-12-19/'+section+'/'+file));
-    assert(body.includes('<article data-app-version="'+android.legalVersion+'">'));
+    const notice = section==='privacy' ? '2026-12-21' : '2026-12-19';
+    const version = section==='privacy' ? android.legalVersion : android.termsVersion;
+    assert(body.includes('../archive/'+notice+'/'+section+'/'+file));
+    assert(body.includes('<article data-app-version="'+version+'">'));
     const article = page => page.match(/<article [^>]+>([\s\S]*?)<\/article>/)[1];
     if (section === 'terms') assert.equal(article(body),article(archived),'Terms text must stay unchanged in '+file);
     const notes = body.split('</details>').at(-1);
@@ -45,7 +52,7 @@ for (const name of html(join(root,'terms'))) {
   assert(terms.includes('id="refunds"') && terms.includes('https://support.google.com/googleplay/answer/2479637'),name);
   assert(policy.includes(android.legalVersion), 'Check the app policy date in '+name);
   for (const page of [policy,terms]) {
-    assert(page.includes(android.webNotice) && page.includes('mailto:securevault.faradaylab@gmail.com'),name);
+    assert(page.includes(page===terms ? android.termsVersion : android.webNotice) && page.includes('mailto:securevault.faradaylab@gmail.com'),name);
     assert.equal((page.match(/aria-current="page"/g)||[]).length,1);
   }
 }

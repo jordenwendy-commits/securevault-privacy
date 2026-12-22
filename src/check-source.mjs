@@ -37,10 +37,19 @@ for (const page of localesOnWeb) {
     assert.equal(strings[type+'Content'].trim(), archive, 'Archived Android text differs for '+page);
     const web = readFileSync(new URL('../'+type+'/'+page, import.meta.url), 'utf8');
     const copy = web.match(/<article data-app-version="([^"]+)">\n([\s\S]*?)\n<\/article>/);
-    assert.equal(copy?.[1], android.legalVersion, 'Wrong version in '+type+'/'+page);
+    assert.equal(copy?.[1], type==='terms' ? android.termsVersion : android.legalVersion, 'Wrong version in '+type+'/'+page);
     assert.equal(copy[2], renderAppText(archive), 'App text differs in '+type+'/'+page);
+    const previous = read('docs/legal/2026-12-21/'+type+'_'+locale+'.md',android.legalCommit).trim();
+    const savedPage = readFileSync(new URL('../archive/2026-12-21/'+type+'/'+page,import.meta.url),'utf8');
+    assert(savedPage.includes('<article data-app-version="2026-12-21">\n'+renderAppText(previous)+'\n</article>'));
+    if (type === 'terms') assert.equal(archive, previous, 'Terms changed for '+page);
     if (type === 'privacy') {
       const notes = web.split('</details>').at(-1);
+      for (const n of [5,7]) {
+        const extra = archive.split('## ')[n].trim().split('\n\n').slice(2);
+        assert.equal(extra.length,n===5?1:2);
+        for (const paragraph of extra) assert(notes.includes(renderAppText(paragraph)));
+      }
       for (const n of [2,5,8]) {
         const paragraph = archive.split('## ')[n].split('\n\n')[1];
         assert(notes.includes(renderAppText(paragraph).slice(0,-4)), 'Review privacy details in '+page);

@@ -6,10 +6,11 @@ export const android = {
   uiCommit: '5fc66da68b165495628786c8c0a9d1646ce31183',
   // The launcher icon and Android unlock flow have a separate review baseline.
   logoCommit: '500b3c0b32a54c97cdbc9d810c725fe4faf59f43',
-  // The consent revision covers the updated Autofill disclosure. The terms text is unchanged.
-  legalCommit: '1634b2e54583617f8d35a21fc9386f908952746d',
-  legalVersion: '2026-12-21',
-  webNotice: '2026-12-21',
+  // The privacy revision covers icon selection, app signers and clipboard markers.
+  legalCommit: '3876db7a5aab0924c912bd032342afa5555f724e',
+  legalVersion: '2026-12-22',
+  termsVersion: '2026-12-21',
+  webNotice: '2026-12-22',
   reviewed: '2026-12-22',
   lean: '4.15.0'
 };
