@@ -1,16 +1,16 @@
 // The website is built from this reviewed snapshot. No app checkout is needed to build it.
 export const android = {
   version: '1.1.0+4',
-  commit: 'd2fe01b5a909680f68fff04aa92a213686e6e011',
+  commit: '5fc66da68b165495628786c8c0a9d1646ce31183',
   // Android screens and localized text can be checked independently of the formal models.
-  uiCommit: 'bf50e59665b141b6b5505e839ce32e26f6bb513d',
+  uiCommit: '5fc66da68b165495628786c8c0a9d1646ce31183',
   // The launcher icon and Android unlock flow have a separate review baseline.
   logoCommit: '500b3c0b32a54c97cdbc9d810c725fe4faf59f43',
   // The consent revision covers the updated Autofill disclosure. The terms text is unchanged.
   legalCommit: '1634b2e54583617f8d35a21fc9386f908952746d',
   legalVersion: '2026-12-21',
   webNotice: '2026-12-21',
-  reviewed: '2026-12-18',
+  reviewed: '2026-12-22',
   lean: '4.15.0'
 };
 
@@ -55,7 +55,63 @@ export const models = {
     'replaced_matches_preview', 'covers01',
     'sync01_merge', 'old_rule_misses_restore',
     'sync01_preview', 'sync01_needs_yes',
-    'sync01_yes_loads'
+    'sync01_yes_loads', 'code_loses_only_shown',
+    'code_new_risk_asks', 'code_same_list_goes'
+  ],
+  SyncCommit: [
+    'start_inv', 'step_keeps_inv',
+    'reach_inv', 'every_stop_recovers',
+    'handled_means_written', 'second_merge_finds_nothing',
+    'second_load_finds_nothing', 'kept_time_ignored_while_present',
+    'delete_record_first', 'old_order_loses_record',
+    'old_order_brings_back', 'new_order_keeps_deleted',
+    'failed_after_write_loses_record', 'forget_only_present'
+  ],
+  FolderDiff: [
+    'incoming_iff_changes', 'empty_folder_detected',
+    'rename_detected', 'rename_newer_wins',
+    'folder_delete_kept', 'old_folder_loses_to_delete',
+    'move_incoming_iff', 'move_detected',
+    'same_place_quiet', 'equal_is_quiet',
+    'no_dangling_folder', 'place_keeps',
+    'final_place_exists', 'final_place_changes',
+    'gone_folder_to_top', 'newIncoming_iff',
+    'sync04', 'sync04_move'
+  ],
+  SessionGate: [
+    'off_goes_ahead', 'unknown_is_on',
+    'locked_never_goes_ahead', 'lock_ends_grace',
+    'background_ends_grace', 'turn_off_ends_grace',
+    'check_across_lock_does_not_count', 'check_while_locked_does_not_count',
+    'grace_ends', 'passed_check_counts',
+    'step_inv', 'okSession_le',
+    'grace_has_a_check', 'go_ahead_has_a_check',
+    'turning_off_asks', 'both_needs_wall',
+    'clock_back_cannot_extend'
+  ],
+  RestoreFlow: [
+    'applyAll_append', 'unknown_changes_nothing',
+    'keeps_writes_key', 'keeps_note_keeps_key',
+    'keeps_unlock_whatever_stops', 'abandon_done_is_clean',
+    'closed_before_flag_leaves_offer', 'no_restored_key_left',
+    'no_save_keeps_key', 'stale_then_new_is_new',
+    'stale_then_new_no_key', 'abort_clean',
+    'launch_twice', 'abort_twice_drops_kept_key',
+    'guarded_abort_twice', 'fixed_cancel_twice_keeps_key'
+  ],
+  AutofillFlow: [
+    'pick_fill', 'fill_needs_unlock',
+    'gate_on', 'fill_needs_check',
+    'account_only_needs_check', 'off_fills_without_check',
+    'lock_then_fill_asks', 'background_then_fill_asks',
+    'secret_mem', 'fill_only_picked',
+    'fill_alone_iff', 'lone_pin_asks',
+    'account_only_answer', 'no_password_box_no_password',
+    'no_account_box_no_account', 'untrusted_asks_target',
+    'untrusted_signer_never_remembers', 'remember_only_with_fill',
+    'trusted_fills', 'new_password_saved_after_check',
+    'new_password_fill_after_save', 'native_only_matching_token',
+    'native_once'
   ]
 };
 
