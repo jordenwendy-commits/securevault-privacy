@@ -13,11 +13,11 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 
 ## Android source revision
 
-官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），介面查核日期 2026-12-22，政策查核日期 2026-12-21。
+官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），介面查核日期 2026-12-22，政策查核日期 2026-12-22。
 
 | Scope | SecureVault source commit |
 | --- | --- |
-| Consumer notices and privacy details (`android.legalCommit`) | `1634b2e54583617f8d35a21fc9386f908952746d` |
+| Consumer notices and privacy details (`android.legalCommit`) | `d2761b6e808ea35d494c94c4754afffa3bf91557` |
 | [Animated logo and Android unlock order](index.html#logo) (`android.logoCommit`) | `500b3c0b32a54c97cdbc9d810c725fe4faf59f43` |
 | Android screen simulations and localized labels (`android.uiCommit`) | `5fc66da68b165495628786c8c0a9d1646ce31183` |
 | Product descriptions and Lean index (`android.commit`) | `5fc66da68b165495628786c8c0a9d1646ce31183` |
@@ -96,7 +96,7 @@ The course example starts at [multiple passwords](guide.html#password-7) and [en
 
 ## Legal URLs
 
-The original [public root](https://jordenwendy-commits.github.io/securevault-privacy/) includes the full English privacy policy at [#privacy](https://jordenwendy-commits.github.io/securevault-privacy/#privacy). The Traditional Chinese home page includes the corresponding policy. The 13 language files in each of `privacy/` and `terms/` retain their URLs. The **2026-12-21** app consent text covers filling saved personal info after confirmation. The terms text is unchanged. The 13 language pairs link to the [2026-12-19 notices](archive/2026-12-19/privacy/en.html), which retain links to the [2026-12-18 notices](archive/2026-12-18/privacy/en.html). The consent date alone does not identify the exact text shown in earlier internal builds. Check the source revision as well. The website does not rewrite an earlier acceptance or establish consent at checkout. Check the [refund notice](terms/zh-Hant.html#refunds) and [privacy notice](privacy/zh-Hant.html) separately from the app archive.
+The original [public root](https://jordenwendy-commits.github.io/securevault-privacy/) includes the full English privacy policy at [#privacy](https://jordenwendy-commits.github.io/securevault-privacy/#privacy). The Traditional Chinese home page includes the corresponding policy. The 13 language files in each of `privacy/` and `terms/` retain their URLs. The **2026-12-22** privacy policy covers the on-device app list used to pick icons, Autofill signing certificate records and clipboard markers. The [2026-12-21 archive](archive/2026-12-21/privacy/en.html) preserves both documents in all 13 languages, with links back to [2026-12-19](archive/2026-12-19/privacy/en.html) and [2026-12-18](archive/2026-12-18/privacy/en.html). The terms have the same wording, so the live terms pages retain their 2026-12-21 date and links. The consent date alone does not identify the exact text shown in earlier internal builds. Check the source revision as well. The website does not rewrite an earlier acceptance or establish consent at checkout. Check the [refund notice](terms/zh-Hant.html#refunds) and [privacy notice](privacy/zh-Hant.html) separately from the app archive.
 
 To update these pages, compare all 13 pairs with the app’s dated archive and review any differences, including support email, Autofill, purchase information and local rights. Keep the web notice date distinct from the in-app version. Do not overwrite web clarifications with an older app export. Run the source checker against a checkout containing the recorded revisions, then rebuild both home pages and run the site checker. The source check verifies the archive against Android resources. It does not establish legal compliance or check Google Play checkout.
 
