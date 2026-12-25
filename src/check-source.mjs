@@ -44,10 +44,14 @@ for (const page of localesOnWeb) {
     assert(savedPage.includes('<article data-app-version="2026-12-21">\n'+renderAppText(previous)+'\n</article>'));
     if (type === 'terms') assert.equal(archive, previous, 'Terms changed for '+page);
     if (type === 'privacy') {
+      const oldPrivacy = read('docs/legal/2026-12-22/privacy_'+locale+'.md',android.legalCommit).trim();
+      const savedPrivacy = readFileSync(new URL('../archive/2026-12-22/privacy/'+page,import.meta.url),'utf8');
+      assert(savedPrivacy.includes('<article data-app-version="2026-12-22">\n'+renderAppText(oldPrivacy)+'\n</article>'),
+        'Review the 2026-12-22 privacy archive for '+page);
       const notes = web.split('</details>').at(-1);
-      for (const n of [5,7]) {
+      for (const n of [5,6,7]) {
         const extra = archive.split('## ')[n].trim().split('\n\n').slice(2);
-        assert.equal(extra.length,n===5?1:2);
+        assert.equal(extra.length,n===7?2:1);
         for (const paragraph of extra) assert(notes.includes(renderAppText(paragraph)));
       }
       for (const n of [2,5,8]) {

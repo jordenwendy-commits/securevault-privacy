@@ -17,6 +17,8 @@ for (const section of ['privacy', 'terms']) {
   assert.equal(files.length, 13, 'Check the supported legal languages');
   pages.push(...files.map(file => join(dir,file)));
   const last = join(root,'archive','2026-12-21',section);
+  const privacyArchive = join(root,'archive','2026-12-22','privacy');
+  if (section === 'privacy') assert.deepEqual(html(privacyArchive).sort(), files.sort());
   assert.deepEqual(html(last).sort(), files.sort());
   const prior = join(root,'archive','2026-12-19',section);
   const older = join(root,'archive','2026-12-18',section);
@@ -31,7 +33,7 @@ for (const section of ['privacy', 'terms']) {
     assert(archived.includes('../../2026-12-18/'+section+'/'+file));
     assert(archived.includes('<article data-app-version="2026-12-19">'));
     const body = readFileSync(join(dir,file), 'utf8');
-    const notice = section==='privacy' ? '2026-12-21' : '2026-12-19';
+    const notice = section==='privacy' ? '2026-12-22' : '2026-12-19';
     const version = section==='privacy' ? android.legalVersion : android.termsVersion;
     assert(body.includes('../archive/'+notice+'/'+section+'/'+file));
     assert(body.includes('<article data-app-version="'+version+'">'));
@@ -39,6 +41,14 @@ for (const section of ['privacy', 'terms']) {
     if (section === 'terms') assert.equal(article(body),article(archived),'Terms text must stay unchanged in '+file);
     const notes = body.split('</details>').at(-1);
     if (section === 'privacy') {
+      const saved = join(privacyArchive,file);
+      pages.push(saved);
+      const oldPolicy = readFileSync(saved,'utf8');
+      assert(oldPolicy.includes('../../2026-12-21/privacy/'+file));
+      assert(oldPolicy.includes('<article data-app-version="2026-12-22">'));
+      const deviceCheck = article(body).split('\n').filter(line => line.includes('Chrome'));
+      assert.equal(deviceCheck.length,1,'Review the Chrome disclosure in '+file);
+      assert(notes.includes(deviceCheck[0]),'Match the Chrome disclosure in '+file);
       assert(notes.lastIndexOf('class="prior-notice"') > notes.lastIndexOf('</p>'),
         'Keep the archive link after the current notice in '+file);
       assert(notes.includes('30') && notes.includes('5'), 'Check Autofill and backup retention in '+file);
