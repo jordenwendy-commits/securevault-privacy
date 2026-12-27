@@ -383,6 +383,22 @@ function personalInfo(t) {
   </details>`;
 }
 
+function manualLogin(t) {
+  return `<details class="personal-info manual-login">
+    <summary>${t('How do I save a login I typed myself?', '如何儲存自己輸入的帳號密碼？')}${icon('chevron')}</summary>
+    <ol>
+      <li>${t('After you sign in, Android may ask to save the login with SecureVault. Choose <b>Yes</b> to review it. This step alone does not save it.',
+        '手動輸入帳密並登入後，如果 Android 詢問是否用 SecureVault 儲存，選「<b>是</b>」進入確認流程。這時還沒存進保管庫。')}</li>
+      <li>${t('Open SecureVault if needed and unlock it. Check the source app or website, platform name, account and password. If needed, tap <b>Use as account</b> or <b>Use as password</b>, then check both fields again.',
+        '若 SecureVault 沒有自動開啟，請自行開啟。解鎖後核對來源、平台名稱、帳號和密碼。必要時點「<b>當成帳號</b>」或「<b>當成密碼</b>」，再檢查一次兩個欄位。')}</li>
+      <li>${t('Within 10 minutes of choosing Yes, tap <b>Save</b> on the <b>Save as a new platform</b> screen. This creates a separate entry and leaves existing platforms unchanged.',
+        '從選「是」起算，請在 10 分鐘內按「<b>存成新平台</b>」。這會另存一筆，既有平台不變。')}</li>
+    </ol>
+    <p>${t('If the source or fields look wrong, tap <b>Don&#39;t save</b>. Some apps and websites do not trigger the Android prompt.',
+      '來源或欄位不對時，請按「<b>不儲存</b>」。部分 App 和網站不會觸發 Android 的儲存提示。')}</p>
+  </details>`;
+}
+
 const number = n => String(n).padStart(2,'0');
 const idFor = (lesson,i) => lesson.id+(i?'-'+(i+1):'');
 export function guide({t}) {
@@ -408,7 +424,7 @@ export function guide({t}) {
           <div class="sv-kicker">${icon('android')} SecureVault <span>·</span> ${chapter.title}</div>
           <h2 id="title-${id}" tabindex="-1">${title}</h2>
           <p>${body}</p>
-          <aside>${icon('info')}<div>${tip}</div></aside>${id==='autofill-5'?personalInfo(t):''}
+          <aside>${icon('info')}<div>${tip}</div></aside>${id==='autofill-5'?manualLogin(t)+personalInfo(t):''}
         </div>
         <div class="demo">${last?'':`<a class="demo-next" href="#${next.id}" aria-label="${nextText} · ${next.title}">`}
           <div class="device" aria-hidden="true">${device(t,view,!last)}</div>${last?'':'</a>'}
