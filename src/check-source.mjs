@@ -44,14 +44,16 @@ for (const page of localesOnWeb) {
     assert(savedPage.includes('<article data-app-version="2026-12-21">\n'+renderAppText(previous)+'\n</article>'));
     if (type === 'terms') assert.equal(archive, previous, 'Terms changed for '+page);
     if (type === 'privacy') {
-      const oldPrivacy = read('docs/legal/2026-12-22/privacy_'+locale+'.md',android.legalCommit).trim();
-      const savedPrivacy = readFileSync(new URL('../archive/2026-12-22/privacy/'+page,import.meta.url),'utf8');
-      assert(savedPrivacy.includes('<article data-app-version="2026-12-22">\n'+renderAppText(oldPrivacy)+'\n</article>'),
-        'Review the 2026-12-22 privacy archive for '+page);
+      for (const date of ['2026-12-22','2026-12-25']) {
+        const oldPrivacy = read('docs/legal/'+date+'/privacy_'+locale+'.md',android.legalCommit).trim();
+        const savedPrivacy = readFileSync(new URL('../archive/'+date+'/privacy/'+page,import.meta.url),'utf8');
+        assert(savedPrivacy.includes('<article data-app-version="'+date+'">\n'+renderAppText(oldPrivacy)+'\n</article>'),
+          'Review the '+date+' privacy archive for '+page);
+      }
       const notes = web.split('</details>').at(-1);
       for (const n of [5,6,7]) {
         const extra = archive.split('## ')[n].trim().split('\n\n').slice(2);
-        assert.equal(extra.length,n===7?2:1);
+        assert.equal(extra.length,n===6?1:2);
         for (const paragraph of extra) assert(notes.includes(renderAppText(paragraph)));
       }
       for (const n of [2,5,8]) {
@@ -62,6 +64,16 @@ for (const page of localesOnWeb) {
   }
 }
 console.log('Checked the in-app consent version and '+localesOnWeb.length+' archived locale pairs.');
+// The optional manual sign-in lesson uses the same revision as the policy.
+for (const [lang,suffix] of [['en',''],['zh','.zh-Hant']]) {
+  const strings = JSON.parse(read('lib/l10n/app_'+lang+'.arb',android.legalCommit));
+  const guide = readFileSync(new URL('../guide'+suffix+'.html',import.meta.url),'utf8');
+  const steps = guide.match(/<details class="personal-info manual-login">([\s\S]*?)<\/details>/)?.[1];
+  for (const key of ['newLoginTitle','newLoginUseAsAccount','newLoginUseAsPassword','newLoginSave','newLoginDiscard']) {
+    const label = strings[key].replaceAll("'",'&#39;');
+    assert(steps?.includes('<b>'+label+'</b>'), 'Check '+lang+' manual login label '+key);
+  }
+}
 // Publish only the strings referenced by the HTML mockups. Dynamic sample
 // values, Android system dialogs and the demo website remain separate.
 const template = readFileSync(new URL('./screens.mjs',import.meta.url),'utf8');

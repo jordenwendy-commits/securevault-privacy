@@ -17,8 +17,12 @@ for (const section of ['privacy', 'terms']) {
   assert.equal(files.length, 13, 'Check the supported legal languages');
   pages.push(...files.map(file => join(dir,file)));
   const last = join(root,'archive','2026-12-21',section);
-  const privacyArchive = join(root,'archive','2026-12-22','privacy');
-  if (section === 'privacy') assert.deepEqual(html(privacyArchive).sort(), files.sort());
+  const privacyHistory = [['2026-12-25','2026-12-22'], ['2026-12-22','2026-12-21']];
+  if (section === 'privacy') {
+    for (const [date] of privacyHistory) {
+      assert.deepEqual(html(join(root,'archive',date,'privacy')).sort(), files.sort());
+    }
+  }
   assert.deepEqual(html(last).sort(), files.sort());
   const prior = join(root,'archive','2026-12-19',section);
   const older = join(root,'archive','2026-12-18',section);
@@ -33,7 +37,7 @@ for (const section of ['privacy', 'terms']) {
     assert(archived.includes('../../2026-12-18/'+section+'/'+file));
     assert(archived.includes('<article data-app-version="2026-12-19">'));
     const body = readFileSync(join(dir,file), 'utf8');
-    const notice = section==='privacy' ? '2026-12-22' : '2026-12-19';
+    const notice = section==='privacy' ? privacyHistory[0][0] : '2026-12-19';
     const version = section==='privacy' ? android.legalVersion : android.termsVersion;
     assert(body.includes('../archive/'+notice+'/'+section+'/'+file));
     assert(body.includes('<article data-app-version="'+version+'">'));
@@ -41,11 +45,17 @@ for (const section of ['privacy', 'terms']) {
     if (section === 'terms') assert.equal(article(body),article(archived),'Terms text must stay unchanged in '+file);
     const notes = body.split('</details>').at(-1);
     if (section === 'privacy') {
-      const saved = join(privacyArchive,file);
-      pages.push(saved);
-      const oldPolicy = readFileSync(saved,'utf8');
-      assert(oldPolicy.includes('../../2026-12-21/privacy/'+file));
-      assert(oldPolicy.includes('<article data-app-version="2026-12-22">'));
+      for (const [date,priorDate] of privacyHistory) {
+        const saved = join(root,'archive',date,'privacy',file);
+        pages.push(saved);
+        const oldPolicy = readFileSync(saved,'utf8');
+        assert(oldPolicy.includes('../../'+priorDate+'/privacy/'+file));
+        assert(oldPolicy.includes('<article data-app-version="'+date+'">'));
+      }
+      const autofill = article(body).split('<h2>')[5].split('<p>');
+      assert.equal(autofill.length,4,'Check the three Autofill paragraphs in '+file);
+      const typedLogin = '<p>'+autofill[2].trim();
+      assert(typedLogin.includes('10') && notes.includes(typedLogin), 'Check the new login disclosure in '+file);
       const deviceCheck = article(body).split('\n').filter(line => line.includes('Chrome'));
       assert.equal(deviceCheck.length,1,'Review the Chrome disclosure in '+file);
       assert(notes.includes(deviceCheck[0]),'Match the Chrome disclosure in '+file);
@@ -112,6 +122,10 @@ for (const suffix of ['', '.zh-Hant']) {
     assert(instructions(id).includes(ui(key)), 'Check the instruction label on '+id);
   }
   assert(instructions('password-2').includes(ui('iconFromInstalledApp')), 'Check the app picker label');
+  const manual = instructions('autofill-5').match(/<details class="personal-info manual-login">([\s\S]*?)<\/details>/)?.[1];
+  assert.equal(manual?.match(/<li>/g)?.length,3,'Check the manual sign-in steps');
+  assert(manual.includes(suffix ? '10 分鐘' : '10 minutes'));
+  assert(manual.includes(suffix ? '既有平台不變' : 'leaves existing platforms unchanged'));
   const personal = instructions('autofill-5').match(/<details class="personal-info">([\s\S]*?)<\/details>/)?.[1];
   assert.equal(personal?.match(/<li>/g)?.length,4,'Keep the optional personal info steps separate from sign-in');
   for (const phrase of suffix
