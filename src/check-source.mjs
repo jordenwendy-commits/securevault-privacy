@@ -76,7 +76,7 @@ for (const [lang,suffix] of [['en',''],['zh','.zh-Hant']]) {
 }
 // Publish only the strings referenced by the HTML mockups. Dynamic sample
 // values, Android system dialogs and the demo website remain separate.
-const template = readFileSync(new URL('./screens.mjs',import.meta.url),'utf8');
+const template = ['./screens.mjs','./guide.mjs'].map(file=>readFileSync(new URL(file,import.meta.url),'utf8')).join('\n');
 const keys = [...new Set([...template.matchAll(/\bui\('([\w]+)'/g)].map(m=>m[1]))].sort();
 const locales = ['en','zh'].map(lang=>{
   const arb = JSON.parse(read(`lib/l10n/app_${lang}.arb`,android.uiCommit));

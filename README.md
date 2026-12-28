@@ -13,14 +13,14 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 
 ## Android source revision
 
-官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），介面查核日期 2026-12-22，政策與手動儲存登入流程查核日期 2026-12-27。
+官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），介面查核日期 2026-12-22，政策與手動儲存登入流程查核日期 2026-12-27。逐格自動填入教學與中英文介面文字於 2026-12-29 對照內測 1066。
 
 | Scope | SecureVault source commit |
 | --- | --- |
 | Consumer notices, privacy details and manual sign-in instructions (`android.legalCommit`) | `84728ffd2c9984b5b0e34ea3b5ce41f7acb5835e` |
 | [Animated logo and Android unlock order](index.html#logo) (`android.logoCommit`) | `500b3c0b32a54c97cdbc9d810c725fe4faf59f43` |
-| Android screen simulations and localized labels (`android.uiCommit`) | `5fc66da68b165495628786c8c0a9d1646ce31183` |
-| Product descriptions and Lean index (`android.commit`) | `5fc66da68b165495628786c8c0a9d1646ce31183` |
+| [One field at a time](guide.html#autofill-5) and localized labels (`android.uiCommit`) | `50410c7bb6bf49ace00f140f1cc33de6b7cbf3fa` |
+| Other screen simulations, product descriptions and Lean index (`android.commit`) | `5fc66da68b165495628786c8c0a9d1646ce31183` |
 
 Use each area's full revision to compare updates. Multiple source changes can share one Android version number.
 
@@ -80,7 +80,7 @@ The home page and tutorials share the HTML illustrations in `src/screens.mjs` an
 
 Turn off **Hints** (操作提示) to compare the phone with the Android UI without the blue highlights. Each step represents a particular scroll position and example state. Android system dialogs, Chrome, the file picker, font fallback and line wrapping vary by device. The backup lesson shows the encrypted `.svbackup` workflow.
 
-To refresh the Android labels, review widget changes and set `android.uiCommit` in [the source record](src/source.mjs). Reference each localized string in `src/screens.mjs` with a literal key such as `ui('backupFolderChange')`. The checker extracts only referenced labels from the English and Chinese ARB resources and Android Autofill XML. Review the generated diff, including placeholders, and compare the rendered controls, layout and states with the app before publishing.
+To refresh the Android labels, review widget changes and set `android.uiCommit` in [the source record](src/source.mjs). Reference each localized string in `src/screens.mjs` or `src/guide.mjs` with a literal key such as `ui('backupFolderChange')`. The checker extracts only referenced labels from the English and Chinese ARB resources and Android Autofill XML. Review the generated diff, including placeholders, and compare the rendered controls, layout and states with the app before publishing.
 
 ```sh
 node src/check-source.mjs ../SecureVault --write-labels

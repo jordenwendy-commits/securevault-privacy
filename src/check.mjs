@@ -88,7 +88,7 @@ for (const file of pages) {
     if (hash) assert(readFileSync(destination,'utf8').includes('id="' + hash + '"'), file + ' → ' + target);
   }
 }
-const template = readFileSync(join(root,'src/screens.mjs'),'utf8');
+const template = ['src/screens.mjs','src/guide.mjs'].map(file=>readFileSync(join(root,file),'utf8')).join('\n');
 const keys = [...new Set([...template.matchAll(/\bui\('(\w+)'/g)].map(m=>m[1]))].sort();
 assert.deepEqual(Object.keys(messages),keys,'Regenerate the Android label catalog');
 for (const [key,pair] of Object.entries(messages)) {
@@ -152,7 +152,19 @@ for (const suffix of ['', '.zh-Hant']) {
   }
   const picker = instructions('autofill-7');
   assert(picker.includes(ui('autofillNewPassword')) && picker.includes('shop.example.com'));
-  assert(picker.includes(suffix ? '可能會隱藏' : 'may hide'), 'Explain the conditional password action');
+  for (const key of ['autofillWhichValue','autofillFillMadePassword','newLoginAccount']) {
+    assert(picker.includes(ui(key)), 'Check the one-field instructions for '+key);
+  }
+  const demo = id => views.get(id).split('<div class="demo">')[1];
+  assert(!demo('autofill-7').includes(ui('autofillNewPassword')), 'An account box cannot create a password');
+  const inputs = id => [...demo(id).matchAll(/<div class="sv-input">([^<]*)<\/div>/g)].map(m=>m[1]);
+  assert.deepEqual(inputs('autofill-5'), ['', '']);
+  const [email, secret] = inputs('autofill-9');
+  assert(email?.endsWith('@example.com') && /^•+$/.test(secret));
+  assert.deepEqual(inputs('autofill-8'), [email, ''], 'Choosing the account must leave the password empty');
+  assert(demo('autofill-8').indexOf('sv-suggest') > demo('autofill-8').lastIndexOf('sv-input'));
+  assert(demo('autofill-8').includes(ui('autofill_fill_with_app')));
+  assert(!demo('autofill-9').includes('sv-suggest'));
   const elsewhere = instructions('backup-4');
   assert(elsewhere.includes(ui('backupFolderBackUpElsewhere')) && elsewhere.includes('Drive'));
   assert(elsewhere.includes(suffix ? '沒有讀回' : 'does not read the file back'));
