@@ -275,14 +275,20 @@ ${empty?'':'<div class="sv-strength"></div>'}
       ${row('globe',t('Autofill with Google','使用 Google 自動填入'),'',radio(false))}
       ${target(row('key',t('Autofill using another service','使用其他服務自動填入'),t('Use the service selected in Android settings','在 Android 設定中選擇的服務'),radio(true)))}`;
     case 'signin':
-    case 'filled': return chrome('shop.example.com')+`<div class="sv-shop"><strong>Example Shop</strong>
-      <div>${t('Sign in to your account','登入你的帳戶')}</div>
-      <small>${t('Email','電子郵件')}</small><div class="sv-input">${name==='signin'?'':sample}</div>${name==='signin'?target(`<div class="sv-suggest"><img src="assets/securevault.png" width="24" height="24" alt="">${ui('autofill_fill_with_app')}</div>`):''}
-      <small>${secret}</small><div class="sv-input">${name==='signin'?'':mask}</div>
-      ${target(call(t('Sign in','登入'),'orange'),name==='filled')}</div>`;
-    case 'picker': return bar(fill,'','close')+row('login',ui('autofillFillInto',{target:'shop.example.com'}),
-      ui('autofillCheckTarget'))+
-      row('pass',ui('autofillNewPassword'),ui('autofillNewPasswordSubtitle'),icon('chevron'))+
+    case 'passwordBox':
+    case 'filled': {
+      const suggestion = target(`<div class="sv-suggest"><img src="assets/securevault.png" width="24" height="24" alt="">${ui('autofill_fill_with_app')}</div>`);
+      return chrome('shop.example.com')+`<div class="sv-shop"><strong>Example Shop</strong>
+        <div>${t('Sign in to your account','登入你的帳戶')}</div>
+        <small>${t('Email','電子郵件')}</small><div class="sv-input">${name==='signin'?'':sample}</div>
+        ${name==='signin'?suggestion:''}
+        <small>${secret}</small><div class="sv-input">${name==='filled'?mask:''}</div>
+        ${name==='passwordBox'?suggestion:''}
+        ${target(call(t('Sign in','登入'),'orange'),name==='filled')}</div>`;
+    }
+    case 'picker': return bar(fill,'','close')+row('login',ui('autofillFillInto',{
+      target:ui('autofillSiteInApp',{app:'Chrome',site:'shop.example.com'})
+    }),ui('autofillCheckTarget'))+
       `<div class="sv-search">${icon('search')}${ui('searchHint')}</div>
       <div class="sv-section">${ui('autofillSuggested')}</div>${target(item(1,false))}
       <div class="sv-section">${ui('autofillAllPlatforms')}</div>${item(0,false)}${item(2,false)}`;

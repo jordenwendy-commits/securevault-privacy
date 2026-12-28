@@ -31,7 +31,7 @@ export const features = [
     link:['Add a password','教學 · 新增密碼'] },
   { icon:'fingerprint', name:['Android Autofill','Android 自動填入'], view:'picker', lesson:'autofill',
     title:['Choose what to fill.','自己選擇要填入的資料。'],
-    text:['Enable SecureVault in Android’s autofill settings. Unlock, check the app or site and choose a login. For personal info, tap a form field and confirm each fill.','在 Android 設定裡啟用 SecureVault 自動填入。解鎖後，核對 App 或網站並選擇帳號。若要填入已存的個人資料，請點選表單欄位，每次填入前都要確認。'],
+    text:['Enable SecureVault in Android’s autofill settings. Tap the email and password boxes separately. Check the app or site and choose your login each time. Confirm each personal detail before filling it.','在 Android 設定裡啟用 SecureVault 自動填入。帳號和密碼分兩次點，每次都先核對 App 或網站，再選擇帳號。填入個人資料前也會逐欄請你確認。'],
     link:['Set up Autofill','教學 · 自動填入'] },
   { icon:'backup', name:['Encrypted backups','加密備份'], view:'elsewhere', lesson:'backup',
     title:['Choose where your backup goes.','備份存在哪裡，由你決定。'],
