@@ -157,6 +157,14 @@ for (const suffix of ['', '.zh-Hant']) {
   }
   const demo = id => views.get(id).split('<div class="demo">')[1];
   assert(!demo('autofill-7').includes(ui('autofillNewPassword')), 'An account box cannot create a password');
+  const manualPick = picker.match(/<details class="personal-info manual-pick">([\s\S]*?)<\/details>/)?.[1];
+  for (const key of ['autofillManualPick','autofillWhichValue','autofillManualConfirmTitle','autofillManualFillThisBox']) {
+    assert(manualPick?.includes(ui(key)), 'Check the manual field selection steps for '+key);
+  }
+  const accountDemo = demo('autofill-7');
+  const pickerOrder = ['autofillCheckTarget','autofillManualPick','autofillManualPickNote','searchHint','autofillSuggested']
+    .map(key => accountDemo.indexOf(ui(key)));
+  assert(pickerOrder.every((at,i) => at >= 0 && (!i || at > pickerOrder[i-1])), 'Keep the manual option above search and suggested items');
   const inputs = id => [...demo(id).matchAll(/<div class="sv-input">([^<]*)<\/div>/g)].map(m=>m[1]);
   assert.deepEqual(inputs('autofill-5'), ['', '']);
   const [email, secret] = inputs('autofill-9');

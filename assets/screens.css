@@ -286,7 +286,7 @@
 .mock .sv-generator-view .sv-sheet::before { margin-bottom:1em }
 .mock .sv-generator-view .sv-chips { margin-bottom:1em }
 .mock .sv-generator-view .sv-sheet .sv-field { margin-block:1.1em }
-.mock .sv-generator-view>:not(.sv-fade),.mock .sv-picker-view>.sv-row:nth-child(3),.mock .sv-picker-view .sv-search,.mock .sv-picker-view .sv-item:last-child { display:none }
+.mock .sv-generator-view>:not(.sv-fade),.mock .sv-picker-view .sv-section ~ .sv-section,.mock .sv-picker-view .sv-item ~ .sv-item { display:none }
 .mock .sv-picker-view .sv-section { margin-block:.65em .25em }
 .mock .sv-picker-view .sv-row { padding-block:.3em }
 .mock .sv-picker-view .sv-item { margin-block:.32em }

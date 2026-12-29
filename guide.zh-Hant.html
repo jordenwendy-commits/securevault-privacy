@@ -1053,7 +1053,7 @@
           <h2 id="title-autofill-5" tabindex="-1">點你要填的那一格</h2>
           <p>先確認 App 或網址正確。這次先點電子郵件欄，再選「<b>用 SecureVault 填入</b>」。一次只填你點的那一格。</p>
           <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>看看鍵盤上方有沒有填入建議。如果表單不支援自動填入，請先核對 App 或網址，再<a href="#password-6">複製並貼上已存的密碼</a>。</div></aside><details class="personal-info manual-login">
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>沒看到建議？長按輸入格，看看 Android 選單裡有沒有「自動填入」。部分表單不支援這項功能。若要<a href="#password-6">複製並貼上已存的密碼</a>，請先核對 App 或網址。</div></aside><details class="personal-info manual-login">
     <summary>如何儲存自己輸入的帳號密碼？<svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
     <ol>
@@ -1143,21 +1143,32 @@
           <h2 id="title-autofill-7" tabindex="-1">核對網址，選擇帳號</h2>
           <p>核對「<b>填入到</b>」的網址。這裡是 shop.example.com，請從「<b>建議</b>」選 Example Shop，或搜尋平台。若不認得目的地或看到 App 簽章變更警告，請取消。</p>
           <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>如果跳出「<b>這一格要填哪一個？</b>」，請依名稱選欄位。這次要填電子郵件，請選「<b>帳號</b>」。不確定就取消。</div></aside><details class="personal-info new-password">
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>想自己指定欄位？若畫面有「<b>手動選擇平台與欄位</b>」，點它，選 Example Shop，再選「<b>帳號</b>」。這次只填電子郵件欄。</div></aside><details class="personal-info manual-pick">
+    <summary>建議的欄位不對怎麼辦？<svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <ol>
+      <li>點要填的那一格。進入 SecureVault 後先核對 App 或網址。若有「<b>手動選擇平台與欄位</b>」，點它，再搜尋並點選平台。這時只會開啟欄位清單。</li>
+      <li>看到「<b>這一格要填哪一個？</b>」時，依欄位名稱選擇。例如，銀行要求輸入使用者代號，就選你存的「網銀代號」。等點到密碼格再選登入密碼。</li>
+      <li>若出現「<b>只填這一格？</b>」，核對目的地和欄位後再按「<b>只填這一格</b>」。有疑慮就取消。請勿將密碼填進會顯示內容的文字格。</li>
+    </ol>
+  </details><details class="personal-info new-password">
     <summary>如何建立或變更新密碼？<svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
     <ol>
       <li>點新密碼欄，在 SecureVault 選「<b>建立新密碼</b>」，儲存並填入新密碼。</li>
       <li>回到同一張表單，另外點確認欄。核對網站和帳號後，若有「<b>填入剛建立的密碼</b>」，請選這一項。</li>
     </ol>
-    <p>若沒有對應選項或提示和欄位不符，請取消並手動輸入同一組新密碼。這兩格都不要填舊密碼。</p>
+    <p>同頁有多張表單時，請確認兩格屬於同一個帳號。若沒看到快捷選項或建議不符，可用「<b>手動選擇平台與欄位</b>」選取剛儲存的同一組新密碼。沒有這個選項或不確定時請取消。這兩格都不要填舊密碼。</p>
   </details>
         </div>
         <div class="demo"><a class="demo-next" href="#autofill-8" aria-label="下一步 · 再點密碼欄">
           <div class="device" aria-hidden="true"><div class="case"><div class="screen">
     <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
     <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
-    <div class="sv-ui sv-picker-view"><div class="sv-bar"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-close"/></svg><span>自動填入</span></div><div class="sv-row"><svg class="icon i-login" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-login"/></svg><div>填入到 Chrome 裡的 shop.example.com<small>請確認這是你要登入的 App 或網站。</small></div></div><div class="sv-search"><svg class="icon i-search" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-search"/></svg>搜尋平台、帳號或別名...</div>
+    <div class="sv-ui sv-picker-view"><div class="sv-bar"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-close"/></svg><span>自動填入</span></div><div class="sv-row"><svg class="icon i-login" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-login"/></svg><div>填入到 Chrome 裡的 shop.example.com<small>請確認這是你要登入的 App 或網站。</small></div></div><div class="sv-row sv-manual"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6.5 10a5.2 5.2 0 1 1 8.8-1.4M9 15V6.7a1.5 1.5 0 1 1 3 0v5l5.4 1.7c1.2.4 1.7 1.3 1.5 2.5l-.8 5H9.7l-5.1-5.2a1.7 1.7 0 0 1 2.1-2.4Z"/>
+      </svg><div>手動選擇平台與欄位<small>只填目前這一格</small></div><svg class="icon i-chevron" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-chevron"/></svg></div>
+      <div class="sv-search"><svg class="icon i-search" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-search"/></svg>搜尋平台、帳號或別名...</div>
       <div class="sv-section">建議</div><div class="sv-target"><div class="sv-item"><b style="background:#db2777">E</b>
     <div><strong>Example Shop</strong><small>demo.user@example.com</small></div></div></div>
       <div class="sv-section">所有平台</div><div class="sv-item"><b style="background:#7c3aed">G</b>
