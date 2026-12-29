@@ -410,13 +410,17 @@ function newPassword(t) {
   return `<details class="personal-info new-password">
     <summary>${t('Creating or changing a password?', '如何建立或變更新密碼？')}${icon('chevron')}</summary>
     <ol>
-      <li>${t(`Tap the new password box and choose <b>${ui('autofillNewPassword')}</b> in SecureVault. Save and fill the new password.`,
-        `點新密碼欄，在 SecureVault 選「<b>${ui('autofillNewPassword')}</b>」，儲存並填入新密碼。`)}</li>
-      <li>${t(`On the same form, tap the confirmation box separately. Check the site and account, then choose <b>${ui('autofillFillMadePassword')}</b> if offered.`,
-        `回到同一張表單，另外點確認欄。核對網站和帳號後，若有「<b>${ui('autofillFillMadePassword')}</b>」，請選這一項。`)}</li>
+      <li>${t(`Check the app or site and the account. Tap the new password box and choose <b>${ui('autofillNewPassword')}</b>.`,
+        `核對 App 或網址和帳號。點新密碼欄，選「<b>${ui('autofillNewPassword')}</b>」。`)}</li>
+      <li>${t(`Does the platform have several passwords? If you can’t choose which one to replace, select <b>${ui('autofillSaveNew')}</b> under <b>${ui('autofillSaveTo')}</b> and give it a distinct name. This keeps the original entry intact. With the history limit set to 0, you can’t recover an overwritten password from history.`,
+        `同一平台有多組密碼，卻無法指定要取代哪一欄？在「<b>${ui('autofillSaveTo')}</b>」選「<b>${ui('autofillSaveNew')}</b>」，取個好辨認的名稱，就能保留原本的資料。若紀錄保留上限為 0，已覆蓋的密碼無法從修改紀錄找回。`)}</li>
+      <li>${t(`Tap <b>${ui('autofillSaveAndFill')}</b>. If SecureVault says it saved the password but couldn’t fill it, tap the same box again. Use <b>${ui('autofillManualPick')}</b> if available and select the password you just saved. Don’t generate another one.`,
+        `點「<b>${ui('autofillSaveAndFill')}</b>」。若提示已儲存但未填入，再點同一格。若有「<b>${ui('autofillManualPick')}</b>」，選剛才儲存的平台和新密碼，避免再產生另一組。`)}</li>
+      <li>${t(`Tap the confirmation box on the same form. Check the account again before choosing <b>${ui('autofillFillMadePassword')}</b>. If the shortcut is missing or looks wrong, select the same new password manually if available.`,
+        `點同一張表單的確認欄。再次核對帳號，再選「<b>${ui('autofillFillMadePassword')}</b>」。若沒有這個快捷選項或建議不符，可用手動選擇填入同一組新密碼。`)}</li>
     </ol>
-    <p>${t(`On a page with several forms, check that both boxes belong to the same account. If the shortcut is missing or looks wrong, use <b>${ui('autofillManualPick')}</b> if available and select the new password you just saved. If unsure, cancel. Never put your old password in either box.`,
-      `同頁有多張表單時，請確認兩格屬於同一個帳號。若沒看到快捷選項或建議不符，可用「<b>${ui('autofillManualPick')}</b>」選取剛儲存的同一組新密碼。沒有這個選項或不確定時請取消。這兩格都不要填舊密碼。`)}</p>
+    <p>${t('Cancel if you’re unsure which form or field you’re filling. Keep passwords out of visible text boxes. Never put your old password in either new password box.',
+      '不確定是哪張表單或哪一格時，請取消。請勿將密碼填進會顯示內容的文字格。新密碼欄和確認欄都不要填舊密碼。')}</p>
   </details>`;
 }
 
