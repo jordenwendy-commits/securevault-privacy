@@ -1053,7 +1053,7 @@
           <h2 id="title-autofill-5" tabindex="-1">Tap the box you want to fill</h2>
           <p>Check the app or web address. Tap the email box, then choose <b>Fill with SecureVault</b>. This fills just the box you tapped.</p>
           <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Look above the keyboard for the suggestion. If the form doesn’t support Autofill, check the destination before you <a href="#password-6">copy and paste a saved password</a>.</div></aside><details class="personal-info manual-login">
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>No suggestion? Touch and hold the box and look for Autofill in the Android menu. Some forms don’t support it. Check the destination before you <a href="#password-6">copy and paste a saved password</a>.</div></aside><details class="personal-info manual-login">
     <summary>How do I save a login I typed myself?<svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
     <ol>
@@ -1143,21 +1143,32 @@
           <h2 id="title-autofill-7" tabindex="-1">Check the site and choose an account</h2>
           <p>Check <b>Fill into</b>. For shop.example.com, choose Example Shop under <b>Suggested</b> or search for it. Cancel if you don’t recognize the destination or see an app signature warning.</p>
           <aside><svg class="icon i-info" viewBox="0 0 24 24" aria-hidden="true" fill="none"
-    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>If SecureVault asks <b>Which one goes in this box?</b>, choose the field by name. For this email box, choose <b>Account</b>. If unsure, cancel.</div></aside><details class="personal-info new-password">
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.75"/><path d="M12 11v6M12 7h.01"/></svg><div>Want to choose the exact field? If your version shows <b>Choose platform and field yourself</b>, tap it, select Example Shop, then choose <b>Account</b> for the email box. Only that box is filled.</div></aside><details class="personal-info manual-pick">
+    <summary>What if the suggestion is wrong?<svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <ol>
+      <li>Tap the box you want to fill. In SecureVault, check the app or site and tap <b>Choose platform and field yourself</b> if available. Search for the platform and tap its name. This opens its field list.</li>
+      <li>When you see <b>Which one goes in this box?</b>, choose the field by name. For a bank’s user ID box, choose your saved user ID. Leave the password for the password box.</li>
+      <li>If asked <b>Fill only this box?</b>, check the destination and field before tapping <b>Fill this box only</b>. Cancel if anything looks wrong. Keep passwords out of visible text boxes.</li>
+    </ol>
+  </details><details class="personal-info new-password">
     <summary>Creating or changing a password?<svg class="icon i-chevron" viewBox="0 0 24 24" aria-hidden="true" fill="none"
     stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
     <ol>
       <li>Tap the new password box and choose <b>Create a new password</b> in SecureVault. Save and fill the new password.</li>
       <li>On the same form, tap the confirmation box separately. Check the site and account, then choose <b>Fill in the password you just made</b> if offered.</li>
     </ol>
-    <p>If an option is missing or the box looks wrong, cancel and enter the same new password manually. Never use your old password in either box.</p>
+    <p>On a page with several forms, check that both boxes belong to the same account. If the shortcut is missing or looks wrong, use <b>Choose platform and field yourself</b> if available and select the new password you just saved. If unsure, cancel. Never put your old password in either box.</p>
   </details>
         </div>
         <div class="demo"><a class="demo-next" href="#autofill-8" aria-label="Next step · Fill the password separately">
           <div class="device" aria-hidden="true"><div class="case"><div class="screen">
     <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 52 12" fill="currentColor">
     <path d="M0 11h12V0zM16 3q7-6 14 0l-7 8Z"/><rect x="34" y="1" width="16" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="35.5" y="2.4" width="13" height="7" rx="1"/><path d="M51 4h1v4h-1z"/></svg></div>
-    <div class="sv-ui sv-picker-view"><div class="sv-bar"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-close"/></svg><span>Autofill</span></div><div class="sv-row"><svg class="icon i-login" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-login"/></svg><div>Fill into shop.example.com in Chrome<small>Make sure this is the app or site you meant to sign in to.</small></div></div><div class="sv-search"><svg class="icon i-search" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-search"/></svg>Search platform, account or alias...</div>
+    <div class="sv-ui sv-picker-view"><div class="sv-bar"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-close"/></svg><span>Autofill</span></div><div class="sv-row"><svg class="icon i-login" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-login"/></svg><div>Fill into shop.example.com in Chrome<small>Make sure this is the app or site you meant to sign in to.</small></div></div><div class="sv-row sv-manual"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6.5 10a5.2 5.2 0 1 1 8.8-1.4M9 15V6.7a1.5 1.5 0 1 1 3 0v5l5.4 1.7c1.2.4 1.7 1.3 1.5 2.5l-.8 5H9.7l-5.1-5.2a1.7 1.7 0 0 1 2.1-2.4Z"/>
+      </svg><div>Choose platform and field yourself<small>Only this box is filled</small></div><svg class="icon i-chevron" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-chevron"/></svg></div>
+      <div class="sv-search"><svg class="icon i-search" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><use href="#mi-search"/></svg>Search platform, account or alias...</div>
       <div class="sv-section">Suggested</div><div class="sv-target"><div class="sv-item"><b style="background:#db2777">E</b>
     <div><strong>Example Shop</strong><small>demo.user@example.com</small></div></div></div>
       <div class="sv-section">All platforms</div><div class="sv-item"><b style="background:#7c3aed">G</b>
