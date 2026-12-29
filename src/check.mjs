@@ -157,6 +157,12 @@ for (const suffix of ['', '.zh-Hant']) {
   }
   const demo = id => views.get(id).split('<div class="demo">')[1];
   assert(!demo('autofill-7').includes(ui('autofillNewPassword')), 'An account box cannot create a password');
+  const newPassword = picker.match(/<details class="personal-info new-password">([\s\S]*?)<\/details>/)?.[1];
+  assert(newPassword, 'Missing new password help');
+  const steps = ['autofillNewPassword','autofillSaveNew','autofillSaveAndFill','autofillManualPick','autofillFillMadePassword']
+    .map(key => newPassword.indexOf('<b>'+ui(key)+'</b>'));
+  assert(steps.every((at,i) => at >= 0 && (!i || at > steps[i-1])), 'Check the order of save and recovery steps');
+  assert(newPassword.includes(ui('autofillSaveTo')) && newPassword.includes(suffix ? '紀錄保留上限為 0' : 'history limit set to 0'), 'Check the platform choice and history limit');
   const manualPick = picker.match(/<details class="personal-info manual-pick">([\s\S]*?)<\/details>/)?.[1];
   for (const key of ['autofillManualPick','autofillWhichValue','autofillManualConfirmTitle','autofillManualFillThisBox']) {
     assert(manualPick?.includes(ui(key)), 'Check the manual field selection steps for '+key);
