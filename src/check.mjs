@@ -152,8 +152,14 @@ for (const suffix of ['', '.zh-Hant']) {
   }
   const picker = instructions('autofill-7');
   assert(picker.includes(ui('autofillNewPassword')) && picker.includes('shop.example.com'));
-  for (const key of ['autofillWhichValue','autofillFillMadePassword','newLoginAccount']) {
-    assert(picker.includes(ui(key)), 'Check the one-field instructions for '+key);
+  assert(!guide.includes('sv-manual') && !guide.includes('manual-pick'), 'Remove the separate manual entry');
+  const choices = picker.match(/<details class="personal-info field-choices">([\s\S]*?)<\/details>/)?.[1];
+  for (const key of ['autofillOtherFields','autofillManualConfirmTitle','autofillManualFillThisBox']) {
+    assert(choices?.includes(ui(key)), 'Check the field selection instructions for '+key);
+  }
+  for (const term of suffix ? ['帳號','密碼','PIN','API 金鑰','文字','個人資料','錢包助記詞','加密貨幣地址']
+                            : ['account','password','PIN','API key','text','personal info','Wallet recovery phrases','cryptocurrency addresses']) {
+    assert(choices.includes(term), 'Check the field list for '+term);
   }
   const demo = id => views.get(id).split('<div class="demo">')[1];
   assert(!demo('autofill-7').includes(ui('autofillNewPassword')), 'An account box cannot create a password');
@@ -162,26 +168,38 @@ for (const suffix of ['', '.zh-Hant']) {
   const steps = [
     ui('autofillNewPassword'), ui('autofillReplacePassword',{name:'Example Shop'}),
     ui('autofillReplaceWhich'), ui('autofillReplaceFieldPlace',{number:2}),
-    ui('autofillSaveNew'), ui('autofillSaveAndFill'), ui('autofillManualPick'), ui('autofillFillMadePassword')
+    ui('autofillSaveNew'), ui('autofillSaveAndFill'), ui('autofillFillMadePassword')
   ].map(label => newPassword.indexOf('<b>'+label+'</b>'));
   assert(steps.every((at,i) => at >= 0 && (!i || at > steps[i-1])), 'Check the order of save and recovery steps');
   assert(newPassword.includes(ui('autofillSaveTo')) && newPassword.includes(suffix ? '紀錄保留上限為 0' : 'history limit set to 0'), 'Check the platform choice and history limit');
-  const manualPick = picker.match(/<details class="personal-info manual-pick">([\s\S]*?)<\/details>/)?.[1];
-  for (const key of ['autofillManualPick','autofillWhichValue','autofillManualConfirmTitle','autofillManualFillThisBox']) {
-    assert(manualPick?.includes(ui(key)), 'Check the manual field selection steps for '+key);
+  const saved = ui('autofillUseSaved');
+  assert(newPassword.split('<ol>')[0].includes(saved), 'Explain the saved field option for both boxes');
+  assert(newPassword.slice(steps.at(-2),steps.at(-1)).includes(saved) && newPassword.slice(steps.at(-1)).includes(saved),
+    'Keep the saved field option for retry and confirmation');
+  for (const id of ['autofill-7','autofill-10']) {
+    const platforms = demo(id);
+    const order = ['autofillCheckTarget','searchHint','autofillSuggested'].map(key=>platforms.indexOf(ui(key)));
+    assert(order.every((at,i) => at >= 0 && (!i || at > order[i-1])), 'Check platform selection on '+id);
+    assert(platforms.includes('sv-picker-view') && !platforms.includes('sv-sheet'));
   }
-  const accountDemo = demo('autofill-7');
-  const pickerOrder = ['autofillCheckTarget','autofillManualPick','autofillManualPickNote','searchHint','autofillSuggested']
-    .map(key => accountDemo.indexOf(ui(key)));
-  assert(pickerOrder.every((at,i) => at >= 0 && (!i || at > pickerOrder[i-1])), 'Keep the manual option above search and suggested items');
+  assert(instructions('autofill-8').includes(ui('autofillNoSuggestion')));
+  for (const id of ['autofill-8','autofill-11']) {
+    const sheet = demo(id).split('<div class="sv-sheet">')[1];
+    assert(sheet?.includes(ui('autofillWhichValueIn',{platform:'Example Shop'})) && sheet.includes(ui('autofillManualPickNote')));
+    const [suggested,other] = sheet.split(ui('autofillSuggested'))[1].split(ui('autofillOtherFields'));
+    const [account,passwords] = id==='autofill-8' ? [suggested,other] : [other,suggested];
+    assert(account.includes(ui('newLoginAccount')) && !account.includes('class="icon i-pass"'));
+    assert.equal(passwords.match(/class="icon i-pass"/g)?.length,2,'Show both password choices together');
+    assert(suggested.includes('sv-target') && !other.includes('sv-target'), 'Highlight the suggested field to tap');
+  }
   const inputs = id => [...demo(id).matchAll(/<div class="sv-input">([^<]*)<\/div>/g)].map(m=>m[1]);
   assert.deepEqual(inputs('autofill-5'), ['', '']);
-  const [email, secret] = inputs('autofill-9');
+  const [email, secret] = inputs('autofill-12');
   assert(email?.endsWith('@example.com') && /^•+$/.test(secret));
-  assert.deepEqual(inputs('autofill-8'), [email, ''], 'Choosing the account must leave the password empty');
-  assert(demo('autofill-8').indexOf('sv-suggest') > demo('autofill-8').lastIndexOf('sv-input'));
-  assert(demo('autofill-8').includes(ui('autofill_fill_with_app')));
-  assert(!demo('autofill-9').includes('sv-suggest'));
+  assert.deepEqual(inputs('autofill-9'), [email, ''], 'Choosing the account must leave the password empty');
+  assert(demo('autofill-9').indexOf('sv-suggest') > demo('autofill-9').lastIndexOf('sv-input'));
+  assert(demo('autofill-9').includes(ui('autofill_fill_with_app')));
+  assert(!demo('autofill-12').includes('sv-suggest'));
   const elsewhere = instructions('backup-4');
   assert(elsewhere.includes(ui('backupFolderBackUpElsewhere')) && elsewhere.includes('Drive'));
   assert(elsewhere.includes(suffix ? '沒有讀回' : 'does not read the file back'));

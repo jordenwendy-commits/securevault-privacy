@@ -31,7 +31,7 @@ export const features = [
     link:['Add a password','教學 · 新增密碼'] },
   { icon:'fingerprint', name:['Android Autofill','Android 自動填入'], view:'picker', lesson:'autofill',
     title:['Choose what to fill.','自己選擇要填入的資料。'],
-    text:['Tap one box at a time and check the app or site. Choose a suggested login or, when available, select a platform and field yourself. Confirm each personal detail before filling it.','一次點一格，先核對 App 或網址。你可以選建議的帳號，也可以在有手動選項時，自己指定平台和欄位。填入個人資料前會逐欄請你確認。'],
+    text:['Tap a box and check the app or site. Choose a platform, then tap a saved field to fill just that box. Even suggested fields need a tap. Confirm each personal detail before filling it.','點輸入格，核對 App 或網址，選平台，再選欄位。即使是建議的欄位，也要點選才會填入，而且只填你點的那一格。填入個人資料前會逐欄請你確認。'],
     link:['Set up Autofill','教學 · 自動填入'] },
   { icon:'backup', name:['Encrypted backups','加密備份'], view:'elsewhere', lesson:'backup',
     title:['Choose where your backup goes.','備份存在哪裡，由你決定。'],
