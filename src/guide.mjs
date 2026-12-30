@@ -411,8 +411,8 @@ function fieldChoices(t) {
     <summary>${t('Which fields can I choose?', '有哪些欄位可以選？')}${icon('chevron')}</summary>
     <p>${t('You can choose an account, password, PIN, API key, text or personal info. Wallet recovery phrases and cryptocurrency addresses are excluded.',
       '可以選帳號、密碼、PIN、API 金鑰、文字和個人資料。錢包助記詞和加密貨幣地址不會列出。')}</p>
-    <p>${t(`If a suggestion doesn’t fit, look under <b>${ui('autofillOtherFields')}</b>. For a bank’s user ID box, choose the text field where you saved your user ID.`,
-      `建議不合適時，可以到「<b>${ui('autofillOtherFields')}</b>」找。例如，銀行要求輸入使用者代號，就選你存的「網銀代號」文字欄。`)}</p>
+    <p>${t(`If a suggestion doesn’t fit, look under <b>${ui('autofillOtherFields')}</b>. If a book club asks for a nickname, choose the text field where you saved your club nickname.`,
+      `建議不合適時，可以到「<b>${ui('autofillOtherFields')}</b>」找。例如，讀書會網站要求輸入暱稱，就選你存的「讀書會暱稱」文字欄。`)}</p>
     <p>${t(`If asked <b>${ui('autofillManualConfirmTitle')}</b>, check the destination and field before tapping <b>${ui('autofillManualFillThisBox')}</b>. Cancel if anything looks wrong. Keep passwords out of visible text boxes.`,
       `若出現「<b>${ui('autofillManualConfirmTitle')}</b>」，核對目的地和欄位後再按「<b>${ui('autofillManualFillThisBox')}</b>」。有疑慮就取消。請勿將密碼填進會顯示內容的文字格。`)}</p>
   </details>`;
@@ -427,10 +427,10 @@ function newPassword(t) {
     <ol>
       <li>${t(`Check the app or site and the account. Tap the new password box and choose <b>${ui('autofillNewPassword')}</b>.`,
         `核對 App 或網址和帳號。點新密碼欄，選「<b>${ui('autofillNewPassword')}</b>」。`)}</li>
-      <li>${t(`Under <b>${ui('autofillSaveTo')}</b>, choose <b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>. If <b>${ui('autofillReplaceWhich')}</b> appears, check the name and number (e.g. <b>${ui('autofillReplaceFieldPlace',{number:2})}</b>).`,
-        `在「<b>${ui('autofillSaveTo')}</b>」選「<b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>」。若出現「<b>${ui('autofillReplaceWhich')}</b>」，先核對欄名。同名欄位可用「<b>${ui('autofillReplaceFieldPlace',{number:2})}</b>」這類編號來分辨。`)}
-        <p>${t(`Can’t pick the right field? Choose <b>${ui('autofillSaveNew')}</b> and give it a distinct name to keep both entries. With the history limit set to 0, you can’t recover an overwritten password from history.`,
-          `若無法選欄或不確定要取代哪一組，請改選「<b>${ui('autofillSaveNew')}</b>」，取個好辨認的名稱，保留原本的資料。若紀錄保留上限為 0，已覆蓋的密碼無法從修改紀錄找回。`)}</p></li>
+      <li>${t(`For a new account, choose <b>${ui('autofillSaveNew')}</b> under <b>${ui('autofillSaveTo')}</b>. Give it a distinct name. This also keeps the original entry intact if you’re unsure which password to replace.`,
+        `註冊新帳號時，在「<b>${ui('autofillSaveTo')}</b>」選「<b>${ui('autofillSaveNew')}</b>」，取個好辨認的名稱。若無法選欄或不確定要取代哪一組，也可以這樣另存，保留原本的資料。`)}
+        <p>${t(`Changing an existing password? Choose <b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>. If <b>${ui('autofillReplaceWhich')}</b> appears, check the field name and number (e.g. <b>${ui('autofillReplaceFieldPlace',{number:2})}</b>). With the history limit set to 0, you can’t recover an overwritten password from history.`,
+          `要更換現有帳號的密碼，才選「<b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>」。若出現「<b>${ui('autofillReplaceWhich')}</b>」，先核對欄名和編號，例如「<b>${ui('autofillReplaceFieldPlace',{number:2})}</b>」。若紀錄保留上限為 0，已覆蓋的密碼無法從修改紀錄找回。`)}</p></li>
       <li>${t(`Tap <b>${ui('autofillSaveAndFill')}</b>. If the password was saved but not filled, tap the same box again. Tap <b>${ui('autofillUseSaved')}</b>, choose the platform and select the password you just saved. Don’t generate another one.`,
         `點「<b>${ui('autofillSaveAndFill')}</b>」。若提示已儲存但未填入，再點同一格，按「<b>${ui('autofillUseSaved')}</b>」，選剛才儲存的平台和密碼，避免再產生另一組。`)}</li>
       <li>${t(`Tap the confirmation box on the same form. Check the account before choosing <b>${ui('autofillFillMadePassword')}</b>. If the shortcut is missing, tap <b>${ui('autofillUseSaved')}</b> and choose the same platform and password.`,

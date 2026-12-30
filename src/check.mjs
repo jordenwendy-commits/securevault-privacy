@@ -161,14 +161,16 @@ for (const suffix of ['', '.zh-Hant']) {
                             : ['account','password','PIN','API key','text','personal info','Wallet recovery phrases','cryptocurrency addresses']) {
     assert(choices.includes(term), 'Check the field list for '+term);
   }
+  assert(choices.includes(suffix ? '讀書會暱稱' : 'club nickname'), 'Use the low-risk text field example');
   const demo = id => views.get(id).split('<div class="demo">')[1];
   assert(!demo('autofill-7').includes(ui('autofillNewPassword')), 'An account box cannot create a password');
   const newPassword = picker.match(/<details class="personal-info new-password">([\s\S]*?)<\/details>/)?.[1];
   assert(newPassword, 'Missing new password help');
   const steps = [
-    ui('autofillNewPassword'), ui('autofillReplacePassword',{name:'Example Shop'}),
+    ui('autofillNewPassword'), ui('autofillSaveNew'),
+    ui('autofillReplacePassword',{name:'Example Shop'}),
     ui('autofillReplaceWhich'), ui('autofillReplaceFieldPlace',{number:2}),
-    ui('autofillSaveNew'), ui('autofillSaveAndFill'), ui('autofillFillMadePassword')
+    ui('autofillSaveAndFill'), ui('autofillFillMadePassword')
   ].map(label => newPassword.indexOf('<b>'+label+'</b>'));
   assert(steps.every((at,i) => at >= 0 && (!i || at > steps[i-1])), 'Check the order of save and recovery steps');
   assert(newPassword.includes(ui('autofillSaveTo')) && newPassword.includes(suffix ? '紀錄保留上限為 0' : 'history limit set to 0'), 'Check the platform choice and history limit');
