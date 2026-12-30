@@ -412,8 +412,10 @@ function newPassword(t) {
     <ol>
       <li>${t(`Check the app or site and the account. Tap the new password box and choose <b>${ui('autofillNewPassword')}</b>.`,
         `核對 App 或網址和帳號。點新密碼欄，選「<b>${ui('autofillNewPassword')}</b>」。`)}</li>
-      <li>${t(`Does the platform have several passwords? If you can’t choose which one to replace, select <b>${ui('autofillSaveNew')}</b> under <b>${ui('autofillSaveTo')}</b> and give it a distinct name. This keeps the original entry intact. With the history limit set to 0, you can’t recover an overwritten password from history.`,
-        `同一平台有多組密碼，卻無法指定要取代哪一欄？在「<b>${ui('autofillSaveTo')}</b>」選「<b>${ui('autofillSaveNew')}</b>」，取個好辨認的名稱，就能保留原本的資料。若紀錄保留上限為 0，已覆蓋的密碼無法從修改紀錄找回。`)}</li>
+      <li>${t(`Under <b>${ui('autofillSaveTo')}</b>, choose <b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>. If <b>${ui('autofillReplaceWhich')}</b> appears, check the name and number (e.g. <b>${ui('autofillReplaceFieldPlace',{number:2})}</b>).`,
+        `在「<b>${ui('autofillSaveTo')}</b>」選「<b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>」。若出現「<b>${ui('autofillReplaceWhich')}</b>」，先核對欄名。同名欄位可用「<b>${ui('autofillReplaceFieldPlace',{number:2})}</b>」這類編號來分辨。`)}
+        <p>${t(`Can’t pick the right field? Choose <b>${ui('autofillSaveNew')}</b> and give it a distinct name to keep both entries. With the history limit set to 0, you can’t recover an overwritten password from history.`,
+          `若無法選欄或不確定要取代哪一組，請改選「<b>${ui('autofillSaveNew')}</b>」，取個好辨認的名稱，保留原本的資料。若紀錄保留上限為 0，已覆蓋的密碼無法從修改紀錄找回。`)}</p></li>
       <li>${t(`Tap <b>${ui('autofillSaveAndFill')}</b>. If SecureVault says it saved the password but couldn’t fill it, tap the same box again. Use <b>${ui('autofillManualPick')}</b> if available and select the password you just saved. Don’t generate another one.`,
         `點「<b>${ui('autofillSaveAndFill')}</b>」。若提示已儲存但未填入，再點同一格。若有「<b>${ui('autofillManualPick')}</b>」，選剛才儲存的平台和新密碼，避免再產生另一組。`)}</li>
       <li>${t(`Tap the confirmation box on the same form. Check the account again before choosing <b>${ui('autofillFillMadePassword')}</b>. If the shortcut is missing or looks wrong, select the same new password manually if available.`,
