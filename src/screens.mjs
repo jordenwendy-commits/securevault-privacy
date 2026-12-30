@@ -286,15 +286,24 @@ ${empty?'':'<div class="sv-strength"></div>'}
         ${name==='passwordBox'?suggestion:''}
         ${target(call(t('Sign in','登入'),'orange'),name==='filled')}</div>`;
     }
-    case 'picker': return bar(fill,'','close')+row('login',ui('autofillFillInto',{
-      target:ui('autofillSiteInApp',{app:'Chrome',site:'shop.example.com'})
-    }),ui('autofillCheckTarget'))+
-      `<div class="sv-row sv-manual"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6.5 10a5.2 5.2 0 1 1 8.8-1.4M9 15V6.7a1.5 1.5 0 1 1 3 0v5l5.4 1.7c1.2.4 1.7 1.3 1.5 2.5l-.8 5H9.7l-5.1-5.2a1.7 1.7 0 0 1 2.1-2.4Z"/>
-      </svg><div>${ui('autofillManualPick')}<small>${ui('autofillManualPickNote')}</small></div>${icon('chevron')}</div>
-      <div class="sv-search">${icon('search')}${ui('searchHint')}</div>
-      <div class="sv-section">${ui('autofillSuggested')}</div>${target(item(1,false))}
-      <div class="sv-section">${ui('autofillAllPlatforms')}</div>${item(0,false)}${item(2,false)}`;
+    case 'picker':
+    case 'accountChoice':
+    case 'passwordChoice': {
+      const platforms = bar(fill,'','close')+row('login',ui('autofillFillInto',{
+        target:ui('autofillSiteInApp',{app:'Chrome',site:'shop.example.com'})
+      }),ui('autofillCheckTarget'))+
+        `<div class="sv-search">${icon('search')}${ui('searchHint')}</div>
+        <div class="sv-section">${ui('autofillSuggested')}</div>${target(item(1,false),name==='picker')}
+        <div class="sv-section">${ui('autofillAllPlatforms')}</div>${item(0,false)}${item(2,false)}`;
+      if (name==='picker') return platforms;
+      const email = name==='accountChoice';
+      const accountRow = target(row('user',ui('newLoginAccount')),email);
+      const passwords = target(row('pass',login,secret),!email)+row('pass',t('Order history','訂單紀錄'),secret);
+      return platforms+sheet(`<strong>${ui('autofillWhichValueIn',{platform:'Example Shop'})}</strong>
+        <small>${ui('autofillManualPickNote')}</small>
+        <div class="sv-section">${ui('autofillSuggested')}</div>${email?accountRow:passwords}
+        <div class="sv-section">${ui('autofillOtherFields')}</div>${email?passwords:accountRow}`);
+    }
     case 'sizeSetting':
     case 'settingsSecurity':
     case 'backup': return settingsPage();

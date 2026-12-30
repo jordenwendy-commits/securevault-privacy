@@ -133,25 +133,40 @@ function lessons(t) {
         t('Skip this step when signing in to another Android app. Browser menus vary by version.',
           '如果要登入的是其他 Android App，可略過這一步。瀏覽器的選單也會因版本而異。')],
       ['signin',t('Tap the box you want to fill','點你要填的那一格'),
-        t('Check the app or web address. Tap the email box, then choose <b>Fill with SecureVault</b>. This fills just the box you tapped.',
-          '先確認 App 或網址正確。這次先點電子郵件欄，再選「<b>用 SecureVault 填入</b>」。一次只填你點的那一格。'),
-        t('No suggestion? Touch and hold the box and look for Autofill in the Android menu. Some forms don’t support it. Check the destination before you <a href="#password-6">copy and paste a saved password</a>.',
-          '沒看到建議？長按輸入格，看看 Android 選單裡有沒有「自動填入」。部分表單不支援這項功能。若要<a href="#password-6">複製並貼上已存的密碼</a>，請先核對 App 或網址。')],
+        t('Tap a box, choose a platform, then choose a saved field. Only the box you tapped is filled. Check the web address, tap the email box and choose <b>Fill with SecureVault</b>.',
+          '點輸入格 → 選平台 → 選欄位，只填你點的那一格。先核對網址，點電子郵件欄，再選「<b>用 SecureVault 填入</b>」。'),
+        t('Don’t see SecureVault? Touch and hold the box and look for Autofill in the Android menu. Some forms don’t support it. Check the destination before you <a href="#password-6">copy and paste a saved password</a>.',
+          '沒看到 SecureVault？長按輸入格，看看 Android 選單裡有沒有「自動填入」。部分表單不支援這項功能。若要<a href="#password-6">複製並貼上已存的密碼</a>，請先核對 App 或網址。')],
       ['unlock',t('Unlock when prompted','依提示解鎖保管庫'),
         t('If SecureVault asks, draw your <b>unlock pattern</b> and complete biometric verification if enabled. In <a href="#security-3">high-security mode</a>, you may need to verify again for each box.',
           'SecureVault 提示解鎖時，請畫出「<b>解鎖圖形</b>」。已啟用生物辨識時，再依提示驗證。開啟<a href="#security-3">高安全模式</a>後，每填一格都可能需要再次驗證。'),
         t('Stop if a website asks for your unlock pattern or your 24 recovery words.',
           '如果網站要求輸入解鎖圖形或 24 個復原詞，請停止操作。')],
-      ['picker',t('Check the site and choose an account','核對網址，選擇帳號'),
-        t('Check <b>Fill into</b>. For shop.example.com, choose Example Shop under <b>Suggested</b> or search for it. Cancel if you don’t recognize the destination or see an app signature warning.',
-          '核對「<b>填入到</b>」的網址。這裡是 shop.example.com，請從「<b>建議</b>」選 Example Shop，或搜尋平台。若不認得目的地或看到 App 簽章變更警告，請取消。'),
-        t(`Want to choose the exact field? If your version shows <b>${ui('autofillManualPick')}</b>, tap it, select Example Shop, then choose <b>${ui('newLoginAccount')}</b> for the email box. Only that box is filled.`,
-          `想自己指定欄位？若畫面有「<b>${ui('autofillManualPick')}</b>」，點它，選 Example Shop，再選「<b>${ui('newLoginAccount')}</b>」。這次只填電子郵件欄。`)],
-      ['passwordBox',t('Fill the password separately','再點密碼欄'),
-        t('Only the email is filled. Tap the empty password box and choose <b>Fill with SecureVault</b> again. Check the destination and select the same account. If asked, choose its sign-in password.',
-          '現在只有電子郵件填好了。點空白的密碼欄，再選「<b>用 SecureVault 填入</b>」。核對目的地，選同一個帳號。如果出現欄位清單，請選登入密碼。'),
+      ['picker',t('Choose the platform','選擇平台'),
+        t('Check that <b>Fill into</b> shows shop.example.com. Tap <b>Example Shop</b> or search for it. This opens the field list, even if there’s only one search result.',
+          '核對「<b>填入到</b>」的網址是 shop.example.com，再點「<b>Example Shop</b>」。也可以搜尋平台。即使只找到一筆，點平台也只會開啟欄位清單。'),
+        t('Cancel if you don’t recognize the destination or see an app signature warning.',
+          '如果不認得目的地，或看到 App 簽章變更警告，請取消。')],
+      ['accountChoice',t('Choose the account field','選擇帳號欄位'),
+        t(`SecureVault recognizes the email box as an account box. Tap <b>${ui('newLoginAccount')}</b> under <b>${ui('autofillSuggested')}</b> at the top. Even a suggested field needs a tap.`,
+          `SecureVault 認出電子郵件欄要填帳號，就會把「<b>${ui('newLoginAccount')}</b>」排在最上方的「<b>${ui('autofillSuggested')}</b>」區。點選「帳號」才會填入這一格。`),
+        t(`If SecureVault can’t tell what the box needs or the platform has no matching field, you’ll see “${ui('autofillNoSuggestion')}” Choose a field by name or close the list to leave the box unchanged.`,
+          `如果看不出這一格的用途，或平台沒有對應欄位，畫面會顯示「${ui('autofillNoSuggestion')}」請依名稱選擇欄位，或關閉清單，讓這一格維持原樣。`)],
+      ['passwordBox',t('Tap the password box','再點密碼欄'),
+        t('Only the email box is filled. Tap the empty password box and choose <b>Fill with SecureVault</b> again.',
+          '現在只有電子郵件填好了。點空白的密碼欄，再選「<b>用 SecureVault 填入</b>」。'),
+        t('Check that the email address belongs to the account you want to use.',
+          '確認剛填入的電子郵件是這次要登入的帳號。')],
+      ['picker',t('Choose the same platform','選擇同一個平台'),
+        t('Check the site and account, then tap <b>Example Shop</b> again to see its fields.',
+          '再次核對網址和帳號，點「<b>Example Shop</b>」查看這個平台的欄位。'),
         t('A recent choice may appear first. Check the account each time, especially if you have several for this site.',
           '剛選過的平台可能排在最前面。同一網站有多個帳號時，請再次核對。')],
+      ['passwordChoice',t('Choose the sign-in password','選擇登入密碼'),
+        t(`For a password box, <b>${ui('autofillSuggested')}</b> lists every password field first. Example Shop has two. Tap <b>Website login</b> to fill only the password box.`,
+          `點密碼格時，所有密碼欄都會列在最上方的「<b>${ui('autofillSuggested')}</b>」區。Example Shop 有兩個密碼欄，這次請點「<b>網站登入</b>」，只填密碼格。`),
+        t('If two passwords have the same label, check the field number. Nothing is filled until you choose.',
+          '同名的密碼欄可以用編號分辨。即使只有一個建議，也要點選才會填入。')],
       ['filled',t('Check both boxes and sign in','核對兩格再登入'),
         t('Check that the email is correct and the password box now shows dots. Tap <b>Sign in</b> on the website or in the app.',
           '確認電子郵件正確，密碼欄也出現遮蔽圓點，再按網站或 App 的「<b>登入</b>」。'),
@@ -390,18 +405,16 @@ function personalInfo(t) {
   </details>`;
 }
 
-function manualPick(t) {
+function fieldChoices(t) {
   const ui = labels(t);
-  return `<details class="personal-info manual-pick">
-    <summary>${t('What if the suggestion is wrong?', '建議的欄位不對怎麼辦？')}${icon('chevron')}</summary>
-    <ol>
-      <li>${t(`Tap the box you want to fill. In SecureVault, check the app or site and tap <b>${ui('autofillManualPick')}</b> if available. Search for the platform and tap its name. This opens its field list.`,
-        `點要填的那一格。進入 SecureVault 後先核對 App 或網址。若有「<b>${ui('autofillManualPick')}</b>」，點它，再搜尋並點選平台。這時只會開啟欄位清單。`)}</li>
-      <li>${t(`When you see <b>${ui('autofillWhichValue')}</b>, choose the field by name. For a bank’s user ID box, choose your saved user ID. Leave the password for the password box.`,
-        `看到「<b>${ui('autofillWhichValue')}</b>」時，依欄位名稱選擇。例如，銀行要求輸入使用者代號，就選你存的「網銀代號」。等點到密碼格再選登入密碼。`)}</li>
-      <li>${t(`If asked <b>${ui('autofillManualConfirmTitle')}</b>, check the destination and field before tapping <b>${ui('autofillManualFillThisBox')}</b>. Cancel if anything looks wrong. Keep passwords out of visible text boxes.`,
-        `若出現「<b>${ui('autofillManualConfirmTitle')}</b>」，核對目的地和欄位後再按「<b>${ui('autofillManualFillThisBox')}</b>」。有疑慮就取消。請勿將密碼填進會顯示內容的文字格。`)}</li>
-    </ol>
+  return `<details class="personal-info field-choices">
+    <summary>${t('Which fields can I choose?', '有哪些欄位可以選？')}${icon('chevron')}</summary>
+    <p>${t('You can choose an account, password, PIN, API key, text or personal info. Wallet recovery phrases and cryptocurrency addresses are excluded.',
+      '可以選帳號、密碼、PIN、API 金鑰、文字和個人資料。錢包助記詞和加密貨幣地址不會列出。')}</p>
+    <p>${t(`If a suggestion doesn’t fit, look under <b>${ui('autofillOtherFields')}</b>. For a bank’s user ID box, choose the text field where you saved your user ID.`,
+      `建議不合適時，可以到「<b>${ui('autofillOtherFields')}</b>」找。例如，銀行要求輸入使用者代號，就選你存的「網銀代號」文字欄。`)}</p>
+    <p>${t(`If asked <b>${ui('autofillManualConfirmTitle')}</b>, check the destination and field before tapping <b>${ui('autofillManualFillThisBox')}</b>. Cancel if anything looks wrong. Keep passwords out of visible text boxes.`,
+      `若出現「<b>${ui('autofillManualConfirmTitle')}</b>」，核對目的地和欄位後再按「<b>${ui('autofillManualFillThisBox')}</b>」。有疑慮就取消。請勿將密碼填進會顯示內容的文字格。`)}</p>
   </details>`;
 }
 
@@ -409,6 +422,8 @@ function newPassword(t) {
   const ui = labels(t);
   return `<details class="personal-info new-password">
     <summary>${t('Creating or changing a password?', '如何建立或變更新密碼？')}${icon('chevron')}</summary>
+    <p>${t(`To use a saved value in either the new password box or the confirmation box, tap <b>${ui('autofillUseSaved')}</b>. Choose the platform, then the field. Only the box you tapped is filled.`,
+      `新密碼格和確認格都可以用已存的資料。點「<b>${ui('autofillUseSaved')}</b>」，再選平台和欄位，只會填你點的那一格。`)}</p>
     <ol>
       <li>${t(`Check the app or site and the account. Tap the new password box and choose <b>${ui('autofillNewPassword')}</b>.`,
         `核對 App 或網址和帳號。點新密碼欄，選「<b>${ui('autofillNewPassword')}</b>」。`)}</li>
@@ -416,10 +431,10 @@ function newPassword(t) {
         `在「<b>${ui('autofillSaveTo')}</b>」選「<b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>」。若出現「<b>${ui('autofillReplaceWhich')}</b>」，先核對欄名。同名欄位可用「<b>${ui('autofillReplaceFieldPlace',{number:2})}</b>」這類編號來分辨。`)}
         <p>${t(`Can’t pick the right field? Choose <b>${ui('autofillSaveNew')}</b> and give it a distinct name to keep both entries. With the history limit set to 0, you can’t recover an overwritten password from history.`,
           `若無法選欄或不確定要取代哪一組，請改選「<b>${ui('autofillSaveNew')}</b>」，取個好辨認的名稱，保留原本的資料。若紀錄保留上限為 0，已覆蓋的密碼無法從修改紀錄找回。`)}</p></li>
-      <li>${t(`Tap <b>${ui('autofillSaveAndFill')}</b>. If SecureVault says it saved the password but couldn’t fill it, tap the same box again. Use <b>${ui('autofillManualPick')}</b> if available and select the password you just saved. Don’t generate another one.`,
-        `點「<b>${ui('autofillSaveAndFill')}</b>」。若提示已儲存但未填入，再點同一格。若有「<b>${ui('autofillManualPick')}</b>」，選剛才儲存的平台和新密碼，避免再產生另一組。`)}</li>
-      <li>${t(`Tap the confirmation box on the same form. Check the account again before choosing <b>${ui('autofillFillMadePassword')}</b>. If the shortcut is missing or looks wrong, select the same new password manually if available.`,
-        `點同一張表單的確認欄。再次核對帳號，再選「<b>${ui('autofillFillMadePassword')}</b>」。若沒有這個快捷選項或建議不符，可用手動選擇填入同一組新密碼。`)}</li>
+      <li>${t(`Tap <b>${ui('autofillSaveAndFill')}</b>. If the password was saved but not filled, tap the same box again. Tap <b>${ui('autofillUseSaved')}</b>, choose the platform and select the password you just saved. Don’t generate another one.`,
+        `點「<b>${ui('autofillSaveAndFill')}</b>」。若提示已儲存但未填入，再點同一格，按「<b>${ui('autofillUseSaved')}</b>」，選剛才儲存的平台和密碼，避免再產生另一組。`)}</li>
+      <li>${t(`Tap the confirmation box on the same form. Check the account before choosing <b>${ui('autofillFillMadePassword')}</b>. If the shortcut is missing, tap <b>${ui('autofillUseSaved')}</b> and choose the same platform and password.`,
+        `點同一張表單的確認格。核對帳號後，選「<b>${ui('autofillFillMadePassword')}</b>」。若沒有這個快捷選項，按「<b>${ui('autofillUseSaved')}</b>」，選同一個平台和剛建立的密碼。`)}</li>
     </ol>
     <p>${t('Cancel if you’re unsure which form or field you’re filling. Keep passwords out of visible text boxes. Never put your old password in either new password box.',
       '不確定是哪張表單或哪一格時，請取消。請勿將密碼填進會顯示內容的文字格。新密碼欄和確認欄都不要填舊密碼。')}</p>
@@ -467,7 +482,7 @@ export function guide({t}) {
           <div class="sv-kicker">${icon('android')} SecureVault <span>·</span> ${chapter.title}</div>
           <h2 id="title-${id}" tabindex="-1">${title}</h2>
           <p>${body}</p>
-          <aside>${icon('info')}<div>${tip}</div></aside>${id==='autofill-5'?manualLogin(t)+personalInfo(t):''}${id==='autofill-7'?manualPick(t)+newPassword(t):''}
+          <aside>${icon('info')}<div>${tip}</div></aside>${id==='autofill-5'?manualLogin(t)+personalInfo(t):''}${id==='autofill-7'?fieldChoices(t)+newPassword(t):''}
         </div>
         <div class="demo">${last?'':`<a class="demo-next" href="#${next.id}" aria-label="${nextText} · ${next.title}">`}
           <div class="device" aria-hidden="true">${device(t,view,!last)}</div>${last?'':'</a>'}
