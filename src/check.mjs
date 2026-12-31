@@ -180,12 +180,16 @@ for (const suffix of ['', '.zh-Hant']) {
   ].map(label => newPassword.indexOf('<b>'+label+'</b>'));
   assert(steps.every((at,i) => at >= 0 && (!i || at > steps[i-1])), 'Check the order of save and recovery steps');
   assert(newPassword.includes(ui('autofillSaveTo')) && newPassword.includes(suffix ? '紀錄保留上限為 0' : 'history limit set to 0'), 'Check the platform choice and history limit');
-  const [closeEditor, imported, multi] = suffix
-    ? ['關閉平台編輯頁', '匯入的平台有多個密碼欄', '取消取代']
-    : ['close the platform’s edit screen', 'entry was imported', 'one tap selects more than one field'];
+  const [closeEditor, separate, multi, mismatch, visible] = suffix
+    ? ['關閉編輯頁', '另存，保留原本的資料', '取消取代', '欄名與所選不符', '顯示在畫面上，請取消']
+    : ['close the edit screen', 'save it separately', 'one tap selects more than one field', 'check the field name. Cancel if it doesn’t match', 'password would be visible'];
   assert(newPassword.includes(closeEditor) && newPassword.indexOf(closeEditor) < steps[0], 'Finish editing before changing a password');
-  assert(newPassword.slice(steps[1],steps[2]).includes(imported), 'Explain how to preserve imported entries');
+  assert(newPassword.slice(steps[1],steps[2]).includes(separate), 'Explain how to preserve the original entry');
   assert(newPassword.slice(steps[4],steps[5]).includes(multi), 'Stop before saving an ambiguous selection');
+  const confirmation = newPassword.slice(steps[5], steps[6]).split('<b>'+ui('autofillUseSaved')+'</b>')[0];
+  for (const term of [ui('autofillManualConfirmTitle'), mismatch, visible]) {
+    assert(confirmation.includes(term), 'Explain when to cancel before retrying a saved password');
+  }
   const saved = ui('autofillUseSaved');
   assert(newPassword.split('<ol>')[0].includes(saved), 'Explain the saved field option for both boxes');
   assert(newPassword.slice(steps.at(-2),steps.at(-1)).includes(saved) && newPassword.slice(steps.at(-1)).includes(saved),
