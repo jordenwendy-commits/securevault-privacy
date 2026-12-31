@@ -425,12 +425,12 @@ function newPassword(t) {
     <p>${t(`To use a saved value in either the new password box or the confirmation box, tap <b>${ui('autofillUseSaved')}</b>. Choose the platform, then the field. Only the box you tapped is filled.`,
       `新密碼格和確認格都可以用已存的資料。點「<b>${ui('autofillUseSaved')}</b>」，再選平台和欄位，只會填你點的那一格。`)}</p>
     <ol>
-      <li>${t(`Check the app or site and the account. Tap the new password box and choose <b>${ui('autofillNewPassword')}</b>.`,
-        `核對 App 或網址和帳號。點新密碼欄，選「<b>${ui('autofillNewPassword')}</b>」。`)}</li>
-      <li>${t(`For a new account, choose <b>${ui('autofillSaveNew')}</b> under <b>${ui('autofillSaveTo')}</b>. Give it a distinct name. This also keeps the original entry intact if you’re unsure which password to replace.`,
-        `註冊新帳號時，在「<b>${ui('autofillSaveTo')}</b>」選「<b>${ui('autofillSaveNew')}</b>」，取個好辨認的名稱。若無法選欄或不確定要取代哪一組，也可以這樣另存，保留原本的資料。`)}
-        <p>${t(`Changing an existing password? Choose <b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>. If <b>${ui('autofillReplaceWhich')}</b> appears, check the field name and number (e.g. <b>${ui('autofillReplaceFieldPlace',{number:2})}</b>). With the history limit set to 0, you can’t recover an overwritten password from history.`,
-          `要更換現有帳號的密碼，才選「<b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>」。若出現「<b>${ui('autofillReplaceWhich')}</b>」，先核對欄名和編號，例如「<b>${ui('autofillReplaceFieldPlace',{number:2})}</b>」。若紀錄保留上限為 0，已覆蓋的密碼無法從修改紀錄找回。`)}</p></li>
+      <li>${t(`Finish any edits and close the platform’s edit screen first. Check the app or site and the account. Tap the new password box and choose <b>${ui('autofillNewPassword')}</b>.`,
+        `換密碼前，先完成編輯並關閉平台編輯頁。核對 App 或網址和帳號後，點新密碼欄，選「<b>${ui('autofillNewPassword')}</b>」。`)}</li>
+      <li>${t(`For a new account, choose <b>${ui('autofillSaveNew')}</b> under <b>${ui('autofillSaveTo')}</b>. Use a distinct name. Save separately this way if the entry was imported with several passwords or you’re unsure which one to replace.`,
+        `註冊新帳號時，在「<b>${ui('autofillSaveTo')}</b>」選「<b>${ui('autofillSaveNew')}</b>」，取個好辨認的名稱。如果匯入的平台有多個密碼欄，或你不確定要取代哪一欄，建議也選「新平台」另存，保留原本的資料。`)}
+        <p>${t(`To change a password, choose <b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>. If <b>${ui('autofillReplaceWhich')}</b> appears, check the name and number (e.g. <b>${ui('autofillReplaceFieldPlace',{number:2})}</b>). If one tap selects more than one field, cancel and save separately. With the history limit set to 0, there’s no history to restore.`,
+          `要更換現有帳號的密碼，才選「<b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>」。若出現「<b>${ui('autofillReplaceWhich')}</b>」，先核對欄名和編號，例如「<b>${ui('autofillReplaceFieldPlace',{number:2})}</b>」。若只點一欄卻有多欄同時被選取，請取消取代，改存到新平台。若紀錄保留上限為 0，已覆蓋的密碼無法從修改紀錄找回。`)}</p></li>
       <li>${t(`Tap <b>${ui('autofillSaveAndFill')}</b>. If the password was saved but not filled, tap the same box again. Tap <b>${ui('autofillUseSaved')}</b>, choose the platform and select the password you just saved. Don’t generate another one.`,
         `點「<b>${ui('autofillSaveAndFill')}</b>」。若提示已儲存但未填入，再點同一格，按「<b>${ui('autofillUseSaved')}</b>」，選剛才儲存的平台和密碼，避免再產生另一組。`)}</li>
       <li>${t(`Tap the confirmation box on the same form. Check the account before choosing <b>${ui('autofillFillMadePassword')}</b>. If the shortcut is missing, tap <b>${ui('autofillUseSaved')}</b> and choose the same platform and password.`,

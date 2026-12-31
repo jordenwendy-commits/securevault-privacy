@@ -174,6 +174,12 @@ for (const suffix of ['', '.zh-Hant']) {
   ].map(label => newPassword.indexOf('<b>'+label+'</b>'));
   assert(steps.every((at,i) => at >= 0 && (!i || at > steps[i-1])), 'Check the order of save and recovery steps');
   assert(newPassword.includes(ui('autofillSaveTo')) && newPassword.includes(suffix ? '紀錄保留上限為 0' : 'history limit set to 0'), 'Check the platform choice and history limit');
+  const [closeEditor, imported, multi] = suffix
+    ? ['關閉平台編輯頁', '匯入的平台有多個密碼欄', '取消取代']
+    : ['close the platform’s edit screen', 'entry was imported', 'one tap selects more than one field'];
+  assert(newPassword.includes(closeEditor) && newPassword.indexOf(closeEditor) < steps[0], 'Finish editing before changing a password');
+  assert(newPassword.slice(steps[1],steps[2]).includes(imported), 'Explain how to preserve imported entries');
+  assert(newPassword.slice(steps[4],steps[5]).includes(multi), 'Stop before saving an ambiguous selection');
   const saved = ui('autofillUseSaved');
   assert(newPassword.split('<ol>')[0].includes(saved), 'Explain the saved field option for both boxes');
   assert(newPassword.slice(steps.at(-2),steps.at(-1)).includes(saved) && newPassword.slice(steps.at(-1)).includes(saved),
