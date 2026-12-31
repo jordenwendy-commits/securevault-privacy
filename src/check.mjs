@@ -152,6 +152,12 @@ for (const suffix of ['', '.zh-Hant']) {
   }
   const picker = instructions('autofill-7');
   assert(picker.includes(ui('autofillNewPassword')) && picker.includes('shop.example.com'));
+  const target = picker.split('<details')[0];
+  for (const key of ['autofillConfirmTitle','autofillConfirmFill','autofillConfirmRemember']) {
+    assert(target.includes('<b>'+ui(key)+'</b>'), 'Show the optional destination check before choosing a field: '+key);
+  }
+  assert(target.includes(suffix ? '不會記住新網站' : 'saves no new site'), 'Explain cancellation before choosing a field');
+  assert(instructions('autofill-10').includes(ui('autofillConfirmFill')), 'A one-time choice may prompt again');
   assert(!guide.includes('sv-manual') && !guide.includes('manual-pick'), 'Remove the separate manual entry');
   const choices = picker.match(/<details class="personal-info field-choices">([\s\S]*?)<\/details>/)?.[1];
   for (const key of ['autofillOtherFields','autofillManualConfirmTitle','autofillManualFillThisBox']) {
