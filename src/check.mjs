@@ -190,6 +190,15 @@ for (const suffix of ['', '.zh-Hant']) {
   for (const term of [ui('autofillManualConfirmTitle'), mismatch, visible]) {
     assert(confirmation.includes(term), 'Explain when to cancel before retrying a saved password');
   }
+  const failed = confirmation.indexOf(suffix ? '關閉自動填入畫面' : 'Close Autofill');
+  const retry = confirmation.indexOf(suffix ? '已儲存但未填入' : 'Saved but not filled?');
+  assert(failed >= 0 && retry > failed, 'Distinguish an unsaved password from a saved one before retrying');
+  const returned = newPassword.split('</ol>')[1];
+  for (const key of ['autofillCheckReplace','autofillCheckKeep']) {
+    assert(returned.includes('<b>'+ui(key)+'</b>'), 'Use the Android form response button for '+key);
+  }
+  assert(returned.includes(suffix ? '提示出現後平台資料沒有變動' : 'entry hasn’t changed since the prompt opened'));
+  assert(returned.includes(suffix ? '捨棄表單回傳的密碼' : 'discards the form’s value'));
   const saved = ui('autofillUseSaved');
   assert(newPassword.split('<ol>')[0].includes(saved), 'Explain the saved field option for both boxes');
   assert(newPassword.slice(steps.at(-2),steps.at(-1)).includes(saved) && newPassword.slice(steps.at(-1)).includes(saved),

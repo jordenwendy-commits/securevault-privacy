@@ -431,11 +431,19 @@ function newPassword(t) {
         `註冊新帳號時，在「<b>${ui('autofillSaveTo')}</b>」選「<b>${ui('autofillSaveNew')}</b>」，取個好辨認的名稱。不確定要取代哪一欄時，也可以選「新平台」另存，保留原本的資料。`)}
         <p>${t(`To change a password, choose <b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>. If <b>${ui('autofillReplaceWhich')}</b> appears, check the name and number (e.g. <b>${ui('autofillReplaceFieldPlace',{number:2})}</b>). If one tap selects more than one field or the order has changed, cancel and check the platform again. With the history limit set to 0, there’s no history to restore.`,
           `要更換現有帳號的密碼，才選「<b>${ui('autofillReplacePassword',{name:'Example Shop'})}</b>」。若出現「<b>${ui('autofillReplaceWhich')}</b>」，先核對欄名和編號，例如「<b>${ui('autofillReplaceFieldPlace',{number:2})}</b>」。若點一欄卻選到多欄，或欄位順序有變，請取消取代，重新核對平台。若紀錄保留上限為 0，已覆蓋的密碼無法從修改紀錄找回。`)}</p></li>
-      <li>${t(`Tap <b>${ui('autofillSaveAndFill')}</b>. If <b>${ui('autofillManualConfirmTitle')}</b> appears, check the field name. Cancel if it doesn’t match your selection or the password would be visible. If the password was saved but not filled, tap the same box again. Tap <b>${ui('autofillUseSaved')}</b>, choose the platform and select the password you just saved. Don’t generate another one.`,
-        `點「<b>${ui('autofillSaveAndFill')}</b>」。看到「<b>${ui('autofillManualConfirmTitle')}</b>」時，請核對欄名。欄名與所選不符，或提示密碼會顯示在畫面上，請取消。若提示已儲存但未填入，再點同一格，按「<b>${ui('autofillUseSaved')}</b>」，選剛才儲存的平台和密碼，避免再產生另一組。`)}</li>
+      <li>${t(`Tap <b>${ui('autofillSaveAndFill')}</b>. If <b>${ui('autofillManualConfirmTitle')}</b> appears, check the field name. Cancel if it doesn’t match your selection or the password would be visible.`,
+        `點「<b>${ui('autofillSaveAndFill')}</b>」。看到「<b>${ui('autofillManualConfirmTitle')}</b>」時，請核對欄名。欄名與所選不符，或提示密碼會顯示在畫面上，請取消。`)}
+        <p>${t(`<b>Couldn’t save?</b> Nothing was filled in. Close Autofill, check the latest fields in SecureVault, then tap the box again.`,
+          `<b>無法儲存</b>時，這一格也沒有填入。請關閉自動填入畫面，到 SecureVault 核對最新欄位，再回來點同一格。`)}</p>
+        <p>${t(`<b>Saved but not filled?</b> Tap the same box again. Choose <b>${ui('autofillUseSaved')}</b>, then the platform and the password you just saved. Don’t generate another one.`,
+          `<b>已儲存但未填入</b>時，再點同一格，按「<b>${ui('autofillUseSaved')}</b>」，選剛才儲存的平台和密碼，避免再產生另一組。`)}</p></li>
       <li>${t(`Tap the confirmation box on the same form. Check the account before choosing <b>${ui('autofillFillMadePassword')}</b>. If the shortcut is missing, tap <b>${ui('autofillUseSaved')}</b> and choose the same platform and password.`,
         `點同一張表單的確認格。核對帳號後，選「<b>${ui('autofillFillMadePassword')}</b>」。若沒有這個快捷選項，按「<b>${ui('autofillUseSaved')}</b>」，選同一個平台和剛建立的密碼。`)}</li>
     </ol>
+    <p>${t(`<b>Did the form send back a different password?</b> The site may not have accepted it. Choose <b>${ui('autofillCheckReplace')}</b> only if you’ve confirmed the site accepted the form’s password and the entry hasn’t changed since the prompt opened.`,
+      `<b>表單回傳的密碼不同？</b> 網站可能沒有接受這次變更。請先確認網站採用的是表單回傳的密碼，且提示出現後平台資料沒有變動，再選「<b>${ui('autofillCheckReplace')}</b>」。`)}</p>
+    <p>${t(`If you’re unsure, <b>${ui('autofillCheckKeep')}</b> leaves the vault unchanged and discards the form’s value. Check your login on the official site or reset your password there.`,
+      `若不確定，選「<b>${ui('autofillCheckKeep')}</b>」會維持保管庫現況，捨棄表單回傳的密碼。請到官方網站確認能否登入，必要時在該站重設密碼。`)}</p>
     <p>${t('Cancel if you’re unsure which form or field you’re filling. Keep passwords out of visible text boxes. Never put your old password in either new password box.',
       '不確定是哪張表單或哪一格時，請取消。請勿將密碼填進會顯示內容的文字格。新密碼欄和確認欄都不要填舊密碼。')}</p>
   </details>`;
