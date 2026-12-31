@@ -10,6 +10,8 @@ export const messages = {
   appearance: ["APPEARANCE","外觀設定"],
   autoLockTimeout: ["Auto-lock after","自動鎖定時間"],
   autofillAllPlatforms: ["All platforms","所有平台"],
+  autofillCheckKeep: ["Keep the one I made","保留剛建立的"],
+  autofillCheckReplace: ["Keep the form's password","改存表單回傳的"],
   autofillCheckTarget: ["Make sure this is the app or site you meant to sign in to.","請確認這是你要登入的 App 或網站。"],
   autofillConfirmFill: ["Fill once","只填這次"],
   autofillConfirmRemember: ["Fill and remember","填入並記住"],
