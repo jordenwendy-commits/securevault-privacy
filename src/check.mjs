@@ -199,6 +199,13 @@ for (const suffix of ['', '.zh-Hant']) {
   }
   assert(returned.includes(suffix ? '提示出現後平台資料沒有變動' : 'entry hasn’t changed since the prompt opened'));
   assert(returned.includes(suffix ? '捨棄表單回傳的密碼' : 'discards the form’s value'));
+  const changed = returned.split('</p>').find(p => p.includes(suffix
+    ? '確認期間平台資料有變動' : 'The platform changed while you were deciding'));
+  assert(changed?.includes(suffix ? '沒有改存表單回傳的密碼' : 'didn’t save the password the form sent back'),
+    'Explain that the form password was not saved when the platform changed');
+  const checkEntry = changed.indexOf(suffix ? '核對帳號和密碼欄位' : 'check the account and password field');
+  assert(checkEntry >= 0 && changed.indexOf(suffix ? '官方網站' : 'official site') > checkEntry,
+    'Check the vault entry before testing the login on the official site');
   const saved = ui('autofillUseSaved');
   assert(newPassword.split('<ol>')[0].includes(saved), 'Explain the saved field option for both boxes');
   assert(newPassword.slice(steps.at(-2),steps.at(-1)).includes(saved) && newPassword.slice(steps.at(-1)).includes(saved),

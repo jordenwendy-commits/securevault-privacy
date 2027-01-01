@@ -13,13 +13,13 @@ Static English and Traditional Chinese product pages for the SecureVault Android
 
 ## Android source revision
 
-官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），介面查核日期 2026-12-22，政策與手動儲存登入流程查核日期 2026-12-27。逐格填入、欄位建議及多密碼取代流程的中英文教學於 2026-12-30 對照 Android #243（內測 1071）。
+官網對應 **SecureVault Android 1.1.0+4**（`pubspec.yaml`），介面查核日期 2026-12-22，政策與手動儲存登入流程查核日期 2026-12-27。2027-01-01 已對照 Android #259（內測 1074），核對中英文介面文字與表單回傳密碼的改存流程。
 
 | Scope | SecureVault source commit |
 | --- | --- |
 | Consumer notices, privacy details and manual sign-in instructions (`android.legalCommit`) | `84728ffd2c9984b5b0e34ea3b5ce41f7acb5835e` |
 | [Animated logo and Android unlock order](index.html#logo) (`android.logoCommit`) | `500b3c0b32a54c97cdbc9d810c725fe4faf59f43` |
-| [Single-field autofill, field suggestions and password replacement](guide.html#autofill-7) and localized labels (`android.uiCommit`) | `0b4c1d7eb8ee74449bb5274b933aa5d79628f42a` |
+| [Single-field autofill, field suggestions and password replacement](guide.html#autofill-7) and localized labels (`android.uiCommit`) | `924b21ab567c1def9924d000ce839021ba7f58ef` |
 | Other screen simulations, product descriptions and Lean index (`android.commit`) | `5fc66da68b165495628786c8c0a9d1646ce31183` |
 
 Use each area's full revision to compare updates. Multiple source changes can share one Android version number.

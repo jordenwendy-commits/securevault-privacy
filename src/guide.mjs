@@ -442,8 +442,10 @@ function newPassword(t) {
     </ol>
     <p>${t(`<b>Did the form send back a different password?</b> The site may not have accepted it. Choose <b>${ui('autofillCheckReplace')}</b> only if you’ve confirmed the site accepted the form’s password and the entry hasn’t changed since the prompt opened.`,
       `<b>表單回傳的密碼不同？</b> 網站可能沒有接受這次變更。請先確認網站採用的是表單回傳的密碼，且提示出現後平台資料沒有變動，再選「<b>${ui('autofillCheckReplace')}</b>」。`)}</p>
-    <p>${t(`If you’re unsure, <b>${ui('autofillCheckKeep')}</b> leaves the vault unchanged and discards the form’s value. Check your login on the official site or reset your password there.`,
-      `若不確定，選「<b>${ui('autofillCheckKeep')}</b>」會維持保管庫現況，捨棄表單回傳的密碼。請到官方網站確認能否登入，必要時在該站重設密碼。`)}</p>
+    <p>${t(`If you’re unsure, <b>${ui('autofillCheckKeep')}</b> leaves the vault unchanged and discards the form’s value.`,
+      `若不確定，選「<b>${ui('autofillCheckKeep')}</b>」會維持保管庫現況，捨棄表單回傳的密碼。`)}</p>
+    <p>${t('If you see <b>“The platform changed while you were deciding”</b>, SecureVault didn’t save the password the form sent back. In either case, check the account and password field in SecureVault. Try signing in on the official site and reset your password there if needed.',
+      '若看到「<b>確認期間平台資料有變動</b>」，SecureVault 沒有改存表單回傳的密碼。這兩種情況都請先在 SecureVault 核對帳號和密碼欄位，再到官方網站確認能否登入，必要時在該站重設密碼。')}</p>
     <p>${t('Cancel if you’re unsure which form or field you’re filling. Keep passwords out of visible text boxes. Never put your old password in either new password box.',
       '不確定是哪張表單或哪一格時，請取消。請勿將密碼填進會顯示內容的文字格。新密碼欄和確認欄都不要填舊密碼。')}</p>
   </details>`;
